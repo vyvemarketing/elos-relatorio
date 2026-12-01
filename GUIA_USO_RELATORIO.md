@@ -20,7 +20,7 @@
 
 ### Cobertura atual dos dados
 
-O calendário cobre **01/01/2026 a 15/11/2026**. O período completo e os presets **Setembro completo**, **Outubro completo** e **Novembro (1–15)** usam consultas consolidadas exatas do GA4 (Google Analytics 4). O fechamento anterior de 01/01–30/09 também permanece disponível ao selecionar essas datas. A base diária contém **01/01 a 22/08** e o recorte de **27/09**; os demais dias ainda não foram exportados individualmente.
+O calendário cobre **01/01/2026 a 30/11/2026**. O período completo e os presets **Setembro completo**, **Outubro completo** e **Novembro completo** usam consultas consolidadas exatas do GA4 (Google Analytics 4). Os recortes históricos de 01/01–30/09 e 01–15/11 também permanecem disponíveis ao selecionar essas datas. A base diária contém **01/01 a 22/08** e o recorte de **27/09**; os demais dias ainda não foram exportados individualmente.
 
 Quando um intervalo contém lacunas, os cards mostram um asterisco e o aviso informa quantos dias estão cobertos. Se nenhum dia foi exportado, mostram **Sem dados**, não zero. O bloco **Novembro** reúne os recortes recentes com a data de cada fonte; **Setembro** preserva o histórico. Não se pode obter qualquer janela diária exata a partir de um total mensal: é necessário exportar esses dias no GA4.
 
@@ -31,7 +31,7 @@ Quando um intervalo contém lacunas, os cards mostram um asterisco e o aviso inf
 - 📊 **Origem:** distribuição das sessões por canal.
 - 🎯 **Leads:** leads, downloads, WhatsApp, cliques e buscas.
 
-Os gráficos mensais incluem outubro e novembro parcial. Páginas usam 01/01–15/11. Blog mostra leituras recentes e mantém o histórico de janeiro–junho identificado. Esses quadros não acompanham o filtro de acessos. Google Ads e LinkedIn têm períodos próprios em cada bloco; o filtro não troca o período deles.
+Os gráficos mensais incluem outubro e novembro completo. Páginas e Blog trazem novembro e mantêm os históricos identificados. Esses quadros não acompanham o filtro de acessos. Google Ads, LinkedIn e Meta têm períodos próprios em cada bloco.
 
 ### Conteúdo LinkedIn para 2027
 
@@ -51,7 +51,7 @@ O check de mídia em **16–22/11**, comparado com **09–15/11**, está separad
 
 - **Visitas ao site:** sessões atribuídas pelo GA4. Uma pessoa pode gerar mais de uma sessão.
 - **Novos visitantes:** novos usuários informados pela consulta do GA4; nos intervalos diários cobertos, soma das linhas disponíveis.
-- **Retorno de visitas:** usuários recorrentes, métrica nativa do GA4. No total até 15/11: 4.421; em outubro: 461; em 01–15/11: 255. Onde não houve consulta, exibimos N/D. O antigo cálculo `sessões - novos usuários` foi retirado por não medir retorno real.
+- **Retorno de visitas:** usuários recorrentes, métrica nativa do GA4. No total até 30/11: 4.622; em outubro: 461; em novembro: 478. Onde não houve consulta, exibimos N/D. O antigo cálculo `sessões - novos usuários` foi retirado por não medir retorno real.
 - **Leads captados:** contagem do evento `generate_lead`. Não significa quantidade de leads únicos ou qualificados. Ausência do evento não prova ausência de contatos.
 - **Cliques no WhatsApp:** intenção de contato; não confirma mensagem enviada, conversa iniciada ou lead comercial.
 - **Tempo de página/artigo:** engajamento médio por usuário ativo, não duração média de sessão. São métricas diferentes.
@@ -143,14 +143,21 @@ Os indicadores abaixo foram conferidos em 16/11; a auditoria operacional de 17/1
 - **YouTube:** `ELOS | YouTube | Videos novos | Credito 2400 | 2026-11`, ID `24492525046`. Ativada e qualificada; anúncio em análise. Três vídeos de 16/11, um anúncio/grupo, Brasil por presença, Português, In-stream/In-feed, sem parceiros/Shorts, CPV desejado R$ 0,02. Limite **total** R$ 2.400, 18/11/2026–01/01/2027; não é valor diário e o CPV é uma meta média, não teto por visualização.
 - **Crédito:** promoção de R$ 2.400 conferida ativa, para futuros gastos de visualizações de vídeo, vencimento em 12/01/2027. O campo de créditos gastos ainda diz que os dados não estão disponíveis. Não afirmar abatimento integral, saldo reservado ou gasto realizado antes de conferir o faturamento posterior.
 - **Preservado:** orçamentos/lances das campanhas anteriores e campanhas Meta sem reativação. Nenhuma nova versão do GTM, importação de conversão ou negativa foi aplicada nesta etapa de publicação.
-- **Acompanhar:** aprovação dos anúncios, início de impressões, consumo real e abatimento do crédito. Publicação/ativação não comprova entrega nem resultados. GA4 do relatório permanece consolidado até 15/11.
+- **Acompanhar:** aprovação dos anúncios, início de impressões, consumo real e abatimento do crédito. Publicação/ativação não comprova entrega nem resultados. Naquele momento, o GA4 do relatório estava consolidado até 15/11.
+
+### Revisão de 01/12
+
+- **Novembro completo:** selecione **Novembro completo** no filtro para 01–30/11. GA4: 4.298 sessões, 3.175 novos usuários, 478 recorrentes, 248 cliques de WhatsApp. O acumulado de 01/01 a 30/11 é uma consulta distinta. Intervalos personalizados seguem sujeitos à cobertura diária; não trate lacunas como zero.
+- **Google Ads:** R$ 3.883,18 de 01 a 30/11. Loja com 75 cliques, sem registros de Contato e Lead telefônico nessas colunas. Outras ações não foram qualificadas. Visualizações e ações do YouTube não são leads.
+- **LinkedIn Ads:** 144 seguidores pagos a R$ 7,22 no mês. Base da página e conteúdo orgânico mantêm suas datas próprias.
+- **Meta Ads:** ranking de Reels orgânicos e anúncios anteriores separados. A nova rodada de dezembro não foi publicada nesta revisão.
 
 ### Histórico de setembro
 
 - 🔎 **Google Ads:** setembro fechou com R$ 2.756,63, 193.863 impressões e CPC médio de R$ 0,29. Entre 29–30/09, a Busca de marca teve CTR de 8,05% e CPC de R$ 11,49, sem novo lead comercial no recorte.
 - 🎯 **Conversões Google:** formulário, ligação e mensagem são metas comerciais da Busca. Ações de YouTube ficam separadas e nunca são apresentadas como leads.
 - 💼 **LinkedIn Ads:** 10.713 seguidores na base pública; setembro gerou 74 seguidores pagos. Em 29–30/09, foram 12 seguidores a R$ 4,09 cada, com CTR de 4,67%.
-- ⏸️ **Meta Ads:** campanhas de Instagram e Facebook estão desativadas e devem permanecer OFF. Os dados exibidos são históricos.
+- ⏸️ **Meta Ads:** campanhas desativadas na verificação de setembro. Os dados desse recorte são históricos.
 - 📞 **Tracking:** telefone e WhatsApp oficiais usam (41) 3383-9290. O clique de WhatsApp foi validado com um único disparo no Tag Assistant.
 
 ## Plano de otimização sem aumento de preço
