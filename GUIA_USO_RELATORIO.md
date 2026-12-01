@@ -3,10 +3,9 @@
 ## Links oficiais
 
 - Relatório ao vivo: https://vyvemarketing.github.io/elos-relatorio/
-- Novembro: https://vyvemarketing.github.io/elos-relatorio/ELOS_Relatorio_1S2026.html#novembro
-- Setembro: https://vyvemarketing.github.io/elos-relatorio/ELOS_Relatorio_1S2026.html#setembro
+- Fechamentos: https://vyvemarketing.github.io/elos-relatorio/ELOS_Relatorio_1S2026.html#fechamentos
 - Dados solicitados pelo cliente: https://vyvemarketing.github.io/elos-relatorio/ELOS_Relatorio_1S2026.html#dados-cliente
-- Conteúdo LinkedIn para 2027: https://vyvemarketing.github.io/elos-relatorio/ELOS_Relatorio_1S2026.html#conteudo-linkedin
+- Plano 2027: https://vyvemarketing.github.io/elos-relatorio/ELOS_Relatorio_1S2026.html#plano-2027
 - Último check de mídia: https://vyvemarketing.github.io/elos-relatorio/ELOS_Relatorio_1S2026.html#check-campanhas
 - Repositório: https://github.com/vyvemarketing/elos-relatorio
 
@@ -15,14 +14,14 @@
 1. 📅 No topo, escolha um atalho de período ou preencha as datas **De** e **Até**.
 2. ✅ Ao alterar uma data, o relatório aplica o intervalo automaticamente. O botão **Aplicar** confirma a seleção.
 3. 🔎 Use o menu lateral para navegar. O atalho **★ Dados-chave** abre diretamente os números pedidos pelo cliente.
-4. 🎯 O bloco **Resumo executivo** reúne a prioridade atual e os números mais recentes de mídia.
+4. 🎯 **Visão geral** traz os números recentes. **Fechamentos** reúne os meses históricos, e os detalhes ficam em **Site e conteúdo** e **Mídia paga**.
 5. 📱 No celular, toque no botão **☰** para abrir ou fechar o menu.
 
 ### Cobertura atual dos dados
 
 O calendário cobre **01/01/2026 a 30/11/2026**. O período completo e os presets **Setembro completo**, **Outubro completo** e **Novembro completo** usam consultas consolidadas exatas do GA4 (Google Analytics 4). Os recortes históricos de 01/01–30/09 e 01–15/11 também permanecem disponíveis ao selecionar essas datas. A base diária contém **01/01 a 22/08** e o recorte de **27/09**; os demais dias ainda não foram exportados individualmente.
 
-Quando um intervalo contém lacunas, os cards mostram um asterisco e o aviso informa quantos dias estão cobertos. Se nenhum dia foi exportado, mostram **Sem dados**, não zero. O bloco **Novembro** reúne os recortes recentes com a data de cada fonte; **Setembro** preserva o histórico. Não se pode obter qualquer janela diária exata a partir de um total mensal: é necessário exportar esses dias no GA4.
+Quando um intervalo contém lacunas, os cards mostram um asterisco e o aviso informa quantos dias estão cobertos. Se nenhum dia foi exportado, mostram **Sem dados**, não zero. Em **Fechamentos**, novembro é o último fechamento e setembro é histórico. Não se pode obter qualquer janela diária exata a partir de um total mensal: é necessário exportar esses dias no GA4.
 
 ### O que acompanha o filtro
 
@@ -35,9 +34,9 @@ Os gráficos mensais incluem outubro e novembro completo. Páginas e Blog trazem
 
 ### E-commerce
 
-Abra **E-commerce** no menu lateral. A meta comercial de R$ 200 mil/mês vale a partir de janeiro de 2027. Cada indicador traz o recorte da fonte. O filtro geral do GA4 não altera esse bloco e cliques de WhatsApp não contam como pedidos.
+Abra **E-commerce** no menu lateral para o desempenho observado. Cada indicador traz o recorte da fonte. O filtro geral do GA4 não altera esse bloco e cliques de WhatsApp não contam como pedidos.
 
-Em **Quanto investir em 2027?**, o piloto sugerido e os cenários usam premissas de planejamento, não resultados projetados pelo Google Ads. Substitua participação da mídia na meta, ticket, taxa de compra e custo por clique pelos valores validados no piloto. Confira demanda e limite de custo pela margem antes de ampliar.
+Em **Plano 2027 → Meta e verba da loja**, a meta corrigida é de R$ 20 mil/mês a partir de janeiro. O piloto e os cenários usam premissas, não resultados projetados pelo Google Ads. Substitua participação da mídia, ticket, taxa de compra e custo por clique pelos valores validados no piloto. Confira demanda e margem antes de ampliar. A apresentação da loja está no mesmo plano.
 
 Para preencher o faturamento e, a partir de 2027, o percentual atingido, importe o fechamento mensal de pedidos pagos da loja e desconte cancelamentos e estornos. Mantenha o critério de frete explícito e consistente. Valide o GA4 por identificador único de pedido para analisar aquisição, sem usar a receita agregada do site como faturamento da loja. Sem esse fechamento, exiba **Não apurado**, nunca zero.
 
@@ -45,7 +44,7 @@ Abra **Balanço de mídia** para os resultados de 2026. Só publique variação 
 
 ### Conteúdo LinkedIn para 2027
 
-1. Abra **Conteúdo LinkedIn · 2027**, próximo ao fim do menu lateral.
+1. Abra **Plano 2027 → Conteúdo LinkedIn**.
 2. Escolha **ELOS pelo Brasil**, **Vídeos**, **Temas técnicos**, **Reposts** ou a visão geral.
 3. Selecione as datas de criação e confirme em **Aplicar datas**. A cobertura é de 01/01 a 22/11/2026. Não confundir com a data das interações: as métricas por post são acumuladas na consulta de 23/11.
 4. Filtre por formato ou ordene por impressões, taxa de engajamento, interações sociais, cliques, views disponíveis ou data. O título abre a publicação original.
@@ -160,7 +159,7 @@ Os indicadores abaixo foram conferidos em 16/11; a auditoria operacional de 17/1
 - **Novembro completo:** selecione **Novembro completo** no filtro para 01–30/11. GA4: 4.298 sessões, 3.175 novos usuários, 478 recorrentes, 248 cliques de WhatsApp. O acumulado de 01/01 a 30/11 é uma consulta distinta. Intervalos personalizados seguem sujeitos à cobertura diária; não trate lacunas como zero.
 - **Google Ads:** R$ 3.883,18 de 01 a 30/11. Loja com 75 cliques, sem registros de Contato e Lead telefônico nessas colunas. Outras ações não foram qualificadas. Visualizações e ações do YouTube não são leads.
 - **LinkedIn Ads:** 144 seguidores pagos a R$ 7,22 no mês. Base da página e conteúdo orgânico mantêm suas datas próprias.
-- **Meta Ads:** ranking de Reels orgânicos e anúncios anteriores separados. A nova rodada de dezembro não foi publicada nesta revisão.
+- **Meta Ads:** ranking de Reels orgânicos e anúncios anteriores separados. Publicada em 01/12 a campanha com destino ao perfil do Instagram; em processamento e sem gasto na conferência. A campanha anterior de visualizações ficou desligada.
 
 ### Histórico de setembro
 

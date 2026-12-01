@@ -318,6 +318,12 @@ section{padding:34px 0;border-bottom:1px solid var(--border);scroll-margin-top:1
 .nav-a:hover,.nav-a.is-active{color:#fff;background:#16283c;border-color:#22466a}
 .nav-a.nav-key{color:#fff;border:0;background:#183252}
 .nav-ico{width:20px;text-align:center;font-size:14px;line-height:1}
+.nav-branch summary{cursor:pointer;list-style:none}
+.nav-branch summary::-webkit-details-marker{display:none}
+.nav-branch summary::after{content:'+';margin-left:auto;color:var(--mt)}
+.nav-branch[open] summary::after{content:'−'}
+.nav-branch:has(a.is-active) summary{color:var(--txt)}
+.nav-branch a.nav-a{padding-left:36px;min-height:33px}
 .side-foot{margin-top:auto;padding:16px 10px 4px;border-top:1px solid var(--border);font-size:9px;line-height:1.55;color:var(--mt)}
 
 /* Barra superior e filtro */
@@ -481,8 +487,20 @@ section[id]{scroll-margin-top:0}
 .decision-table{min-width:530px}
 .decision-table th,.decision-table td{text-align:left;white-space:normal}
 .decision-table th[scope="row"]{width:24%;font-size:12px;background:transparent;color:var(--txt)}
+.report-subnav{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 22px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.report-subnav a,.ssub a{color:var(--sky);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.report-subnav a{font-size:12px}
+.period-detail+.period-detail,.plan-editorial{margin-top:34px;padding-top:28px;border-top:1px solid var(--border)}
+.plan-table{min-width:760px}
+.plan-table th[scope="row"]{width:14%}
+.plan-deck{display:grid;grid-template-columns:minmax(200px,360px) minmax(0,1fr);gap:20px;align-items:center;padding:14px 0 0}
+.plan-deck img{display:block;max-width:100%;height:auto;border:1px solid var(--border);border-radius:5px}
+.plan-deck h4{font-size:16px;margin-bottom:4px}
+.plan-deck p{font-size:13px;line-height:1.6;color:var(--mt2);max-width:55ch;margin-bottom:9px}
+.asset-link{display:inline-flex;color:var(--sky);font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:6px 0}
 @media(max-width:760px){.editorial-controls label{flex-basis:calc(50% - 10px);min-width:0}.editorial-controls button{flex:1}.editorial-tabs button{font-size:11px;padding:8px}.editorial-table a{max-width:260px}}
-@media(max-width:480px){#ecommerce .mc:first-child{grid-column:1/-1}}
+@media(max-width:600px){.plan-deck{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){#plano-2027>.wrap>.mgrid>.mc:first-child{grid-column:1/-1}}
 @media print{.editorial-controls,.editorial-tabs,.editorial-pagination{display:none}.editorial-table-wrap{overflow:visible}.editorial-table{min-width:0;font-size:9px}.editorial-table a{min-width:0}}
 </style>
 </head>
@@ -495,27 +513,30 @@ section[id]{scroll-margin-top:0}
     <img class="side-brand-logo" src="elos-logo-full.png" alt="ELOS Eletrotécnica" data-client-logo>
     <div class="side-brand-copy"><strong data-client-name>ELOS Eletrotécnica</strong><span>Performance digital</span></div>
   </div>
-  <div class="nav-group">Visão geral</div>
-  <a href="#hero" class="nav-a"><span class="nav-ico">⌂</span>Início</a>
-  <a href="#executivo" class="nav-a"><span class="nav-ico">↗</span>Resumo executivo</a>
-  <a href="#balanco-midia" class="nav-a"><span class="nav-ico">26</span>Balanço de mídia</a>
-  <a href="#novembro" class="nav-a"><span class="nav-ico">11</span>Novembro</a>
-  <a href="#setembro" class="nav-a"><span class="nav-ico">09</span>Setembro</a>
+  <div class="nav-group">Resultados</div>
+  <a href="#executivo" class="nav-a"><span class="nav-ico">⌂</span>Visão geral</a>
   <a href="#dados-cliente" class="nav-a nav-key"><span class="nav-ico">★</span>Dados-chave</a>
-  <div class="nav-group">Aquisição</div>
-  <a href="#overview" class="nav-a"><span class="nav-ico">◫</span>Site</a>
-  <a href="#mensal" class="nav-a"><span class="nav-ico">▥</span>Evolução mensal</a>
-  <a href="#canais" class="nav-a"><span class="nav-ico">⌁</span>Canais</a>
-  <a href="#google" class="nav-a"><span class="nav-ico">G</span>Google Ads</a>
-  <a href="#meta" class="nav-a"><span class="nav-ico">M</span>Meta Ads</a>
-  <a href="#linkedin" class="nav-a"><span class="nav-ico">in</span>LinkedIn</a>
-  <div class="nav-group">Conteúdo e conversão</div>
+  <a href="#fechamentos" class="nav-a"><span class="nav-ico">▥</span>Fechamentos</a>
+  <a href="#balanco-midia" class="nav-a"><span class="nav-ico">26</span>Balanço 2026</a>
+  <details class="nav-branch">
+    <summary class="nav-a"><span class="nav-ico">◫</span>Site e conteúdo</summary>
+    <a href="#overview" class="nav-a">Visão do site</a>
+    <a href="#mensal" class="nav-a">Evolução mensal</a>
+    <a href="#canais" class="nav-a">Origem do tráfego</a>
+    <a href="#leads" class="nav-a">Leads e eventos</a>
+    <a href="#paginas" class="nav-a">Páginas</a>
+    <a href="#blog" class="nav-a">Blog e SEO</a>
+  </details>
+  <details class="nav-branch">
+    <summary class="nav-a"><span class="nav-ico">↗</span>Mídia paga</summary>
+    <a href="#google" class="nav-a">Google Ads e YouTube</a>
+    <a href="#meta" class="nav-a">Meta Ads</a>
+    <a href="#linkedin" class="nav-a">LinkedIn Ads</a>
+    <a href="#check-campanhas" class="nav-a">Último check</a>
+  </details>
   <a href="#ecommerce" class="nav-a"><span class="nav-ico" aria-hidden="true">▣</span>E-commerce</a>
-  <a href="#leads" class="nav-a"><span class="nav-ico">◎</span>Leads</a>
-  <a href="#paginas" class="nav-a"><span class="nav-ico">▤</span>Páginas</a>
-  <a href="#blog" class="nav-a"><span class="nav-ico">✎</span>Blog e SEO</a>
-  <a href="#conteudo-linkedin" class="nav-a"><span class="nav-ico">in</span>Conteúdo LinkedIn · 2027</a>
-  <div class="nav-group">Gestão</div>
+  <div class="nav-group">Planejamento e gestão</div>
+  <a href="#plano-2027" class="nav-a"><span class="nav-ico">27</span>Plano 2027</a>
   <a href="#proximos" class="nav-a"><span class="nav-ico">✓</span>Ações e comentários</a>
   <div class="side-foot">Vyve Marketing<br>Modelo de relatório reutilizável · 2026</div>
 </nav>
@@ -574,7 +595,7 @@ section[id]{scroll-margin-top:0}
     <div class="chips">
       <span class="chip">Google Ads</span>
       <span class="chip">YouTube Ads</span>
-      <a class="chip" href="#meta">Meta Ads · retorno em preparação</a>
+      <a class="chip" href="#meta">Meta Ads · seguidores Instagram</a>
       <span class="chip">LinkedIn · prioridade</span>
       <span class="chip">SEO Orgânico</span>
       <span class="chip live">✓ Fontes e períodos identificados</span>
@@ -616,7 +637,7 @@ section[id]{scroll-margin-top:0}
       <aside class="exec-priority" aria-label="Prioridades de crescimento">
         <span class="data-status">Próximo ciclo</span>
         <h3>Acompanhar a loja e o LinkedIn</h3>
-        <p>A loja tem meta de R$ 200 mil por mês a partir de 2027. O primeiro passo é confirmar pedidos e receita antes de ampliar mídia. No LinkedIn, a meta de 11 mil seguidores foi superada; o próximo ciclo deve medir volume e custo por seguidor, sem confundir cliques com crescimento.</p>
+        <p>O <a href="#plano-2027">Plano 2027</a> reúne a meta corrigida da loja e as decisões por canal. No LinkedIn, a meta de 11 mil seguidores foi superada. O próximo ciclo deve medir seguidores e custo por seguidor, sem confundir cliques com crescimento.</p>
         <div class="priority-list">
           <div class="priority-item"><span class="priority-num">01</span><span class="priority-text"><a href="#ecommerce">E-commerce:</a> conciliar vendas da loja com as compras medidas e identificar abandono no cadastro e no checkout.</span></div>
           <div class="priority-item"><span class="priority-num">02</span><span class="priority-text">YouTube: preparar vídeo de 30 segundos para a loja, separado da campanha institucional.</span></div>
@@ -653,7 +674,14 @@ section[id]{scroll-margin-top:0}
   </div>
 </section>
 
-<section id="novembro">
+<section id="fechamentos" aria-labelledby="fechamentosTitle">
+  <div class="wrap">
+    <div class="stag">Histórico · 2026</div>
+    <h2 class="stitle" id="fechamentosTitle">Fechamentos</h2>
+    <p class="ssub">Totais de cada período, com o recorte das fontes. Para comparar o tráfego do site em outros meses, use o filtro de datas.</p>
+    <nav class="report-subnav" aria-label="Fechamentos disponíveis"><a href="#novembro">Último fechamento · novembro</a><a href="#setembro">Histórico · setembro</a></nav>
+  </div>
+<div id="novembro" class="period-detail">
   <div class="wrap">
     <div class="stag">Novembro de 2026 · consulta em 01/12</div>
     <div class="stitle">Fechamento de Novembro</div>
@@ -686,12 +714,9 @@ section[id]{scroll-margin-top:0}
     </div>
     <div class="callout">📅 <strong>Cobertura:</strong> o período até 30/11 e o mês de novembro usam consultas consolidadas. Intervalos personalizados sem exportação diária continuam sinalizados. Os cliques no WhatsApp não comprovam conversas ou leads.</div>
   </div>
-</section>
+</div>
 
-<!-- ==============================
-     SETEMBRO — RECORTE MAIS RECENTE
-============================== -->
-<section id="setembro">
+<div id="setembro" class="period-detail">
   <div class="wrap">
     <div class="stag">Setembro de 2026 · histórico preservado</div>
     <div class="stitle">Fechamento de Setembro</div>
@@ -742,6 +767,7 @@ section[id]{scroll-margin-top:0}
       ✅ <strong>Histórico preservado:</strong> estes valores se referem a setembro. Consulte o fechamento de novembro no resumo e no filtro de período.
     </div>
   </div>
+</div>
 </section>
 
 <!-- ==============================
@@ -1031,7 +1057,7 @@ section[id]{scroll-margin-top:0}
     <div class="stitle">Meta Ads</div>
     <div class="ssub">Histórico de Instagram Ads: 01/04 a 08/06/2026, conforme exportação da Meta.</div>
     <div class="callout" style="margin-top:-14px;margin-bottom:24px">
-      📋 <strong>Dezembro:</strong> retorno solicitado para Instagram e Facebook. Na consulta de 01/12, as duas campanhas anteriores estavam desligadas. A nova rodada ainda não tem publicação confirmada.
+      📋 <strong>Dezembro:</strong> em 01/12, campanha de visitas ao perfil do Instagram publicada com o vídeo Treinamento Técnico e o botão “Acessar o perfil do Instagram”. Abrangência Brasil, prazo até 30/12 às 23h59 (Brasília) e R$ 1.932 de orçamento total de mídia, dentro do saldo bruto de R$ 2.200 com reserva para tributos. Anúncio em processamento na conferência; sem gasto registrado. A campanha anterior de visualizações ficou desligada. Visitas ao perfil não são seguidores confirmados.
     </div>
     <div class="editorial-table-wrap">
       <table class="editorial-table">
@@ -1118,43 +1144,11 @@ section[id]{scroll-margin-top:0}
   <div class="wrap">
     <div class="stag">Loja ELOS · desempenho comercial</div>
     <h2 class="stitle" id="shopTitle">E-commerce</h2>
-    <p class="ssub">Meta mensal informada pela ELOS, válida a partir de janeiro de 2027. Indicadores da loja têm períodos próprios e não mudam com o filtro geral.</p>
+    <p class="ssub">Indicadores da loja têm períodos próprios e não mudam com o filtro geral. <a href="#verba-loja">Ver meta e projeção de investimento no Plano 2027</a>.</p>
     <div class="mgrid">
-      <div class="mc a"><div class="mc-lbl">Meta mensal · a partir de jan/2027</div><div class="mc-val">R$ 200.000</div><div class="mc-sub">Faturamento da loja, somando todos os canais</div></div>
       <div class="mc"><div class="mc-lbl">Faturamento confirmado · nov/2026</div><div class="mc-val">Não apurado</div><div class="mc-sub">Falta o fechamento de pedidos da loja</div></div>
-      <div class="mc s"><div class="mc-lbl">Verba de Ads · cenário-base</div><div class="mc-val">R$ 17.500</div><div class="mc-sub">Por mês para atribuir 40% da meta à mídia. Simulação, não verba aprovada.</div></div>
+      <div class="mc s"><div class="mc-lbl">Busca da loja · novembro</div><div class="mc-val">75 cliques</div><div class="mc-sub">R$ 212,56 investidos · R$ 2,83 por clique</div></div>
     </div>
-    <h3 class="editorial-subtitle" id="verba-loja">Quanto investir em 2027?</h3>
-    <div class="callout em"><strong>Sugestão:</strong> reservar <strong>R$ 3 mil/mês para um piloto</strong> de 6 a 8 semanas, após validar compra e medição. Concentrar em Google Pesquisa, em produtos com estoque e margem. A verba atual de cerca de R$ 1 mil/mês serve para aprender, não para sustentar uma meta de vendas. Não subir direto para R$ 17.500: esse valor depende de conversão, ticket, margem e procura comprovados.</div>
-    <div class="editorial-table-wrap" role="region" aria-label="Cenários de investimento em Ads da loja" tabindex="0">
-      <table class="editorial-table decision-table">
-        <caption>Simulação mensal: R$ 80 mil de vendas atribuídas à mídia (40% da meta). Os outros R$ 120 mil teriam de vir de vendas da loja por outros canais.</caption>
-        <thead><tr><th scope="col">Cenário</th><th scope="col">Ticket médio / taxa de compra / custo por clique</th><th scope="col">Pedidos / cliques necessários</th><th scope="col">Verba mensal</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Favorável</th><td>R$ 3.000 · 1,2% · R$ 2,83</td><td>27 · 2.250</td><td>R$ 6.367,50</td></tr>
-          <tr><th scope="row">Base</th><td>R$ 2.000 · 0,8% · R$ 3,50</td><td>40 · 5.000</td><td><strong>R$ 17.500</strong></td></tr>
-          <tr><th scope="row">Pressionado</th><td>R$ 1.500 · 0,5% · R$ 4,00</td><td>54 · 10.800</td><td>R$ 43.200</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="source-line">Pedidos = receita alvo da mídia ÷ ticket médio; cliques = pedidos ÷ taxa de compra (pedidos pagos por clique); verba = cliques × custo por clique. Arredondamos pedidos e cliques para cima. Com as premissas do cenário-base e 100% da meta atribuída à mídia, seriam <strong>R$ 43.750/mês</strong> e 12.500 cliques. O único custo observado é R$ 2,83 em 75 cliques da Busca da loja em novembro de 2026. Os demais valores são hipóteses, não médias do setor.</p>
-    <div class="callout"><strong>Limites para crescer:</strong> o cenário-base pede 5.000 cliques/mês, muito acima dos 75 do recorte de novembro. O <a href="https://support.google.com/google-ads/answer/3022575?hl=pt-BR" target="_blank" rel="noopener noreferrer">Planejador de Palavras-chave</a> deve estimar volume e CPC por categoria e região antes da escala. Além disso, com margem de contribuição hipotética de 30% e política de investir até metade dessa margem, o teto para R$ 80 mil de vendas pagas seria <strong>R$ 12 mil</strong>. Nessa condição, o cenário-base não fecha: é preciso melhorar o custo por pedido ou o ticket, e não só aumentar a verba.</div>
-    <details class="editorial-notes">
-      <summary>Pesquisa de mercado e decisões de canal</summary>
-      <ul>
-        <li><strong>Loja e concorrência:</strong> na consulta pública, a <a href="https://www.loja.elos.com.br/1x-terminacao-ti-24-kv-tam-3-sem-terminal/p" target="_blank" rel="noopener noreferrer">ficha de mufla ELOS</a> exibia especificações e formas de pagamento, mas não mostrou preço e compra nessa visualização. A <a href="https://www.eletrotrafo.com.br/media-tensao/terminacao-mufla-media-tensao" target="_blank" rel="noopener noreferrer">Eletrotrafo</a> exibe preços por modelo e a <a href="https://omegaeletrica.com.br/alta-tens-o/mufla-contratil-externa-12-20kv-662.html" target="_blank" rel="noopener noreferrer">Ômega</a> exibe preço e botão de compra. São amostras de experiência, não comparação de produtos equivalentes nem evidência do ticket da ELOS.</li>
-        <li><strong>Shopping:</strong> não contar com esse canal no orçamento inicial. O Google exige <a href="https://support.google.com/merchants/answer/12160471?hl=pt-BR" target="_blank" rel="noopener noreferrer">preço fixo exibido e compra direta</a>. Para os itens padronizados, validar preço, estoque, frete, finalização e aprovação no Merchant Center. Cadastro por si só não é o mesmo que orçamento obrigatório; <a href="https://support.google.com/merchants/answer/10249082?hl=pt-BR" target="_blank" rel="noopener noreferrer">páginas que só aceitam pedidos de cotação não atendem ao requisito de compra online</a>.</li>
-        <li><strong>Compra técnica entre empresas:</strong> usar Pesquisa para intenção de compra; YouTube para ensinar a usar a loja; LinkedIn, conteúdo técnico e carteira comercial para gerar demanda e recompra. Pesquisa <a href="https://www.mckinsey.com/capabilities/growth-marketing-and-sales/our-insights/five-fundamental-truths-how-b2b-winners-keep-growing" target="_blank" rel="noopener noreferrer">B2B Pulse</a> indica uso combinado de autosserviço e atendimento. Não é parâmetro de conversão para a ELOS. Pedidos fechados pelo comercial precisam de vínculo com o pedido; WhatsApp, cadastro e visualização não são venda.</li>
-      </ul>
-    </details>
-    <details class="editorial-notes">
-      <summary>Validação do piloto de 2027</summary>
-      <ol>
-        <li><strong>Antes de investir:</strong> validar compra de teste com identificação única, valor e moeda no GA4 e na loja; verificar cancelamentos, frete, taxas de cartão e margem por família. Confirmar demanda para muflas, emendas e terminais no Planejador.</li>
-        <li><strong>Durante o piloto:</strong> concentrar a verba em Pesquisa de alta intenção e medir pedidos pagos e receita por origem, com janela suficiente para fechar compras. Se houver pouca procura, não forçar gasto. Separar pedidos assistidos pelo comercial e excluir duplicidades.</li>
-        <li><strong>Antes de escalar:</strong> substituir as premissas por ticket, taxa de compra e custo observado. Subir em etapas só se o custo por pedido couber na margem e houver demanda, estoque e atendimento. Usar <a href="https://support.google.com/google-ads/answer/14792795?hl=pt-BR" target="_blank" rel="noopener noreferrer">lances por valor</a> apenas com valores confiáveis e histórico suficiente.</li>
-      </ol>
-    </details>
     <h3 class="editorial-subtitle">Aquisição e jornada de compra</h3>
     <div class="editorial-table-wrap" role="region" aria-label="Indicadores disponíveis da loja" tabindex="0">
       <table class="editorial-table decision-table">
@@ -1342,17 +1336,7 @@ section[id]{scroll-margin-top:0}
       <div class="mc r"><div class="mc-lbl">Custo por seguidor pago</div><div class="mc-val">R$ 7,22</div><div class="mc-sub">R$ 1.039,84 ÷ 144 seguidores em novembro</div></div>
     </div>
     <div class="callout em">📈 <strong>Check de 25/11:</strong> o gasto caiu 46,1% e o volume de seguidores pagos caiu 31,9%, enquanto o custo por seguidor melhorou. O conjunto ativo otimizava cliques de engajamento. O recorte não demonstra efeito causal das pausas anteriores. Nenhuma verba ou lance foi alterado nessa consulta.</div>
-    <h3 class="editorial-subtitle" id="linkedin-recomendacoes">Recomendação para o próximo ciclo</h3>
-    <div class="editorial-table-wrap" role="region" aria-labelledby="linkedin-recomendacoes" tabindex="0">
-      <table class="editorial-table decision-table">
-        <thead><tr><th scope="col">Objetivo</th><th scope="col">Próximo teste</th><th scope="col">Como decidir</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Seguidores qualificados</th><td>Usar Pirapora ou montagem como referência. Testar uma nova demonstração técnica por vez, mantendo público e verba comparáveis.</td><td>Comparar seguidores pagos e custo por seguidor em janelas iguais. Novembro: 144 a R$ 7,22. Usar frequência e taxa de cliques para diagnóstico, não como meta final.</td></tr>
-          <tr><th scope="row">Tráfego qualificado para a loja</th><td>Começar com post orgânico demonstrando como encontrar muflas ou emendas e consultar a ficha técnica. Levar à categoria relacionada com link identificado.</td><td>Medir visitas originadas do post, início de compra e pedidos confirmados. Não usar resultados da campanha de seguidores para justificar vendas.</td></tr>
-          <tr><th scope="row">Escala de mídia</th><td>Preservar o investimento atual no teste. Considerar verba adicional apenas quando a melhora se repetir e houver volume suficiente para comparação.</td><td>Acompanhar seguidores orgânicos e pagos separadamente. Para uma futura campanha comercial, validar compras da loja antes de decidir pelo custo por pedido.</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <p class="source-line"><a href="#linkedin-recomendacoes">Ver recomendações de campanha no Plano 2027</a>.</p>
     <div class="source-line">Histórico abaixo: página pública até 29/09 e mídia até 30/09/2026.</div>
     <div class="mgrid">
       <div class="mc s">
@@ -1449,12 +1433,91 @@ section[id]{scroll-margin-top:0}
   </div>
 </section>
 
-<section id="conteudo-linkedin" aria-labelledby="editorialTitle">
+<section id="plano-2027" aria-labelledby="planoTitle">
+  <div class="wrap">
+    <div class="stag">Planejamento · a partir de janeiro</div>
+    <h2 class="stitle" id="planoTitle">Plano 2027</h2>
+    <p class="ssub">Prioridades por plataforma, projeção da loja, apresentação e calendário de conteúdo. Valores propostos não alteram os orçamentos atuais.</p>
+    <nav class="report-subnav" aria-label="Tópicos do Plano 2027">
+      <a href="#estrategia-2027">Estratégia por plataforma</a><a href="#verba-loja">Meta e verba da loja</a><a href="#apresentacao-loja">Apresentação</a><a href="#conteudo-linkedin">Conteúdo LinkedIn</a>
+    </nav>
+    <div class="mgrid">
+      <div class="mc a"><div class="mc-lbl">Loja · meta a partir de jan/2027</div><div class="mc-val">R$ 20.000</div><div class="mc-sub">Faturamento mensal, todos os canais</div></div>
+      <div class="mc"><div class="mc-lbl">Loja · piloto sugerido</div><div class="mc-val">R$ 1.000</div><div class="mc-sub">Por mês em Pesquisa, após validar compras</div></div>
+      <div class="mc s"><div class="mc-lbl">Loja · cenário-base</div><div class="mc-val">R$ 1.750</div><div class="mc-sub">Por mês em mídia para buscar R$ 8 mil atribuídos. Simulação.</div></div>
+    </div>
+    <h3 class="editorial-subtitle" id="estrategia-2027">Estratégia por plataforma</h3>
+    <div class="editorial-table-wrap" role="region" aria-labelledby="estrategia-2027" tabindex="0">
+      <table class="editorial-table decision-table plan-table">
+        <thead><tr><th scope="col">Canal</th><th scope="col">O que funcionou em 2026</th><th scope="col">Teste, criativo e verba para 2027</th><th scope="col">Critério de decisão</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Google Pesquisa</th><td>Marca registrou 1 ação de contato e 12 ações telefônicas atribuídas em novembro. Busca da loja gerou 75 cliques a R$ 2,83.</td><td>Separar Marca e Loja. Referência observada de Marca: R$ 50/dia; sem incremento proposto. Loja: R$ 1 mil/mês no piloto, com anúncios de muflas internas e externas por aplicação e tensão.</td><td>Termos com intenção comercial, pedidos pagos e custo por pedido. Validar estoque, margem e rastreamento antes de ampliar.</td></tr>
+          <tr><th scope="row">YouTube</th><td>41.137 visualizações TrueView de novos vídeos em 18–24/11, por R$ 327,36. Não são leads.</td><td>Separar institucional da loja. Referência institucional observada: R$ 50/dia. Testar vídeo de 30s mostrando busca, ficha técnica e pagamento em até 3x; sem nova verba aprovada nem contar com crédito não conciliado.</td><td>Retenção e custo por visualização. Para o vídeo da loja, usar link identificado e acompanhar visitas e compras validadas.</td></tr>
+          <tr><th scope="row">LinkedIn</th><td>11.214 seguidores em 23/11. Novembro: 144 pagos a R$ 7,22, contra 74 a R$ 8,99 em setembro.</td><td>Cerca de R$ 1 mil/mês como referência, não aumento. Manter Pirapora e montagem como comparação; testar uma demonstração técnica por vez. Case territorial e guia de compra no orgânico.</td><td>Seguidores pagos e custo por seguidor em janelas iguais. Tráfego e pedidos da loja em relatório separado.</td></tr>
+          <tr><th scope="row">Meta · Instagram</th><td>Emenda em média tensão teve 40 seguidores atribuídos no orgânico. Treinamento Técnico já trouxe visitas ao perfil em mídia.</td><td>Usar os dados de dezembro antes de definir verba de 2027. Se o resultado justificar, testar até R$ 1 mil brutos em 30 dias, sujeito à aprovação. Alternar Treinamento, Emenda e QDEP elegíveis com destino ao perfil.</td><td>Seguidores novos, custo por seguidor pago e crescimento líquido. Visitas ao perfil são uma etapa. Dobrar a base é objetivo, não garantia.</td></tr>
+          <tr><th scope="row">Site, Blog e SEO</th><td>O orgânico respondeu por 27,8% das sessões em novembro. Artigos técnicos atraem tráfego orgânico.</td><td>Sem verba de mídia adicional. Criar guias de seleção, aplicações e manutenção com links para as fichas da loja. Conferir domínio, catálogo público e cadastro.</td><td>Sessões orgânicas, leitura dos artigos, visitas aos produtos e compras por origem. Conciliar com pedidos da loja.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout"><strong>Sequência:</strong> validar compra, medir margem e checar demanda por categoria. Rodar o piloto em Pesquisa por 6 a 8 semanas. Reavaliar verba com pedidos pagos e custo por pedido; não somar referências de 2026 como se fossem aprovações de 2027.</div>
+    <h3 class="editorial-subtitle" id="verba-loja">Quanto investir em 2027?</h3>
+    <div class="callout em"><strong>Sugestão:</strong> reservar <strong>R$ 1 mil/mês para um piloto</strong> de 6 a 8 semanas, após validar compra e medição. Concentrar em Google Pesquisa, em produtos com estoque e margem. O valor está alinhado à referência da Busca da loja. Só ampliar após confirmar compras, margem e procura. O cenário-base de R$ 1.750/mês é uma simulação, não uma verba aprovada.</div>
+    <div class="editorial-table-wrap" role="region" aria-label="Cenários de investimento em Ads da loja" tabindex="0">
+      <table class="editorial-table decision-table">
+        <caption>Simulação mensal: R$ 8 mil de vendas atribuídas à mídia (40% da meta). Os outros R$ 12 mil teriam de vir de vendas da loja por outros canais.</caption>
+        <thead><tr><th scope="col">Cenário</th><th scope="col">Ticket médio / taxa de compra / custo por clique</th><th scope="col">Pedidos / cliques necessários</th><th scope="col">Verba mensal</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Favorável</th><td>R$ 3.000 · 1,2% · R$ 2,83</td><td>3 · 250</td><td>R$ 707,50</td></tr>
+          <tr><th scope="row">Base</th><td>R$ 2.000 · 0,8% · R$ 3,50</td><td>4 · 500</td><td><strong>R$ 1.750</strong></td></tr>
+          <tr><th scope="row">Pressionado</th><td>R$ 1.500 · 0,5% · R$ 4,00</td><td>6 · 1.200</td><td>R$ 4.800</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="source-line">Pedidos = receita alvo da mídia ÷ ticket médio; cliques = pedidos ÷ taxa de compra (pedidos pagos por clique); verba = cliques × custo por clique. Arredondamos pedidos e cliques para cima. Com as premissas do cenário-base e 100% da meta atribuída à mídia, seriam <strong>R$ 4.375/mês</strong> e 1.250 cliques. O único custo observado é R$ 2,83 em 75 cliques da Busca da loja em novembro de 2026. Os demais valores são hipóteses, não médias do setor.</p>
+    <div class="callout"><strong>Limites para crescer:</strong> o cenário-base pede 500 cliques/mês, acima dos 75 do recorte de novembro. O <a href="https://support.google.com/google-ads/answer/3022575?hl=pt-BR" target="_blank" rel="noopener noreferrer">Planejador de Palavras-chave</a> deve estimar volume e CPC por categoria e região antes da escala. Além disso, com margem de contribuição hipotética de 30% e política de investir até metade dessa margem, o teto para R$ 8 mil atribuídos à mídia seria <strong>R$ 1.200</strong>. Nessa condição, o cenário-base não fecha: é preciso melhorar o custo por pedido ou o ticket, e não só aumentar a verba.</div>
+    <details class="editorial-notes">
+      <summary>Pesquisa de mercado e decisões de canal</summary>
+      <ul>
+        <li><strong>Loja e concorrência:</strong> na consulta pública, a <a href="https://www.loja.elos.com.br/1x-terminacao-ti-24-kv-tam-3-sem-terminal/p" target="_blank" rel="noopener noreferrer">ficha de mufla ELOS</a> exibia especificações e formas de pagamento, mas não mostrou preço e compra nessa visualização. A <a href="https://www.eletrotrafo.com.br/media-tensao/terminacao-mufla-media-tensao" target="_blank" rel="noopener noreferrer">Eletrotrafo</a> exibe preços por modelo e a <a href="https://omegaeletrica.com.br/alta-tens-o/mufla-contratil-externa-12-20kv-662.html" target="_blank" rel="noopener noreferrer">Ômega</a> exibe preço e botão de compra. São amostras de experiência, não comparação de produtos equivalentes nem evidência do ticket da ELOS.</li>
+        <li><strong>Shopping:</strong> não contar com esse canal no orçamento inicial. O Google exige <a href="https://support.google.com/merchants/answer/12160471?hl=pt-BR" target="_blank" rel="noopener noreferrer">preço fixo exibido e compra direta</a>. Para os itens padronizados, validar preço, estoque, frete, finalização e aprovação no Merchant Center. Cadastro por si só não é o mesmo que orçamento obrigatório; <a href="https://support.google.com/merchants/answer/10249082?hl=pt-BR" target="_blank" rel="noopener noreferrer">páginas que só aceitam pedidos de cotação não atendem ao requisito de compra online</a>.</li>
+        <li><strong>Compra técnica entre empresas:</strong> usar Pesquisa para intenção de compra; YouTube para ensinar a usar a loja; LinkedIn, conteúdo técnico e carteira comercial para gerar demanda e recompra. Pesquisa <a href="https://www.mckinsey.com/capabilities/growth-marketing-and-sales/our-insights/five-fundamental-truths-how-b2b-winners-keep-growing" target="_blank" rel="noopener noreferrer">B2B Pulse</a> indica uso combinado de autosserviço e atendimento. Não é parâmetro de conversão para a ELOS. Pedidos fechados pelo comercial precisam de vínculo com o pedido; WhatsApp, cadastro e visualização não são venda.</li>
+      </ul>
+    </details>
+    <details class="editorial-notes">
+      <summary>Validação do piloto de 2027</summary>
+      <ol>
+        <li><strong>Antes de investir:</strong> validar compra de teste com identificação única, valor e moeda no GA4 e na loja; verificar cancelamentos, frete, taxas de cartão e margem por família. Confirmar demanda para muflas, emendas e terminais no Planejador.</li>
+        <li><strong>Durante o piloto:</strong> concentrar a verba em Pesquisa de alta intenção e medir pedidos pagos e receita por origem, com janela suficiente para fechar compras. Se houver pouca procura, não forçar gasto. Separar pedidos assistidos pelo comercial e excluir duplicidades.</li>
+        <li><strong>Antes de escalar:</strong> substituir as premissas por ticket, taxa de compra e custo observado. Subir em etapas só se o custo por pedido couber na margem e houver demanda, estoque e atendimento. Usar <a href="https://support.google.com/google-ads/answer/14792795?hl=pt-BR" target="_blank" rel="noopener noreferrer">lances por valor</a> apenas com valores confiáveis e histórico suficiente.</li>
+      </ol>
+    </details>
+    <h3 class="editorial-subtitle" id="apresentacao-loja">Apresentação de Desempenho</h3>
+    <div class="plan-deck">
+      <img src="elos-plano-2027-capa.png" alt="Capa da apresentação Plano de Desempenho 2027 da ELOS" width="1280" height="720" loading="lazy">
+      <div>
+        <h4>ELOS · Plano de Desempenho 2027</h4>
+        <p>Apresentação da Vyve com diagnóstico da loja, caminhos de compra, plano de mídia, medição e primeiros 90 dias. Para a meta e as verbas atualizadas, vale o quadro deste relatório.</p>
+        <a class="asset-link" href="ELOS-Plano-de-Desempenho-2027.pptx" download>Baixar apresentação (PowerPoint)</a>
+      </div>
+    </div>
+  </div>
+  <div id="conteudo-linkedin" class="plan-editorial" role="region" aria-labelledby="editorialTitle">
   <div class="wrap">
     <div class="stag">08 · Conteúdo e planejamento</div>
     <h2 class="stitle" id="editorialTitle">LinkedIn · Conteúdo 2027</h2>
     <div class="ssub">114 publicações únicas criadas de 01/01 a 22/11/2026. Rankings exclusivamente orgânicos, com métricas acumuladas na consulta de 23/11. Datas em UTC. O filtro desta seção é independente do GA4.</div>
     <div class="callout em"><strong>O que repetir:</strong> demonstrações de aplicação e falhas reais, cases com benefício operacional e materiais técnicos detalhados. <strong>O que não concluir:</strong> alcance alto ou cliques em carrosséis não comprovam geração de leads. Reposts sem métricas não são fracassos nem resultados zero.</div>
+    <h3 class="editorial-subtitle" id="linkedin-recomendacoes">Recomendações de LinkedIn Ads</h3>
+    <div class="editorial-table-wrap" role="region" aria-labelledby="linkedin-recomendacoes" tabindex="0">
+      <table class="editorial-table decision-table">
+        <thead><tr><th scope="col">Objetivo</th><th scope="col">Próximo teste</th><th scope="col">Como decidir</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Seguidores qualificados</th><td>Usar Pirapora ou montagem como referência. Testar uma nova demonstração técnica por vez, mantendo público e verba comparáveis.</td><td>Comparar seguidores pagos e custo por seguidor em janelas iguais. Novembro: 144 a R$ 7,22. Usar frequência e taxa de cliques para diagnóstico, não como meta final.</td></tr>
+          <tr><th scope="row">Tráfego qualificado para a loja</th><td>Começar com post orgânico demonstrando como encontrar muflas ou emendas e consultar a ficha técnica. Levar à categoria relacionada com link identificado.</td><td>Medir visitas originadas do post, início de compra e pedidos confirmados. Não usar resultados da campanha de seguidores para justificar vendas.</td></tr>
+          <tr><th scope="row">Escala de mídia</th><td>Preservar o investimento atual no teste. Considerar verba adicional apenas quando a melhora se repetir e houver volume suficiente para comparação.</td><td>Acompanhar seguidores orgânicos e pagos separadamente. Para uma futura campanha comercial, validar compras da loja antes de decidir pelo custo por pedido.</td></tr>
+        </tbody>
+      </table>
+    </div>
     <div class="editorial-tabs" role="tablist" aria-label="Análise de conteúdo LinkedIn">
       <button id="content-tab-all" role="tab" aria-selected="true" aria-controls="contentPanel" data-content-view="all" type="button">Visão geral</button>
       <button id="content-tab-brasil" role="tab" aria-selected="false" aria-controls="contentPanel" data-content-view="brasil" tabindex="-1" type="button">ELOS pelo Brasil</button>
@@ -1519,6 +1582,7 @@ section[id]{scroll-margin-top:0}
     </ul></details>
     <noscript><p>A tabela filtrável exige JavaScript. Os destaques, as fontes e a pauta acima continuam disponíveis.</p></noscript>
   </div>
+  </div>
 </section>
 
 <!-- PLANO DE AÇÃO -->
@@ -1554,9 +1618,9 @@ section[id]{scroll-margin-top:0}
       </div>
       <div class="ns">
         <div class="ns-num">05</div>
-        <div class="ns-title">📱 Meta Ads: retorno solicitado</div>
-        <div class="ns-desc">Campanhas de Instagram e Facebook previstas até 30/12. Antes de publicar, conferir Reels, anúncios anteriores e a configuração de entrega. Não há entrega de dezembro confirmada neste painel.</div>
-        <span class="ns-tag">Planejado</span>
+        <div class="ns-title">📱 Meta Ads: seguidores do Instagram</div>
+        <div class="ns-desc">Publicada em 01/12 a campanha com destino ao perfil da ELOS. A campanha de visualizações foi desativada para evitar sobreposição de verba. Acompanhar seguidores atribuídos, crescimento líquido e custo por seguidor; a publicação não confirma entrega.</div>
+        <span class="ns-tag">Publicada · processamento na conferência</span>
       </div>
       <div class="ns">
         <div class="ns-num">06</div>
@@ -1630,7 +1694,7 @@ menuToggle.addEventListener('click', () => {
   menuToggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
   menuToggle.textContent = open ? '×' : '☰';
 });
-document.querySelectorAll('#nav .nav-a').forEach(link => link.addEventListener('click', () => {
+document.querySelectorAll('#nav a.nav-a').forEach(link => link.addEventListener('click', () => {
   document.body.classList.remove('nav-open');
   menuToggle.setAttribute('aria-expanded', 'false');
   menuToggle.setAttribute('aria-label', 'Abrir menu');
@@ -1654,7 +1718,7 @@ document.querySelectorAll('.bar, .pbfill').forEach(el => {
 
 // Active nav highlight
 const sections = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('.nav-a');
+const navLinks = document.querySelectorAll('#nav a.nav-a');
 function updateActiveNav(){
   let cur = '';
   const navOffset = document.querySelector('.topbar').offsetHeight + 24;
