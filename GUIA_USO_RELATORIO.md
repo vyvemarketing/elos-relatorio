@@ -35,9 +35,13 @@ Os gráficos mensais incluem outubro e novembro completo. Páginas e Blog trazem
 
 ### E-commerce
 
-Abra **E-commerce** no menu lateral. A meta mensal de R$ 200 mil é comercial, não receita atribuída a anúncios. Cada indicador traz o recorte da fonte. O filtro geral do GA4 não altera esse bloco e cliques de WhatsApp não contam como pedidos.
+Abra **E-commerce** no menu lateral. A meta comercial de R$ 200 mil/mês vale a partir de janeiro de 2027. Cada indicador traz o recorte da fonte. O filtro geral do GA4 não altera esse bloco e cliques de WhatsApp não contam como pedidos.
 
-Para preencher o faturamento e o percentual atingido, importe o fechamento mensal de pedidos pagos da loja e desconte cancelamentos e estornos. Mantenha o critério de frete explícito e consistente. Valide o GA4 por identificador único de pedido para analisar aquisição, sem usar a receita agregada do site como faturamento da loja. Sem esse fechamento, exiba **Não apurado**, nunca zero.
+Em **Quanto investir em 2027?**, o piloto sugerido e os cenários usam premissas de planejamento, não resultados projetados pelo Google Ads. Substitua participação da mídia na meta, ticket, taxa de compra e custo por clique pelos valores validados no piloto. Confira demanda e limite de custo pela margem antes de ampliar.
+
+Para preencher o faturamento e, a partir de 2027, o percentual atingido, importe o fechamento mensal de pedidos pagos da loja e desconte cancelamentos e estornos. Mantenha o critério de frete explícito e consistente. Valide o GA4 por identificador único de pedido para analisar aquisição, sem usar a receita agregada do site como faturamento da loja. Sem esse fechamento, exiba **Não apurado**, nunca zero.
+
+Abra **Balanço de mídia** para os resultados de 2026. Só publique variação contra 2025 depois de conciliar as mesmas datas e métricas em ambos os anos.
 
 ### Conteúdo LinkedIn para 2027
 
