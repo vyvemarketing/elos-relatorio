@@ -33,6 +33,12 @@ Quando um intervalo contém lacunas, os cards mostram um asterisco e o aviso inf
 
 Os gráficos mensais incluem outubro e novembro completo. Páginas e Blog trazem novembro e mantêm os históricos identificados. Esses quadros não acompanham o filtro de acessos. Google Ads, LinkedIn e Meta têm períodos próprios em cada bloco.
 
+### E-commerce
+
+Abra **E-commerce** no menu lateral. A meta mensal de R$ 200 mil é comercial, não receita atribuída a anúncios. Cada indicador traz o recorte da fonte. O filtro geral do GA4 não altera esse bloco e cliques de WhatsApp não contam como pedidos.
+
+Para preencher o faturamento e o percentual atingido, importe o fechamento mensal de pedidos pagos da loja e desconte cancelamentos e estornos. Mantenha o critério de frete explícito e consistente. Valide o GA4 por identificador único de pedido para analisar aquisição, sem usar a receita agregada do site como faturamento da loja. Sem esse fechamento, exiba **Não apurado**, nunca zero.
+
 ### Conteúdo LinkedIn para 2027
 
 1. Abra **Conteúdo LinkedIn · 2027**, próximo ao fim do menu lateral.

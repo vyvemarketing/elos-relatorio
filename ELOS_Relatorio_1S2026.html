@@ -448,7 +448,7 @@ footer{background:#0c1520;border-top:1px solid var(--border);padding:28px 0}
 </style>
 <style id="linkedin-editorial-styles">
 html{scroll-behavior:auto;scroll-padding-top:calc(var(--report-topbar-height,88px) + 16px)}
-section{scroll-margin-top:0}
+section[id]{scroll-margin-top:0}
 #conteudo-linkedin{letter-spacing:0}
 .editorial-tabs{display:flex;gap:5px;flex-wrap:wrap;border-bottom:1px solid var(--border2);padding-bottom:10px;margin:22px 0 16px}
 .editorial-tabs button,.editorial-controls button,.editorial-pagination button{font:inherit;cursor:pointer;border:1px solid var(--border2);border-radius:4px;background:var(--bg3);color:var(--txt2);padding:9px 12px;min-height:38px}
@@ -472,11 +472,17 @@ section{scroll-margin-top:0}
 .editorial-notes{margin:20px 0;color:var(--mt2);font-size:12px;line-height:1.7}
 .editorial-notes summary{cursor:pointer;color:var(--txt);padding:10px 0;font-weight:700}
 .editorial-notes ul{padding-left:20px}
+.editorial-notes ol{padding-left:20px}
 .editorial-subtitle{font-size:16px;color:var(--txt);margin:24px 0 12px}
 .editorial-error{color:var(--rose);margin-bottom:12px;font-size:12px}
 .editorial-status{font-size:12px;color:var(--mt2);margin:10px 0}
 #contentKpis .mc-val{font-size:27px!important}
+#ecommerce .mc-val{font-size:28px!important;overflow-wrap:anywhere}
+.decision-table{min-width:530px}
+.decision-table th,.decision-table td{text-align:left;white-space:normal}
+.decision-table th[scope="row"]{width:24%;font-size:12px;background:transparent;color:var(--txt)}
 @media(max-width:760px){.editorial-controls label{flex-basis:calc(50% - 10px);min-width:0}.editorial-controls button{flex:1}.editorial-tabs button{font-size:11px;padding:8px}.editorial-table a{max-width:260px}}
+@media(max-width:480px){#ecommerce .mc:first-child{grid-column:1/-1}}
 @media print{.editorial-controls,.editorial-tabs,.editorial-pagination{display:none}.editorial-table-wrap{overflow:visible}.editorial-table{min-width:0;font-size:9px}.editorial-table a{min-width:0}}
 </style>
 </head>
@@ -503,6 +509,7 @@ section{scroll-margin-top:0}
   <a href="#meta" class="nav-a"><span class="nav-ico">M</span>Meta Ads</a>
   <a href="#linkedin" class="nav-a"><span class="nav-ico">in</span>LinkedIn</a>
   <div class="nav-group">Conteúdo e conversão</div>
+  <a href="#ecommerce" class="nav-a"><span class="nav-ico" aria-hidden="true">▣</span>E-commerce</a>
   <a href="#leads" class="nav-a"><span class="nav-ico">◎</span>Leads</a>
   <a href="#paginas" class="nav-a"><span class="nav-ico">▤</span>Páginas</a>
   <a href="#blog" class="nav-a"><span class="nav-ico">✎</span>Blog e SEO</a>
@@ -605,14 +612,14 @@ section{scroll-margin-top:0}
           <div class="exec-note">01–30/11 · total exibido pelo Google Ads</div>
         </div>
       </div>
-      <aside class="exec-priority" aria-label="Prioridade de crescimento no LinkedIn">
-        <span class="data-status">Objetivo ativo</span>
+      <aside class="exec-priority" aria-label="Prioridades de crescimento">
+        <span class="data-status">Próximo ciclo</span>
         <h3>Acompanhar a loja e o LinkedIn</h3>
-        <p>Busca da loja e novos vídeos já entregando. Validar formulários e contatos antes de mudar a otimização. No LinkedIn, o custo por seguidor melhorou na comparação semanal, sem comprovação de efeito causal.</p>
+        <p>A loja tem meta de R$ 200 mil por mês. O primeiro passo é confirmar pedidos e receita antes de ampliar mídia. No LinkedIn, a meta de 11 mil seguidores foi superada; o próximo ciclo deve medir volume e custo por seguidor, sem confundir cliques com crescimento.</p>
         <div class="priority-list">
-          <div class="priority-item"><span class="priority-num">01</span><span class="priority-text">Validar formulários e conversões da loja no Google Ads, preservando o WhatsApp já medido.</span></div>
-          <div class="priority-item"><span class="priority-num">02</span><span class="priority-text">Acompanhar os três vídeos e o limite total de R$ 2.400 até 01/01/2027.</span></div>
-          <div class="priority-item"><span class="priority-num">03</span><span class="priority-text">Acompanhar semanalmente seguidores pagos, orgânicos e sinais comerciais reais.</span></div>
+          <div class="priority-item"><span class="priority-num">01</span><span class="priority-text"><a href="#ecommerce">E-commerce:</a> conciliar vendas da loja com as compras medidas e identificar abandono no cadastro e no checkout.</span></div>
+          <div class="priority-item"><span class="priority-num">02</span><span class="priority-text">YouTube: preparar vídeo de 30 segundos para a loja, separado da campanha institucional.</span></div>
+          <div class="priority-item"><span class="priority-num">03</span><span class="priority-text"><a href="#linkedin">LinkedIn:</a> manter os cases de referência e testar um criativo por vez, com seguidores e custo por seguidor como critério.</span></div>
         </div>
       </aside>
     </div>
@@ -1085,6 +1092,39 @@ section{scroll-margin-top:0}
   </div>
 </section>
 
+<section id="ecommerce" aria-labelledby="shopTitle">
+  <div class="wrap">
+    <div class="stag">Loja ELOS · desempenho comercial</div>
+    <h2 class="stitle" id="shopTitle">E-commerce</h2>
+    <p class="ssub">Meta mensal informada pela ELOS. Indicadores da loja têm períodos próprios e não mudam com o filtro geral do site.</p>
+    <div class="mgrid">
+      <div class="mc a"><div class="mc-lbl">Meta de faturamento mensal</div><div class="mc-val">R$ 200.000</div><div class="mc-sub">Objetivo comercial, não previsão de vendas pela mídia</div></div>
+      <div class="mc"><div class="mc-lbl">Faturamento confirmado · novembro</div><div class="mc-val">Não apurado</div><div class="mc-sub">Falta o fechamento de pedidos da loja</div></div>
+      <div class="mc"><div class="mc-lbl">Meta atingida · novembro</div><div class="mc-val">Não calculado</div><div class="mc-sub">Faturamento confirmado ÷ R$ 200.000</div></div>
+    </div>
+    <h3 class="editorial-subtitle">Aquisição e jornada de compra</h3>
+    <div class="editorial-table-wrap" role="region" aria-label="Indicadores disponíveis da loja" tabindex="0">
+      <table class="editorial-table decision-table">
+        <caption>Indicadores disponíveis da loja · novembro de 2026</caption>
+        <thead><tr><th scope="col">Indicador</th><th scope="col">Resultado</th><th scope="col">Fonte e leitura</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Busca da loja · Muflas</th><td>75 cliques · R$ 212,56 · R$ 2,83 por clique</td><td>Google Ads, 01–30/11. Sem registros nas colunas Contato e Lead telefônico. Cliques não são sessões nem vendas.</td></tr>
+          <tr><th scope="row">Cliques no WhatsApp da loja</th><td>18 eventos · 15 usuários</td><td>GA4 filtrado pelo domínio da loja, apenas 01–15/11. Não confirma conversa nem pedido.</td></tr>
+          <tr><th scope="row">Produto, carrinho e início de pagamento</th><td>Sem consolidação exclusiva da loja</td><td>Validar no GA4 as etapas do catálogo até o pagamento, sem misturar site institucional e loja.</td></tr>
+          <tr><th scope="row">Pedidos pagos, ticket médio e receita</th><td>Não apurados</td><td>Usar pedidos da plataforma da loja, descontar cancelamentos e estornos e conciliar compras do GA4 pelo identificador do pedido.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout em"><strong>Condição comercial:</strong> a <a href="https://www.loja.elos.com.br/" target="_blank" rel="noopener noreferrer">Loja ELOS</a> anuncia pagamento no cartão em até 3x. Para o YouTube, demonstrar a busca, a ficha técnica e o fluxo real da loja em 30 segundos. Conferir as condições da conta de demonstração antes de filmar a finalização.</div>
+    <div class="callout"><strong>Investimento:</strong> cerca de R$ 1 mil/mês na Busca da loja é verba de teste. Para atribuir os R$ 200 mil integralmente a essa mídia, seria necessário retorno de 200 vezes o valor investido. Definir quanto da meta cabe a cada canal e só ampliar verba após confirmar vendas, margem e custo por pedido.</div>
+    <details class="editorial-notes"><summary>Como fechar a loja todo mês</summary><ol>
+      <li>Extrair pedidos pagos, cancelados e estornados. Usar a mesma regra de faturamento em todos os meses; informar se o valor inclui frete. Registrar pedidos válidos e o ticket médio.</li>
+      <li>Conferir uma compra de teste com o time da loja: valor, moeda e um identificador único por pedido, sem duplicação ao recarregar. Separar cadastro, orçamento e WhatsApp de uma compra concluída. <a href="https://support.google.com/analytics/answer/12313109?hl=pt-BR" target="_blank" rel="noopener noreferrer">Documentação de compras no GA4</a>.</li>
+      <li>Comparar receita, pedidos e custo por pedido por canal. Usar links identificados para LinkedIn e YouTube; não creditar a eles toda a receita da loja.</li>
+    </ol></details>
+  </div>
+</section>
+
 <!-- ==============================
      06 — LEADS
 ============================== -->
@@ -1250,6 +1290,17 @@ section{scroll-margin-top:0}
       <div class="mc r"><div class="mc-lbl">Custo por seguidor pago</div><div class="mc-val">R$ 7,22</div><div class="mc-sub">R$ 1.039,84 ÷ 144 seguidores em novembro</div></div>
     </div>
     <div class="callout em">📈 <strong>Check de 25/11:</strong> o gasto caiu 46,1% e o volume de seguidores pagos caiu 31,9%, enquanto o custo por seguidor melhorou. O conjunto ativo otimizava cliques de engajamento. O recorte não demonstra efeito causal das pausas anteriores. Nenhuma verba ou lance foi alterado nessa consulta.</div>
+    <h3 class="editorial-subtitle" id="linkedin-recomendacoes">Recomendação para o próximo ciclo</h3>
+    <div class="editorial-table-wrap" role="region" aria-labelledby="linkedin-recomendacoes" tabindex="0">
+      <table class="editorial-table decision-table">
+        <thead><tr><th scope="col">Objetivo</th><th scope="col">Próximo teste</th><th scope="col">Como decidir</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Seguidores qualificados</th><td>Usar Pirapora ou montagem como referência. Testar uma nova demonstração técnica por vez, mantendo público e verba comparáveis.</td><td>Comparar seguidores pagos e custo por seguidor em janelas iguais. Novembro: 144 a R$ 7,22. Usar frequência e taxa de cliques para diagnóstico, não como meta final.</td></tr>
+          <tr><th scope="row">Tráfego qualificado para a loja</th><td>Começar com post orgânico demonstrando como encontrar muflas ou emendas e consultar a ficha técnica. Levar à categoria relacionada com link identificado.</td><td>Medir visitas originadas do post, início de compra e pedidos confirmados. Não usar resultados da campanha de seguidores para justificar vendas.</td></tr>
+          <tr><th scope="row">Escala de mídia</th><td>Preservar o investimento atual no teste. Considerar verba adicional apenas quando a melhora se repetir e houver volume suficiente para comparação.</td><td>Acompanhar seguidores orgânicos e pagos separadamente. Para uma futura campanha comercial, validar compras da loja antes de decidir pelo custo por pedido.</td></tr>
+        </tbody>
+      </table>
+    </div>
     <div class="source-line">Histórico abaixo: página pública até 29/09 e mídia até 30/09/2026.</div>
     <div class="mgrid">
       <div class="mc s">
@@ -1397,13 +1448,13 @@ section{scroll-margin-top:0}
       </table>
     </div>
     <h3 class="editorial-subtitle">Pauta Inicial de 2027</h3>
-    <p class="editorial-status">Proposta de teste mensal, não previsão de resultado: 8 publicações, distribuídas ao longo de quatro semanas.</p>
+    <p class="editorial-status">Piloto de 8 publicações em quatro semanas. Comparar cada post aos 7 e 30 dias; comparar formatos semelhantes e separar resultados orgânicos de mídia.</p>
     <div class="editorial-table-wrap"><table class="editorial-table"><thead><tr><th>Linha</th><th>Volume / mês</th><th>Critério de avaliação</th></tr></thead><tbody>
       <tr><td>Demonstração técnica em vídeo</td><td>2</td><td>Mediana de impressões e visualizações em 30 dias; comentários com dúvidas técnicas.</td></tr>
       <tr><td>ELOS pelo Brasil · problema e solução</td><td>2</td><td>Reações, compartilhamentos e visitas comerciais rastreadas; cidades e clientes identificados.</td></tr>
       <tr><td>Guia técnico em documento</td><td>2</td><td>Cliques e engajamento, comparados com outros documentos; não com leads.</td></tr>
       <tr><td>Repost comentado de parceiro / treinamento</td><td>1</td><td>Comentário próprio da ELOS e interação de profissionais do setor.</td></tr>
-      <tr><td>Blog / SEO com aplicação prática</td><td>1</td><td>Links identificados por campanha, sessões engajadas e contatos confirmados no site.</td></tr>
+      <tr><td>Guia de compra / aplicação prática</td><td>1</td><td>Usar uma dúvida do Blog ou da equipe comercial para explicar a escolha do produto. Link identificado para a categoria; medir visitas e etapas de compra da loja.</td></tr>
     </tbody></table></div>
     <details class="editorial-notes"><summary>Fontes, Método e Limitações</summary><ul>
       <li>Fonte: exportação oficial de Conteúdo da LinkedIn Page ELOS, 01/01–22/11/2026, consultada em 23/11. As datas filtram a criação das publicações; os números por post são acumulados na consulta, não somente atividades no intervalo. Dados diários podem atrasar até dois dias.</li>
@@ -1476,8 +1527,8 @@ section{scroll-margin-top:0}
         </div>
         <div>
           <div style="font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--mt);margin-bottom:4px">LinkedIn Ads</div>
-          <div style="font-family:var(--fd);font-size:32px;color:var(--txt)">CTR ≥ 2,5%</div>
-          <div style="font-size:11px;color:var(--mt)">Referência operacional; 1,68% em 18–24/11</div>
+          <div style="font-family:var(--fd);font-size:32px;color:var(--txt)">R$ 7,22</div>
+          <div style="font-size:11px;color:var(--mt)">Referência de novembro por seguidor pago; melhorar sem perder volume</div>
         </div>
         <div>
           <div style="font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--mt);margin-bottom:4px">Google Ads</div>
