@@ -490,6 +490,10 @@ section[id]{scroll-margin-top:0}
 .report-subnav{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 22px;padding-bottom:12px;border-bottom:1px solid var(--border)}
 .report-subnav a,.ssub a{color:var(--sky);font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .client-desc a{color:var(--sky);text-decoration:underline;text-underline-offset:2px}
+[data-m="leads"].metric-status{font-size:16px;line-height:1.25}
+#contato-mensal .chart-bars{min-width:0;height:194px;gap:7px}
+#contato-mensal .bar{background:var(--sky)}
+#contato-mensal .bval{color:var(--txt2)}
 .report-subnav a{font-size:12px}
 .period-detail+.period-detail,.plan-editorial{margin-top:34px;padding-top:28px;border-top:1px solid var(--border)}
 .plan-table{min-width:760px}
@@ -749,7 +753,7 @@ section[id]{scroll-margin-top:0}
         <h4>🎯 Leads e ações comerciais</h4>
         <div class="irow"><span>Busca de marca</span><span>1 lead telefônico no mês</span></div>
         <div class="irow"><span>WhatsApp no mês</span><span>857 cliques registrados</span></div>
-        <div class="irow"><span>Formulário legado</span><span>0 generate_lead</span></div>
+        <div class="irow"><span>Evento de lead</span><span>Sem registro no GA4</span></div>
       </div>
       <div class="ic">
         <h4>▶️ YouTube separado</h4>
@@ -1189,29 +1193,35 @@ section[id]{scroll-margin-top:0}
     </div>
 
     <div class="callout" id="mudanca-leads">
-      <strong>O registro de leads parou em junho; os contatos reais não foram apurados.</strong> Os 544 eventos <code>generate_lead</code> do consolidado até 30/11 já aparecem integralmente na base diária de 01/01 a 10/06. Em 10/06 houve 3 eventos de lead e 2 cliques no WhatsApp. Em 11/06 foram 0 eventos de lead e 21 cliques no WhatsApp. Esse corte não é causado pelo filtro do painel. Pode refletir uma mudança na medição ou no fluxo de contato; a causa ainda não foi confirmada.
+      <strong>O recebimento de leads continuou, segundo a equipe.</strong> O total mensal de leads comerciais ainda não foi conciliado. A partir de 11/06, o evento de lead deixou de aparecer na base do GA4 usada neste painel. Os cliques abaixo mostram procura por contato, não conversas ou leads confirmados.
     </div>
-    <div class="chart-box" style="margin-top:28px" id="historico-leads">
-      <div style="font-family:var(--fd);font-size:18px;color:var(--txt);margin-bottom:14px">📈 Eventos de lead registrados por mês</div>
+    <figure class="chart-box" id="contato-mensal">
+      <figcaption class="editorial-subtitle" style="margin-top:0">Cliques no WhatsApp por mês</figcaption>
       <div class="chart-bars">
-        <div class="bcol"><div class="bar" style="height:106px"><span class="bval">75</span></div><span class="blbl">Jan</span></div>
-        <div class="bcol"><div class="bar" style="height:98px"><span class="bval">69</span></div><span class="blbl">Fev</span></div>
-        <div class="bcol"><div class="bar" style="height:129px"><span class="bval">91</span></div><span class="blbl">Mar</span></div>
-        <div class="bcol"><div class="bar" style="height:220px"><span class="bval" style="color:var(--em)">155 ⭐</span></div><span class="blbl pk">Abr</span></div>
-        <div class="bcol"><div class="bar" style="height:175px"><span class="bval">123</span></div><span class="blbl">Mai</span></div>
-        <div class="bcol"><div class="bar" style="height:44px"><span class="bval">31</span></div><span class="blbl">Jun</span></div>
-        <div class="bcol"><div class="bar gray" style="height:6px"><span class="bval">0</span></div><span class="blbl" style="color:var(--mt)">Jul</span></div>
-        <div class="bcol"><div class="bar gray" style="height:6px"><span class="bval">0*</span></div><span class="blbl" style="color:var(--mt)">Ago</span></div>
-        <div class="bcol"><div class="bar gray" style="height:6px"><span class="bval">0</span></div><span class="blbl" style="color:var(--mt)">Set</span></div>
-        <div class="bcol"><div class="bar gray" style="height:6px"><span class="bval">0</span></div><span class="blbl">Out</span></div>
-        <div class="bcol"><div class="bar gray" style="height:6px"><span class="bval">0</span></div><span class="blbl">Nov</span></div>
+        <div class="bcol"><div class="bar" style="height:41px"><span class="bval">235</span></div><span class="blbl">Jul</span></div>
+        <div class="bcol"><div class="bar" style="height:66px"><span class="bval">376</span></div><span class="blbl">Ago*</span></div>
+        <div class="bcol"><div class="bar" style="height:150px"><span class="bval">857</span></div><span class="blbl">Set</span></div>
+        <div class="bcol"><div class="bar" style="height:43px"><span class="bval">244</span></div><span class="blbl">Out</span></div>
+        <div class="bcol"><div class="bar" style="height:43px"><span class="bval">248</span></div><span class="blbl">Nov</span></div>
       </div>
-      <p style="font-size:12px;color:var(--mt2);margin-top:10px">Histórico fixo de 2026, independente do filtro acima. A série mostra o evento <code>generate_lead</code>. Zero indica ausência de registro, não ausência de contatos. * Agosto tem cobertura diária parcial (1–22); setembro, outubro e novembro usam os consolidados do GA4.</p>
-    </div>
-
-    <div class="callout">
-      <strong>Como confirmar a causa:</strong> revisar o histórico do Google Tag Manager e do GA4 em torno de 10–11/06. A página de <a href="https://elos.com.br/contato-geral/" target="_blank" rel="noopener noreferrer">Contato Geral</a> ainda contém um formulário. Validar, em teste identificado, se o envio chega à ELOS e gera um único <code>generate_lead</code>. Conferir o fluxo da loja separadamente e cruzar os contatos comerciais com o sistema da ELOS. Não reclassificar cliques de WhatsApp como leads.
-    </div>
+      <p class="source-line">GA4 · site e loja · julho a novembro de 2026. Série histórica fixa, independente do filtro de datas. * Agosto inclui somente 01–22/08.</p>
+    </figure>
+    <details class="editorial-notes" id="historico-leads">
+      <summary>Histórico e diagnóstico da medição de leads</summary>
+      <div class="chart-box">
+        <div class="editorial-subtitle" style="margin-top:0">Eventos de lead registrados de janeiro a junho</div>
+        <div class="chart-bars">
+          <div class="bcol"><div class="bar" style="height:106px"><span class="bval">75</span></div><span class="blbl">Jan</span></div>
+          <div class="bcol"><div class="bar" style="height:98px"><span class="bval">69</span></div><span class="blbl">Fev</span></div>
+          <div class="bcol"><div class="bar" style="height:129px"><span class="bval">91</span></div><span class="blbl">Mar</span></div>
+          <div class="bcol"><div class="bar" style="height:220px"><span class="bval" style="color:var(--em)">155 ⭐</span></div><span class="blbl pk">Abr</span></div>
+          <div class="bcol"><div class="bar" style="height:175px"><span class="bval">123</span></div><span class="blbl">Mai</span></div>
+          <div class="bcol"><div class="bar" style="height:44px"><span class="bval">31</span></div><span class="blbl">Jun</span></div>
+        </div>
+        <p class="source-line">Histórico fixo de 2026, independente do filtro. Os 544 eventos <code>generate_lead</code> do consolidado até 30/11 já tinham sido registrados até 10/06. Em 10/06 foram 3 eventos de lead e 2 cliques no WhatsApp; em 11/06, nenhum evento de lead e 21 cliques. Julho, setembro, outubro e novembro não registraram esse evento; em agosto só há exportação diária de 01 a 22. A causa da mudança ainda não foi confirmada.</p>
+      </div>
+      <div class="callout"><strong>Como confirmar a causa:</strong> revisar o histórico do Google Tag Manager e do GA4 em torno de 10–11/06. Validar, em teste identificado, se o envio do <a href="https://elos.com.br/contato-geral/" target="_blank" rel="noopener noreferrer">formulário de contato</a> chega à ELOS e gera um único <code>generate_lead</code>. Conferir o fluxo da loja separadamente e conciliar os contatos com os registros comerciais.</div>
+    </details>
 
     <div class="igrid" style="margin-top:22px">
       <div class="ic" style="border-left:3px solid var(--em)">
@@ -2001,7 +2011,12 @@ function renderRange(start, end){
   document.querySelectorAll('[data-m]').forEach(el => {
     const value = result.data[el.dataset.m];
     if(value !== undefined){
-      el.textContent = coverage.coveredDays === 0 ? 'Sem dados' : value === null ? 'N/D' : `${formatNumber(value)}${partialMark}`;
+      const isLead = el.dataset.m === 'leads';
+      const noLeadEvent = isLead && value === 0;
+      if(isLead) el.classList.toggle('metric-status', noLeadEvent || coverage.coveredDays === 0);
+      el.textContent = coverage.coveredDays === 0 ? 'Sem dados'
+        : noLeadEvent ? `Sem registro${partialMark}`
+        : value === null ? 'N/D' : `${formatNumber(value)}${partialMark}`;
     }
   });
 
