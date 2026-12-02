@@ -9,7 +9,7 @@ Painel dark, responsivo e reutilizável para acompanhamento de mídia, site, SEO
 - **Balanço de mídia:** resultados comprovados de 2026 com períodos e investimento por plataforma. Comparação de 2026 com 2025 depende de exportações equivalentes; a evolução LinkedIn de setembro a novembro é interna a 2026.
 - **Check de 25/11:** LinkedIn em 18–24/11: 32 seguidores pagos a R$ 5,48, contra 47 a R$ 6,92 em 11–17/11. Google: quatro campanhas com gasto de R$ 1.149,76. Loja com 39 cliques e sem conversões comerciais registradas. YouTube promocional com 41.137 visualizações, anteriores à troca do vídeo. Nenhum orçamento, lance ou status alterado nesse check.
 - **GA4:** acumulado de 01/01 a 30/11 com 54.104 sessões, mais consultas consolidadas de setembro, outubro e novembro. Em novembro: 4.298 sessões e 248 cliques de WhatsApp. O filtro combina recortes integralmente contidos e dias exportados sem sobreposição; lacunas continuam sinalizadas.
-- **Leads:** os 544 eventos `generate_lead` permanecem no histórico até 10/06. Nos períodos sem ocorrências, o card exibe **Sem registro**. O gráfico em destaque mostra apenas cliques no WhatsApp de julho a novembro, com agosto parcial. Recebimentos informados pela equipe ainda não foram conciliados por mês.
+- **Leads:** os 544 eventos `generate_lead` permanecem no histórico até 10/06. Nos períodos sem ocorrências, o card exibe **Sem registro**. A tabela mês a mês mostra cliques, não conversas, com agosto parcial. Recebimentos informados pela equipe ainda não foram conciliados por mês.
 - **Google Ads:** recorte de campanhas conferido em 10–15/11; faturamento e histórico têm datas próprias. Ações de YouTube ficam separadas de leads. Não presumir que todo saldo promocional esteja disponível ou reservado ao YouTube.
 - **LinkedIn:** campanha conferida em 10–15/11; página com base de 11.139 e 316 novos seguidores no recorte de 15/10–13/11. Custo por seguidor não é calculado com períodos diferentes.
 - **Auditoria de 17/11:** dois anúncios de seguidores pausados e persistência conferida; sem mudar orçamento ou lance vigente. Conversão legada Contato com erro de medição. WhatsApp da loja já envia eventos ao GA4; 18 cliques em 01–15/11, incluídos nos 126 totais. Novo GTM com versão 3 publicada, somente pausa da tag redundante de WhatsApp; não detectado na home. Formulários, cadastro e atribuição no Ads ainda pendentes.
@@ -17,7 +17,7 @@ Painel dark, responsivo e reutilizável para acompanhamento de mídia, site, SEO
 - **Promoção Google:** R$ 2.400 concedidos, ativa, vencimento em 12/01/2027, para campanhas de visualizações de vídeo; saldo restante ainda sem confirmação.
 - **Fechamento da mídia:** R$ 3.883,18 no Google Ads e 144 seguidores pagos no LinkedIn (R$ 1.039,84, R$ 7,22 por seguidor).
 - **Meta Ads:** campanha com destino ao perfil do Instagram publicada em 01/12, vídeo de Treinamento Técnico, Brasil, R$ 1.932 totais de mídia e término em 30/12. Em processamento na conferência, sem gasto registrado. A campanha de visualizações ficou desligada.
-- **Recursos:** menu lateral, filtro por datas com cobertura, resumo de novembro, histórico de setembro, visão executiva, campanhas, leads, páginas, blog/SEO, comentários e plano de ação.
+- **Recursos:** menu lateral, filtro por datas, tabela única mês a mês de site e WhatsApp, balanço por canal, campanhas, leads, páginas, blog/SEO, comentários e plano de ação. O calendário inclui 01/12; os dados consolidados disponíveis vão até 30/11.
 
 Arquivos principais:
 

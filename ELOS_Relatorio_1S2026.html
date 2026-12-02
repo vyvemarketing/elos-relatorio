@@ -508,11 +508,30 @@ section[id]{scroll-margin-top:0}
 .report-subnav a,.ssub a{color:var(--sky);font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .client-desc a{color:var(--sky);text-decoration:underline;text-underline-offset:2px}
 [data-m="leads"].metric-status{font-size:16px;line-height:1.25}
-#contato-mensal .chart-bars{grid-auto-columns:minmax(0,1fr);height:216px;gap:7px}
-#contato-mensal .bar{background:var(--sky)}
-#contato-mensal .bval{color:var(--txt2)}
+.monthly-wrap{max-width:840px;border:1px solid var(--border);border-radius:6px;background:var(--panel)}
+.monthly-table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:13px;line-height:1.4;font-variant-numeric:tabular-nums}
+.monthly-table :is(th,td){padding:10px 14px;text-align:right;border-bottom:1px solid var(--border)}
+.monthly-table tr > :first-child{text-align:left}
+.monthly-table thead,.monthly-table tfoot{background:var(--bg3)}
+.monthly-table thead th{font-size:12px;color:var(--txt2)}
+.monthly-table tbody tr:nth-child(even){background:rgba(255,255,255,.018)}
+.monthly-table th:first-child{width:32%}
+.monthly-table small{display:block;font-size:10px;color:var(--mt2);font-weight:400}
+.monthly-table .monthly-unavailable{text-align:right;color:var(--mt2)}
+.monthly-table tfoot :is(th,td){border-bottom:0;font-weight:750}
+.monthly-whatsapp{color:var(--sky);font-weight:700}
+.monthly-bar{display:block;margin:4px 0 0 auto;width:var(--bar-width);height:3px;border-radius:2px;background:var(--sky)}
+.legacy-anchor{display:block;height:0}
+.media-metric{font-size:19px;font-weight:700;color:var(--txt);margin-bottom:4px}
+.media-period{display:block;font-size:11px;color:var(--mt2);margin:3px 0}
+.media-overview .ic p{color:var(--txt2);font-size:12px}
+@media(max-width:480px){
+  .monthly-table{font-size:12px}
+  .monthly-table :is(th,td){padding:8px 6px}
+  .monthly-table thead th{font-size:10px}
+}
 .report-subnav a{font-size:12px}
-.period-detail+.period-detail,.plan-editorial{margin-top:34px;padding-top:28px;border-top:1px solid var(--border)}
+.plan-editorial{margin-top:34px;padding-top:28px;border-top:1px solid var(--border)}
 .plan-table{min-width:760px}
 .plan-table th[scope="row"]{width:14%}
 .plan-deck{display:grid;grid-template-columns:minmax(200px,360px) minmax(0,1fr);gap:20px;align-items:center;padding:14px 0 0}
@@ -540,12 +559,11 @@ section[id]{scroll-margin-top:0}
   <div class="nav-group">Resultados</div>
   <a href="#executivo" class="nav-a"><span class="nav-ico">⌂</span>Visão geral</a>
   <a href="#dados-cliente" class="nav-a nav-key"><span class="nav-ico">★</span>Dados-chave</a>
-  <a href="#fechamentos" class="nav-a"><span class="nav-ico">▥</span>Fechamentos</a>
+  <a href="#mensal" class="nav-a"><span class="nav-ico">▥</span>Mês a mês</a>
   <a href="#balanco-midia" class="nav-a"><span class="nav-ico">26</span>Balanço 2026</a>
   <details class="nav-branch">
     <summary class="nav-a"><span class="nav-ico">◫</span>Site e conteúdo</summary>
     <a href="#overview" class="nav-a">Visão do site</a>
-    <a href="#mensal" class="nav-a">Evolução mensal</a>
     <a href="#canais" class="nav-a">Origem do tráfego</a>
     <a href="#leads" class="nav-a">Leads e eventos</a>
     <a href="#paginas" class="nav-a">Páginas</a>
@@ -591,17 +609,18 @@ section[id]{scroll-margin-top:0}
       <option value="set">Setembro completo</option>
       <option value="out">Outubro completo</option>
       <option value="nov">Novembro completo</option>
+      <option value="dez">Dezembro (dia 1)</option>
       <option value="custom">Personalizado</option>
     </select>
     <span class="range-wrap" aria-label="Intervalo de datas">
       <label class="range-label" for="dataInicio">De</label>
-      <input type="date" id="dataInicio" min="2026-01-01" max="2026-11-30" value="2026-01-01" aria-label="Data inicial" required>
+      <input type="date" id="dataInicio" min="2026-01-01" max="2026-12-01" value="2026-01-01" aria-label="Data inicial" required>
       <span class="range-divider" aria-hidden="true"></span>
       <label class="range-label" for="dataFim">Até</label>
-      <input type="date" id="dataFim" min="2026-01-01" max="2026-11-30" value="2026-11-30" aria-label="Data final" required>
+      <input type="date" id="dataFim" min="2026-01-01" max="2026-12-01" value="2026-12-01" aria-label="Data final" required>
     </span>
     <button id="applyRange" type="submit" title="Aplicar período" aria-label="Aplicar período">Aplicar</button>
-    <span class="pill" id="periodPill">01 jan – 30 nov · 334 dias</span>
+    <span class="pill" id="periodPill">01 jan – 01 dez</span>
     <span id="scopeNote" role="status">Cobertura do GA4 sendo calculada · Google Ads, LinkedIn e Meta usam os períodos indicados em cada bloco</span>
     <span id="rangeError" role="alert"></span>
   </form>
@@ -616,7 +635,7 @@ section[id]{scroll-margin-top:0}
     <div class="eyebrow">Relatório de performance digital · 2026</div>
     <h1 class="htitle">ELOS <em>Eletrotécnica</em></h1>
     <div class="hclient">Objetivo atual: ampliar a comunidade qualificada no LinkedIn</div>
-    <div class="hperiod">Revisão: <span data-updated>01/12/2026</span> · GA4, Google Ads e LinkedIn Ads até 30/11 · demais fontes com períodos próprios</div>
+    <div class="hperiod">Dados consultados em <span data-updated>01/12/2026</span> · Analytics e mídia com datas próprias</div>
     <div class="chips">
       <span class="chip">Google Ads</span>
       <span class="chip">YouTube Ads</span>
@@ -634,8 +653,8 @@ section[id]{scroll-margin-top:0}
 <section id="executivo">
   <div class="wrap">
     <div class="stag">Resumo executivo · revisão de 01/12/2026</div>
-    <div class="stitle">Decisão Rápida</div>
-    <div class="ssub">Os indicadores mais recentes ficam primeiro. Cada bloco informa a fonte e o período para não misturar números de plataformas diferentes.</div>
+    <div class="stitle">Resumo dos Resultados</div>
+    <div class="ssub">Site e WhatsApp seguem o período selecionado. Mídia e redes sociais exibem as datas de cada consulta.</div>
     <div class="exec-grid">
       <div class="exec-kpis">
         <div class="exec-kpi primary">
@@ -644,19 +663,19 @@ section[id]{scroll-margin-top:0}
           <div class="exec-note">Meta de 11 mil superada · página consultada em 23/11</div>
         </div>
         <div class="exec-kpi blue">
-          <div class="exec-label">Seguidores pagos · novembro</div>
-          <div class="exec-value">144</div>
-          <div class="exec-note">R$ 7,22 por seguidor · LinkedIn Ads</div>
+          <div class="exec-label">Cliques no WhatsApp</div>
+          <div class="exec-value" data-m="whatsapp">2.551</div>
+          <div class="exec-note">Cliques para iniciar contato, não conversas</div>
         </div>
         <div class="exec-kpi green">
-          <div class="exec-label">Usuários ativos no site</div>
-          <div class="exec-value">41.764</div>
-          <div class="exec-note">01/01–30/11 · 41.486 novos usuários · 54.104 sessões</div>
+          <div class="exec-label">Visitas ao site e à loja</div>
+          <div class="exec-value" data-m="sessoes">54.104</div>
+          <div class="exec-note">Uma pessoa pode visitar mais de uma vez</div>
         </div>
         <div class="exec-kpi dark">
-          <div class="exec-label">Google Ads · novembro</div>
-          <div class="exec-value">R$ 3.883,18</div>
-          <div class="exec-note">01–30/11 · total exibido pelo Google Ads</div>
+          <div class="exec-label">Novos visitantes</div>
+          <div class="exec-value" data-m="novos">41.486</div>
+          <div class="exec-note">Quem chegou pela primeira vez no período</div>
         </div>
       </div>
       <aside class="exec-priority" aria-label="Prioridades de crescimento">
@@ -671,128 +690,41 @@ section[id]{scroll-margin-top:0}
       </aside>
     </div>
     <div class="source-line"><strong>Fontes:</strong> GA4, Google Ads e LinkedIn Ads consultados em 01/12. Base pública do LinkedIn consultada em 23/11. <a href="#check-campanhas">Mídia paga</a> e <a href="#conteudo-linkedin">conteúdo para 2027</a> têm períodos próprios.</div>
-    <div class="callout em">📊 <strong>GA4 até 30/11:</strong> 54.104 sessões e 86.316 visualizações. Direto somou 18.447 sessões e o agrupamento orgânico, 13.789. Consolidados obtidos direto do GA4, sem somar snapshots anteriores.</div>
   </div>
 </section>
 
-<!-- ==============================
-     NOVEMBRO — RECORTE MAIS RECENTE
-============================== -->
 <section id="balanco-midia" aria-labelledby="balancoTitle">
   <div class="wrap">
     <div class="stag">Resultados comprovados · 2026</div>
     <h2 class="stitle" id="balancoTitle">Balanço de Mídia</h2>
-    <p class="ssub">Cada plataforma tem um recorte identificado. Não são totais do ano nem uma comparação com 2025.</p>
-    <div class="callout em"><strong>LinkedIn: mais seguidores com menor custo unitário.</strong> De setembro a novembro, o volume mensal passou de 74 para 144 seguidores pagos (+95%), com investimento de R$ 664,93 para R$ 1.039,84 (+56%). O custo por seguidor passou de R$ 8,99 para R$ 7,22 (−20%, aproximadamente). São dois meses completos de 2026; isso não isola o efeito de um ajuste específico.</div>
-    <div class="editorial-table-wrap" role="region" aria-label="Resultados de mídia de 2026" tabindex="0">
-      <table class="editorial-table decision-table">
-        <thead><tr><th scope="col">Canal e período</th><th scope="col">Investimento</th><th scope="col">Resultado</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">LinkedIn Ads · jan–set</th><td>R$ 10.410,02</td><td>2.535 seguidores pagos a R$ 4,11. A página superou a meta de 11 mil, com 11.214 seguidores em 23/11, entre orgânicos e pagos.</td></tr>
-          <tr><th scope="row">Google Ads · jan–set</th><td>R$ 15.586,12</td><td>594.975 impressões e custo médio de R$ 0,35 por clique no conjunto de Busca, YouTube e histórico de Display. Não equivale a leads.</td></tr>
-          <tr><th scope="row">YouTube · 18–24/11</th><td>R$ 327,36</td><td>41.137 visualizações TrueView da campanha de novos vídeos. A conta recebeu R$ 2.400 em crédito; abatimento não confirmado. Visualizações não são vendas.</td></tr>
-          <tr><th scope="row">Instagram Ads · 01/04–08/06</th><td>Cerca de R$ 2,14 mil</td><td>144 mil impressões, 5.286 cliques no site e 259 seguidores atribuídos a anúncios. Não inclui resultados separados de Facebook.</td></tr>
-        </tbody>
-      </table>
+    <p class="ssub">Investimento e resultados disponíveis por canal. Os períodos são diferentes e não formam um total anual.</p>
+    <div class="igrid media-overview">
+      <article class="ic"><h4>LinkedIn Ads <span class="media-period">01/01 a 30/09</span></h4><div class="media-metric">R$ 10.410,02</div><p>2.535 seguidores pagos, a R$ 4,11 por seguidor.</p></article>
+      <article class="ic"><h4>Google Ads <span class="media-period">01/01 a 30/09</span></h4><div class="media-metric">R$ 15.586,12</div><p>594.975 exibições de anúncios e R$ 0,35 por clique, incluindo Busca, YouTube e Display.</p></article>
+      <article class="ic"><h4>YouTube <span class="media-period">18 a 24/11 · campanha de novos vídeos</span></h4><div class="media-metric">R$ 327,36</div><p>41.137 visualizações. O abatimento do crédito de R$ 2.400 não foi confirmado.</p></article>
+      <article class="ic"><h4>Instagram Ads <span class="media-period">01/04 a 08/06</span></h4><div class="media-metric">Cerca de R$ 2,14 mil</div><p>259 seguidores atribuídos aos anúncios, 144 mil exibições e 5.286 cliques no site. Não inclui Facebook.</p></article>
     </div>
-    <div class="callout"><strong>2026 × 2025:</strong> base comparável de 2025 ainda não confirmada. Para publicar a evolução anual, precisamos dos relatórios de jan–nov dos dois anos com gasto de campanha, impressões e resultados por plataforma, mais a base e os seguidores pagos/orgânicos do LinkedIn. Não misturar custo de campanha com faturamento ou base total com seguidores novos.</div>
+    <p class="source-line">A comparação com 2025 depende dos mesmos períodos e indicadores nos dois anos.</p>
   </div>
 </section>
 
-<section id="fechamentos" aria-labelledby="fechamentosTitle">
+<section id="mensal" aria-labelledby="monthlyTitle">
+  <span id="fechamentos" class="legacy-anchor" aria-hidden="true"></span>
   <div class="wrap">
-    <div class="stag">Histórico · 2026</div>
-    <h2 class="stitle" id="fechamentosTitle">Fechamentos</h2>
-    <p class="ssub">Totais de cada período, com o recorte das fontes. Para comparar o tráfego do site em outros meses, use o filtro de datas.</p>
-    <nav class="report-subnav" aria-label="Fechamentos disponíveis"><a href="#novembro">Último fechamento · novembro</a><a href="#setembro">Histórico · setembro</a></nav>
+    <div class="stag">Site e loja · 2026</div>
+    <h2 class="stitle" id="monthlyTitle">Resultados Mês a Mês</h2>
+    <p class="ssub">Visitas, novos visitantes e cliques no WhatsApp, de 1º de janeiro a 1º de dezembro. A tabela do ano não muda com o filtro.</p>
+    <div class="monthly-wrap" id="contato-mensal">
+      <table class="monthly-table" aria-label="Visitas e cliques no WhatsApp por mês">
+        <thead><tr><th scope="col">Mês</th><th scope="col">Visitas</th><th scope="col">Novos visitantes</th><th scope="col">WhatsApp</th></tr></thead>
+        <tbody id="monthlyRows"></tbody>
+        <tfoot>
+          <tr><th scope="row" id="monthlyTotalLabel">Total até 30/11</th><td data-monthly-total="sessoes">54.104</td><td data-monthly-total="novos">41.486</td><td data-monthly-total="whatsapp">2.551</td></tr>
+        </tfoot>
+      </table>
+    </div>
+    <p class="source-line" id="monthlyNote">Agosto tem dados de 01 a 22/08. O dia 01/12 ainda não está na base. O total vem da consulta do período todo, não da soma das linhas. Cliques no WhatsApp não são conversas nem leads confirmados.</p>
   </div>
-<div id="novembro" class="period-detail">
-  <div class="wrap">
-    <div class="stag">Novembro de 2026 · consulta em 01/12</div>
-    <div class="stitle">Fechamento de Novembro</div>
-    <div class="ssub">GA4, Google Ads e LinkedIn Ads de 01 a 30/11. Dados podem sofrer ajustes de processamento das plataformas. Ações de YouTube não são leads.</div>
-    <div class="mgrid">
-      <div class="mc a"><div class="mc-lbl">GA4 · sessões</div><div class="mc-val">4.298</div><div class="mc-sub">3.284 usuários ativos · 478 recorrentes</div></div>
-      <div class="mc s"><div class="mc-lbl">GA4 · novos usuários</div><div class="mc-val">3.175</div><div class="mc-sub">6.949 visualizações · 22s por sessão</div></div>
-      <div class="mc e"><div class="mc-lbl">Google Ads · investimento</div><div class="mc-val">R$ 3.883,18</div><div class="mc-sub">01–30/11 · total da plataforma</div></div>
-      <div class="mc r"><div class="mc-lbl">LinkedIn · seguidores pagos</div><div class="mc-val">144</div><div class="mc-sub">01–30/11 · R$ 7,22 por seguidor</div></div>
-    </div>
-    <div class="igrid" style="margin-top:10px">
-      <div class="ic">
-        <h4>🎯 Site · ações em 01–30/11</h4>
-        <div class="irow"><span>Cliques no WhatsApp</span><span>248</span></div>
-        <div class="irow"><span>Evento generate_lead</span><span>Sem registros</span></div>
-        <div class="irow"><span>Compras / receita no GA4</span><span>0 · R$ 0,00</span></div>
-      </div>
-      <div class="ic">
-        <h4>▶️ Google Ads · 01–30/11</h4>
-        <div class="irow"><span>Investimento</span><span>R$ 3.883,18</span></div>
-        <div class="irow"><span>Busca da loja</span><span>75 cliques · sem contato ou lead telefônico registrado</span></div>
-        <div class="irow"><span>Marca · contato / telefone</span><span>1 / 12 ações atribuídas</span></div>
-      </div>
-      <div class="ic">
-        <h4>💼 LinkedIn Ads · 01–30/11</h4>
-        <div class="irow"><span>Investimento</span><span>R$ 1.039,84</span></div>
-        <div class="irow"><span>Seguidores pagos</span><span>144</span></div>
-        <div class="irow"><span>Taxa de cliques</span><span>1,55%</span></div>
-      </div>
-    </div>
-    <div class="callout">📅 <strong>Cobertura:</strong> o período até 30/11 e o mês de novembro usam consultas consolidadas. Intervalos personalizados sem exportação diária continuam sinalizados. Os cliques no WhatsApp não comprovam conversas ou leads.</div>
-  </div>
-</div>
-
-<div id="setembro" class="period-detail">
-  <div class="wrap">
-    <div class="stag">Setembro de 2026 · histórico preservado</div>
-    <div class="stitle">Fechamento de Setembro</div>
-    <div class="ssub">Leitura consolidada das plataformas com a data exata de cada fonte. Ações de vídeo do YouTube não são contabilizadas como leads.</div>
-    <div class="mgrid">
-      <div class="mc a">
-        <div class="mc-lbl">Google Ads · investimento</div>
-        <div class="mc-val">R$ 2.756,63</div>
-        <div class="mc-sub">01–30/09 · 193.863 impressões · CPC R$ 0,29</div>
-      </div>
-      <div class="mc s">
-        <div class="mc-lbl">LinkedIn · seguidores pagos</div>
-        <div class="mc-val">74</div>
-        <div class="mc-sub">Setembro completo · 2.535 no acumulado</div>
-      </div>
-      <div class="mc e">
-        <div class="mc-lbl">GA4 · setembro</div>
-        <div class="mc-val">4.838 sessões</div>
-        <div class="mc-sub">3.808 novos usuários · 7.986 visualizações</div>
-      </div>
-      <div class="mc r">
-        <div class="mc-lbl">Meta Ads</div>
-        <div class="mc-val">OFF</div>
-        <div class="mc-sub">Status no fechamento histórico de setembro</div>
-      </div>
-    </div>
-    <div class="igrid" style="margin-top:10px">
-      <div class="ic">
-        <h4>🎯 Leads e ações comerciais</h4>
-        <div class="irow"><span>Busca de marca</span><span>1 lead telefônico no mês</span></div>
-        <div class="irow"><span>WhatsApp no mês</span><span>857 cliques registrados</span></div>
-        <div class="irow"><span>Evento de lead</span><span>Sem registro no GA4</span></div>
-      </div>
-      <div class="ic">
-        <h4>▶️ YouTube separado</h4>
-        <div class="irow"><span>Ações registradas</span><span>3.368</span></div>
-        <div class="irow"><span>Investimento</span><span>R$ 1.338,68</span></div>
-        <div class="irow"><span>Classificação</span><span style="color:var(--rose)">Engajamento, não lead</span></div>
-      </div>
-      <div class="ic">
-        <h4>📣 LinkedIn · resultado recente</h4>
-        <div class="irow"><span>29–30/09</span><span>12 seguidores pagos</span></div>
-        <div class="irow"><span>Custo por seguidor</span><span>R$ 4,09</span></div>
-        <div class="irow"><span>Base da página</span><span>10.713 seguidores</span></div>
-      </div>
-    </div>
-    <div class="callout">
-      ✅ <strong>Histórico preservado:</strong> estes valores se referem a setembro. Consulte o fechamento de novembro no resumo e no filtro de período.
-    </div>
-  </div>
-</div>
 </section>
 
 <!-- ==============================
@@ -889,63 +821,6 @@ section[id]{scroll-margin-top:0}
     </div>
     <div class="callout" id="ovObservation">
       📌 <strong>Observação:</strong> Sessões é a métrica usada nos quadros de origem do tráfego. O gráfico mensal de novos usuários tem período próprio.
-    </div>
-  </div>
-</section>
-
-<!-- ==============================
-     02 — ACESSOS POR MÊS
-============================== -->
-<section id="mensal">
-  <div class="wrap">
-    <div class="stag">01 — Site / Evolução</div>
-    <div class="stitle">Acessos por Mês</div>
-    <div class="ssub">Novos usuários de janeiro a novembro de 2026 · série histórica, independente do filtro.</div>
-    <div class="chart-box">
-      <div class="chart-bars" id="barChart" role="region" aria-label="Novos usuários por mês (2026)" tabindex="0">
-        <div class="bcol">
-          <div class="bar" style="height:114px"><span class="bval">2.970</span></div>
-          <span class="blbl">Jan</span>
-        </div>
-        <div class="bcol">
-          <div class="bar" style="height:119px"><span class="bval">3.090</span></div>
-          <span class="blbl">Fev</span>
-        </div>
-        <div class="bcol">
-          <div class="bar" style="height:138px"><span class="bval">3.592</span></div>
-          <span class="blbl">Mar</span>
-        </div>
-        <div class="bcol">
-          <div class="bar" style="height:220px"><span class="bval" style="color:var(--em)">5.713 ⭐</span></div>
-          <span class="blbl pk">Abr</span>
-        </div>
-        <div class="bcol">
-          <div class="bar" style="height:171px"><span class="bval">4.437</span></div>
-          <span class="blbl">Mai</span>
-        </div>
-        <div class="bcol">
-          <div class="bar" style="height:131px"><span class="bval">3.411</span></div>
-          <span class="blbl">Jun</span>
-        </div>
-        <div class="bcol">
-          <div class="bar" style="height:125px"><span class="bval">3.243</span></div>
-          <span class="blbl">Jul</span>
-        </div>
-        <div class="bcol">
-          <div class="bar gray" style="height:128px"><span class="bval">3.323</span></div>
-          <span class="blbl" style="color:var(--mt)">Ago*</span>
-        </div>
-        <div class="bcol">
-          <div class="bar" style="height:147px"><span class="bval">3.808</span></div>
-          <span class="blbl">Set</span>
-        </div>
-        <div class="bcol"><div class="bar" style="height:129px"><span class="bval">3.355</span></div><span class="blbl">Out</span></div>
-        <div class="bcol"><div class="bar" style="height:122px"><span class="bval">3.175</span></div><span class="blbl">Nov</span></div>
-      </div>
-      <p style="font-size:11px;color:var(--mt);margin-top:10px">* Agosto: 1–22. Não comparar diretamente com meses completos.</p>
-    </div>
-    <div class="callout em">
-      💡 <strong>Insight:</strong> Abril foi o pico do período — 5.713 novos visitantes, um salto de <strong>+59% sobre março</strong>. O movimento coincide com o início das campanhas de Instagram Ads em 01/04, embora a simultaneidade, isoladamente, não prove causalidade.
     </div>
   </div>
 </section>
@@ -1203,7 +1078,7 @@ section[id]{scroll-margin-top:0}
   <div class="wrap">
     <div class="stag">05 — Leads e Mensuração</div>
     <div class="stitle">Leads e Ações de Contato</div>
-    <div class="ssub" id="leadsSub">Eventos medidos pelo GA4 no período selecionado, incluindo site e loja</div>
+    <div class="ssub" id="leadsSub">Ações registradas no site e na loja no período selecionado.</div>
     <div class="cvgrid">
       <div class="cvc"><div class="cvi">📋</div><div class="cvv" data-m="leads">544</div><div class="cvl">Eventos de lead · GA4</div><div class="cvn">Não são leads comerciais confirmados</div></div>
       <div class="cvc"><div class="cvi">📥</div><div class="cvv" data-m="downloads">952</div><div class="cvl">Downloads</div></div>
@@ -1213,19 +1088,9 @@ section[id]{scroll-margin-top:0}
     </div>
 
     <div class="callout" id="mudanca-leads">
-      <strong>O recebimento de leads continuou, segundo a equipe.</strong> O total mensal de leads comerciais ainda não foi conciliado. A partir de 11/06, o evento de lead deixou de aparecer na base do GA4 usada neste painel. Os cliques abaixo mostram procura por contato, não conversas ou leads confirmados.
+      <strong>A equipe continuou recebendo contatos.</strong> Os envios deixaram de aparecer no Google Analytics a partir de 11/06. Clicar no botão do WhatsApp não é enviar uma mensagem nem preencher o formulário. Para saber quantos leads chegaram, é preciso conferir os formulários e as conversas do comercial.
     </div>
-    <figure class="chart-box" id="contato-mensal">
-      <figcaption class="editorial-subtitle" style="margin-top:0">Cliques no WhatsApp por mês</figcaption>
-      <div class="chart-bars">
-        <div class="bcol"><div class="bar" style="height:41px"><span class="bval">235</span></div><span class="blbl">Jul</span></div>
-        <div class="bcol"><div class="bar" style="height:66px"><span class="bval">376</span></div><span class="blbl">Ago*</span></div>
-        <div class="bcol"><div class="bar" style="height:150px"><span class="bval">857</span></div><span class="blbl">Set</span></div>
-        <div class="bcol"><div class="bar" style="height:43px"><span class="bval">244</span></div><span class="blbl">Out</span></div>
-        <div class="bcol"><div class="bar" style="height:43px"><span class="bval">248</span></div><span class="blbl">Nov</span></div>
-      </div>
-      <p class="source-line">GA4 · site e loja · julho a novembro de 2026. Série histórica fixa, independente do filtro de datas. * Agosto inclui somente 01–22/08.</p>
-    </figure>
+    <p class="source-line"><a href="#contato-mensal">Ver cliques no WhatsApp mês a mês</a>.</p>
     <details class="editorial-notes" id="historico-leads">
       <summary>Histórico e diagnóstico da medição de leads</summary>
       <div class="chart-box">
@@ -1820,7 +1685,8 @@ GA4_PRECISE.rangeTotals = {
 };
 
 const DATA_START = makeDate(GA4_PRECISE.start);
-const DATA_END = makeDate(GA4_PRECISE.end);
+const LATEST_EXPORT = makeDate(GA4_PRECISE.end);
+const DATA_END = makeDate('2026-12-01');
 const MONTHS = [
   {key:'jan', label:'Janeiro 2026', start:'2026-01-01', end:'2026-01-31'},
   {key:'fev', label:'Fevereiro 2026', start:'2026-02-01', end:'2026-02-28'},
@@ -1832,7 +1698,8 @@ const MONTHS = [
   {key:'ago', label:'Agosto 2026 (1-22)', start:'2026-08-01', end:'2026-08-22'},
   {key:'set', label:'Setembro 2026', start:'2026-09-01', end:'2026-09-30'},
   {key:'out', label:'Outubro 2026', start:'2026-10-01', end:'2026-10-31'},
-  {key:'nov', label:'Novembro 2026', start:'2026-11-01', end:'2026-11-30'}
+  {key:'nov', label:'Novembro 2026', start:'2026-11-01', end:'2026-11-30'},
+  {key:'dez', label:'Dezembro 2026 (dia 1)', start:'2026-12-01', end:'2026-12-01'}
 ].map(m => ({...m, startDate:makeDate(m.start), endDate:makeDate(m.end)}));
 
 const MONTH_BY_KEY = MONTHS.reduce((acc, month) => {
@@ -1909,12 +1776,11 @@ function eachDate(start, end, callback){
   }
 }
 
-const monthlyExports = Object.entries(GA4_PRECISE.rangeTotals)
+const consolidatedExports = Object.entries(GA4_PRECISE.rangeTotals)
   .map(([key, totals]) => {
     const [from,to] = key.split(':');
     return {from, to, totals, days:diffDays(makeDate(from),makeDate(to))};
   })
-  .filter(({from,to}) => from.slice(0,7) === to.slice(0,7))
   .sort((a,b) => b.days - a.days);
 
 function coverageForRange(start, end){
@@ -1925,7 +1791,7 @@ function coverageForRange(start, end){
   }
   // Use whole exports before daily rows to avoid counting the same day twice.
   const covered = new Set();
-  const exports = monthlyExports.filter(block => {
+  const exports = consolidatedExports.filter(block => {
     if(block.from < from || block.to > to) return false;
     const dates = [];
     eachDate(makeDate(block.from), makeDate(block.to), iso => dates.push(iso));
@@ -1979,8 +1845,9 @@ function aggregateRange(start, end){
     ])
   );
 
-  // Returning users are not additive and cannot be inferred from sessions.
-  data.retornos = exactRangeData && Number.isFinite(exactRangeData.retornos) ? exactRangeData.retornos : null;
+  // Returning users need one query covering all displayed data; never add them.
+  const returningData = exactRangeData ?? (coverage.exports.length === 1 && !coverage.dailyDates.length ? coverage.exports[0].totals : null);
+  data.retornos = Number.isFinite(returningData?.retornos) ? returningData.retornos : null;
   data.outros = Math.max(data.sessoes - data.organico - data.direto - data.social - data.referencia, 0);
 
   return {
@@ -1993,6 +1860,8 @@ function aggregateRange(start, end){
 function renderRange(start, end){
   const result = aggregateRange(start, end);
   const coverage = result.coverage;
+  const onlyMissingLatest = isSameDay(end, DATA_END) && coverage.missingDays === 1 &&
+    coverage.missingDates[0] === toIso(end);
   const coverageLabel = coverage.exactRange
     ? 'consulta consolidada'
     : coverage.coveredDays === 0
@@ -2038,19 +1907,19 @@ function renderRange(start, end){
   scopeNote.style.display = 'inline-block';
   scopeNote.classList.toggle('complete', coverage.complete);
   scopeNote.textContent = coverage.complete
-    ? `GA4 exato: ${coverageLabel} · mídia e históricos têm datas próprias`
+    ? `Site: ${coverageLabel} · mídia tem datas próprias`
     : coverage.coveredDays === 0
-    ? 'GA4: sem dados para o intervalo · experimente um mês completo'
-    : `GA4 parcial: ${coverageLabel} · * somente dados disponíveis`;
+    ? 'Sem dados do site para as datas selecionadas.'
+    : onlyMissingLatest
+    ? `* Dados do site até ${formatShortDate(LATEST_EXPORT)} · ${formatShortDate(end)} ainda sem dados`
+    : `Dados do site: ${coverageLabel} · * período parcial`;
 
   if(clientDataSub){
     clientDataSub.textContent = `Resumo selecionado: ${formatLongDate(start)} a ${formatLongDate(end)} · ${coverageLabel}`;
   }
 
   if(clientDataNote){
-    clientDataNote.innerHTML = coverage.complete
-      ? `📌 <strong>Consulta GA4:</strong> os acessos e origens usam <strong>${result.label}</strong>. “Retorno de visitas” é a métrica nativa de usuários recorrentes; N/D indica que ela não foi consultada nesse intervalo, nunca uma estimativa por subtração.`
-      : `⚠️ <strong>Cobertura parcial do GA4:</strong> ${coverage.coveredDays ? 'os valores com asterisco somam somente os dias exportados' : 'este intervalo ainda não tem exportação diária'}. Os ${coverage.missingDays} dias ausentes não foram tratados como zero. Use Outubro completo ou Novembro completo para consultar os totais exatos recentes.`;
+    clientDataNote.textContent = 'Retorno de visitas indica visitantes que voltaram ao site. N/D significa que essa informação não está disponível para o período.';
   }
 
   if(channelsSub){
@@ -2066,20 +1935,38 @@ function renderRange(start, end){
   }
 
   if(ovObservation){
-    ovObservation.innerHTML = coverage.complete
-      ? `📌 <strong>Observação:</strong> os cards foram recalculados com dados exatos do GA4 para <strong>${result.label}</strong>. Google Ads, LinkedIn e Meta têm períodos próprios identificados em seus blocos.`
-      : `⚠️ <strong>Observação:</strong> os cards com asterisco somam <strong>${coverage.coveredDays} dos ${coverage.days} dias</strong> do intervalo. Essa sinalização impede que uma lacuna de exportação seja apresentada como queda ou resultado zero.`;
+    ovObservation.textContent = 'Uma pessoa pode visitar o site mais de uma vez. Por isso, visitas e visitantes são números diferentes.';
   }
 
   if(leadsSub){
-    leadsSub.textContent = `Eventos do site e da loja no período selecionado · ${coverageLabel}`;
+    leadsSub.textContent = `Ações registradas no site e na loja · ${coverageLabel}`;
   }
 
   if(leadObservation){
-    leadObservation.innerHTML = coverage.complete
-      ? `📌 <strong>Observação:</strong> os cards mostram eventos medidos pelo GA4 em <strong>${result.label}</strong>. Um evento não é um contato comercial confirmado. A série mensal é histórica.`
-      : `⚠️ <strong>Observação:</strong> os cards com asterisco incluem somente os dias exportados. Sem dias cobertos, exibimos "Sem dados", nunca zero. Use <strong>Outubro completo</strong> ou <strong>Novembro completo</strong> para consultar os totais exatos. Cliques no WhatsApp são intenção de contato, não conversas ou leads confirmados; ações do YouTube ficam separadas.`;
+    leadObservation.textContent = 'Cliques no WhatsApp não confirmam mensagens enviadas. Ações no YouTube não entram na contagem de leads.';
   }
+}
+
+function renderMonthly(){
+  const rows = MONTHS.map(month => {
+    const end = month.key === 'ago' ? makeDate('2026-08-31') : month.endDate;
+    return {...month, ...aggregateRange(month.startDate, end)};
+  });
+  const topWhatsApp = Math.max(1, ...rows.map(row => row.data.whatsapp));
+  document.getElementById('monthlyRows').innerHTML = rows.map(({key, data, coverage}) => {
+    const rowId = key === 'set' ? ' id="setembro"' : key === 'nov' ? ' id="novembro"' : '';
+    const note = key === 'dez' ? '<small>Somente dia 1</small>' :
+      coverage.coveredDays && !coverage.complete ? `<small>${coverage.coveredDays} de ${coverage.days} dias</small>` : '';
+    const values = coverage.coveredDays
+      ? `<td>${formatNumber(data.sessoes)}</td><td>${formatNumber(data.novos)}</td><td class="monthly-whatsapp">${formatNumber(data.whatsapp)}<span class="monthly-bar" style="--bar-width:${Math.round(data.whatsapp / topWhatsApp * 100)}%" aria-hidden="true"></span></td>`
+      : '<td colspan="3" class="monthly-unavailable">Sem dados</td>';
+    return `<tr${rowId}><th scope="row">${MONTH_BY_KEY[key].label.split(' ')[0]}${note}</th>${values}</tr>`;
+  }).join('');
+  const {data} = aggregateRange(DATA_START, LATEST_EXPORT);
+  document.getElementById('monthlyTotalLabel').textContent = `Total até ${formatShortDate(LATEST_EXPORT)}`;
+  document.querySelectorAll('[data-monthly-total]').forEach(cell => {
+    cell.textContent = formatNumber(data[cell.dataset.monthlyTotal]);
+  });
 }
 
 function applyPreset(value){
@@ -2097,7 +1984,7 @@ function applyPreset(value){
 
   const days = parseInt(value, 10);
   if(Number.isFinite(days)){
-    renderRange(addDays(DATA_END, -(days - 1)), DATA_END);
+    renderRange(addDays(LATEST_EXPORT, -(days - 1)), LATEST_EXPORT);
     return;
   }
 
@@ -2138,6 +2025,7 @@ filterForm.addEventListener('submit', e => {
 });
 
 renderRange(DATA_START, DATA_END);
+renderMonthly();
 </script>
 <script type="application/json" id="linkedinContentData">{"retrievedAt":"2026-11-23","exportPeriod":["2026-01-01","2026-11-22"],"posts":[{"id":"7529187706837491712","date":"2026-11-19","title":"Montagem de muflas e EBLOC no Polo Petroquímico de Triunfo/RS","url":"https://www.linkedin.com/feed/update/urn:li:activity:7529187706837491712","category":"ELOS pelo Brasil","format":"Imagem","impressions":528,"views":null,"clicks":10,"reactions":17,"comments":0,"shares":1,"engagementRate":0.05303030461072922},{"id":"7528442993075347456","date":"2026-11-17","title":"Tenha ainda mais praticidade para resolver necessidades pontuais do dia a dia!","url":"https://www.linkedin.com/feed/update/urn:li:activity:7528442993075347456","category":"Institucional e comercial","format":"Imagem","impressions":186,"views":null,"clicks":3,"reactions":8,"comments":0,"shares":6,"engagementRate":0.09139785170555115},{"id":"7526703225241165826","date":"2026-11-12","title":"Hoje é o último dia do CINASE 2026 e ainda dá tempo de passar pelo nosso estande!","url":"https://www.linkedin.com/feed/update/urn:li:activity:7526703225241165826","category":"Eventos","format":"Imagem","impressions":642,"views":null,"clicks":241,"reactions":25,"comments":0,"shares":1,"engagementRate":0.41588786244392395},{"id":"7526330821390323712","date":"2026-11-11","title":"A ELOS já está no CINASE 2026!","url":"https://www.linkedin.com/feed/update/urn:li:activity:7526330821390323712","category":"Eventos","format":"Imagem","impressions":596,"views":null,"clicks":195,"reactions":30,"comments":0,"shares":2,"engagementRate":0.3808724880218506},{"id":"7525906377379241985","date":"2026-11-10","title":"Amanhã a ELOS estará no CINASE 2026, em Ribeirão Preto, levando algumas das soluções que fazem parte do nosso dia a dia em projetos de redes subterrâneas de energia.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7525906377379241985","category":"Eventos","format":"Imagem","impressions":247,"views":null,"clicks":6,"reactions":10,"comments":0,"shares":1,"engagementRate":0.06882590800523758},{"id":"7525545355724288001","date":"2026-11-09","title":"Agora a ELOS também está online! ⚡","url":"https://www.linkedin.com/feed/update/urn:li:activity:7525545355724288001","category":"Institucional e comercial","format":"Imagem","impressions":242,"views":null,"clicks":6,"reactions":7,"comments":0,"shares":3,"engagementRate":0.06611569970846176},{"id":"7524200859480678401","date":"2026-11-05","title":"Neste mês de novembro, a ELOS estará em Ribeirão Preto para mais uma edição do CINASE - Circuito Nacional do Setor Elétrico.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7524200859480678401","category":"Eventos","format":"Imagem","impressions":238,"views":null,"clicks":3,"reactions":9,"comments":0,"shares":3,"engagementRate":0.06302521377801895},{"id":"7524117740257767424","date":"2026-11-05","title":"A troca de conhecimento já faz parte da rotina dessa nossa parceria!","url":"https://www.linkedin.com/feed/update/urn:li:activity:7524117740257767424","category":"Treinamentos e parcerias","format":"Repost comentado","impressions":651,"views":null,"clicks":19,"reactions":11,"comments":0,"shares":0,"engagementRate":0.04608295112848282},{"id":"7521985693401919488","date":"2026-10-30","title":"Durante a Feira de Redes Subterrâneas, nosso estande foi além da apresentação de produtos: também recebeu demonstrações práticas.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7521985693401919488","category":"Eventos","format":"Vídeo","impressions":790,"views":308,"clicks":31,"reactions":26,"comments":1,"shares":1,"engagementRate":0.0746835470199585},{"id":"7521571618230513665","date":"2026-10-29","title":"Nos dias 11 e 12 de novembro, acontece a 57ª edição do CINASE – Circuito Nacional do Setor Elétrico, reunindo profissionais, especialistas e empresas para dois dias de conteúdo técnico, troca de experiências e novas tecnologias.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7521571618230513665","category":"Eventos","format":"Imagem","impressions":239,"views":null,"clicks":0,"reactions":5,"comments":0,"shares":1,"engagementRate":0.025104602798819542},{"id":"7521309005663678465","date":"2026-10-28","title":"Recebemos também a visita da equipe do Grupo Equatorial, uma das parcerias que temos de longa data.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7521309005663678465","category":"Eventos","format":"Imagem","impressions":1104,"views":null,"clicks":64,"reactions":40,"comments":0,"shares":4,"engagementRate":0.09782608598470688},{"id":"7521202694817198080","date":"2026-10-28","title":"Recebemos também no nosso estande a visita dos representantes da NTK Rozelien Erol e Jan Rosenau que vieram da Alemanha para acompanhar a feira de Redes Subterrâneas.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7521202694817198080","category":"Eventos","format":"Imagem","impressions":463,"views":null,"clicks":18,"reactions":15,"comments":0,"shares":0,"engagementRate":0.0712742954492569},{"id":"7520926558770081792","date":"2026-10-27","title":"Hoje é dia de muita troca técnica no estande da ELOS Eletrotécnica na Feira de Redes Subterrâneas.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7520926558770081792","category":"Eventos","format":"Imagem","impressions":635,"views":null,"clicks":495,"reactions":29,"comments":0,"shares":4,"engagementRate":0.8314960598945618},{"id":"7519102830230777857","date":"2026-10-22","title":"Uma rede subterrânea não é uma escolha estética.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7519102830230777857","category":"Temas técnicos","format":"Imagem","impressions":451,"views":null,"clicks":8,"reactions":8,"comments":0,"shares":0,"engagementRate":0.035476718097925186},{"id":"7518326762720841729","date":"2026-10-20","title":"Mobilidade do futuro e infraestrutura elétrica das cidades","url":"https://www.linkedin.com/feed/update/urn:li:activity:7518326762720841729","category":"Temas técnicos","format":"Vídeo","impressions":61821,"views":31906,"clicks":1156,"reactions":211,"comments":11,"shares":4,"engagementRate":0.022354863584041595},{"id":"7518310993219899393","date":"2026-10-20","title":"A evolução das redes subterrâneas passa por tecnologia, troca de experiências e discussão sobre os próximos passos do setor.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7518310993219899393","category":"Eventos","format":"Imagem","impressions":341,"views":null,"clicks":3,"reactions":19,"comments":0,"shares":3,"engagementRate":0.07331378012895584},{"id":"7516492784044900352","date":"2026-10-15","title":"TI ou TO: escolha da terminação em média tensão","url":"https://www.linkedin.com/feed/update/urn:li:activity:7516492784044900352","category":"Temas técnicos","format":"Imagem","impressions":1617,"views":null,"clicks":14,"reactions":25,"comments":0,"shares":1,"engagementRate":0.024737168103456497},{"id":"7515773443259375616","date":"2026-10-13","title":"A próxima parada da ELOS já tem local e é a Feira de Redes Subterrâneas!","url":"https://www.linkedin.com/feed/update/urn:li:activity:7515773443259375616","category":"Eventos","format":"Imagem","impressions":386,"views":null,"clicks":3,"reactions":15,"comments":0,"shares":2,"engagementRate":0.05181347206234932},{"id":"7513961455893905409","date":"2026-10-08","title":"Rua General Carneiro: comparação visual com rede subterrânea","url":"https://www.linkedin.com/feed/update/urn:li:activity:7513961455893905409","category":"Temas técnicos","format":"Vídeo","impressions":657,"views":274,"clicks":14,"reactions":13,"comments":0,"shares":2,"engagementRate":0.044140029698610306},{"id":"7513295404881326080","date":"2026-10-06","title":"A Feira de Redes Subterrâneas está chegando e essa é uma ótima oportunidade para acompanhar de perto soluções, tecnologias e discussões que estão movimentando o setor elétrico.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7513295404881326080","category":"Eventos","format":"Imagem","impressions":633,"views":null,"clicks":6,"reactions":28,"comments":0,"shares":8,"engagementRate":0.06635071337223053},{"id":"7511519533204140032","date":"2026-10-01","title":"Hoje é dia de reconhecer quem está todos os dias na linha de frente, ouvindo clientes, entendendo necessidades e transformando conversas em novas oportunidades.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7511519533204140032","category":"Institucional e comercial","format":"Imagem","impressions":296,"views":null,"clicks":3,"reactions":8,"comments":0,"shares":0,"engagementRate":0.037162162363529205},{"id":"7511406235808866304","date":"2026-10-01","title":"Uma obra de mobilidade urbana também exige soluções inteligentes na rede elétrica.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7511406235808866304","category":"ELOS pelo Brasil","format":"Imagem","impressions":664,"views":null,"clicks":17,"reactions":29,"comments":0,"shares":1,"engagementRate":0.07078313082456589},{"id":"7511112374721101825","date":"2026-09-30","title":"A ELOS agora integra a Câmara de Comércio e Indústria Brasil-Alemanha!","url":"https://www.linkedin.com/feed/update/urn:li:activity:7511112374721101825","category":"Institucional e comercial","format":"Imagem","impressions":364,"views":null,"clicks":3,"reactions":9,"comments":0,"shares":2,"engagementRate":0.03846153989434242},{"id":"7510774571948552192","date":"2026-09-29","title":"Nos dias 27 e 28 de outubro de 2026, o Centro de Convenções Frei Caneca, em São Paulo, recebe a 21ª edição do Redes Subterrâneas de Energia Elétrica e Telecom.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7510774571948552192","category":"Eventos","format":"Imagem","impressions":483,"views":null,"clicks":12,"reactions":21,"comments":0,"shares":8,"engagementRate":0.08488612622022629},{"id":"7508931468358942723","date":"2026-09-24","title":"Water treeing: umidade e degradação do isolamento","url":"https://www.linkedin.com/feed/update/urn:li:activity:7508931468358942723","category":"Temas técnicos","format":"Imagem","impressions":626,"views":null,"clicks":190,"reactions":21,"comments":0,"shares":3,"engagementRate":0.3418530225753784},{"id":"7508230121326284800","date":"2026-09-22","title":"Na montagem de terminações e emendas de média e alta tensão, a limpeza é uma etapa crítica.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7508230121326284800","category":"Temas técnicos","format":"Imagem","impressions":695,"views":null,"clicks":12,"reactions":17,"comments":0,"shares":2,"engagementRate":0.04460431635379791},{"id":"7506405264460255232","date":"2026-09-17","title":"Vaga – Técnico Eletrotécnico ou Eletromecânico","url":"https://www.linkedin.com/feed/update/urn:li:activity:7506405264460255232","category":"Vagas","format":"Imagem","impressions":7723,"views":null,"clicks":531,"reactions":168,"comments":5,"shares":14,"engagementRate":0.09296905249357224},{"id":"7506344687222304769","date":"2026-09-17","title":"Temos o orgulho de reforçar que a ELOS Eletrotécnica é a representante oficial da G&W Electric Co. no Brasil, conectando o mercado nacional a soluções avançadas para redes de média tensão.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7506344687222304769","category":"Temas técnicos","format":"Imagem","impressions":642,"views":null,"clicks":14,"reactions":20,"comments":0,"shares":4,"engagementRate":0.05919003114104271},{"id":"7505987077554073600","date":"2026-09-16","title":"Vaga – Assistente Comercial","url":"https://www.linkedin.com/feed/update/urn:li:activity:7505987077554073600","category":"Vagas","format":"Imagem","impressions":993,"views":null,"clicks":62,"reactions":14,"comments":0,"shares":3,"engagementRate":0.0795568972826004},{"id":"7505985703080538112","date":"2026-09-16","title":"Vaga - Assistente de Suprimentos","url":"https://www.linkedin.com/feed/update/urn:li:activity:7505985703080538112","category":"Vagas","format":"Imagem","impressions":1488,"views":null,"clicks":52,"reactions":24,"comments":0,"shares":2,"engagementRate":0.052419353276491165},{"id":"7505652676047839233","date":"2026-09-15","title":"Agosto trouxe mais um alerta sobre as mudanças no comportamento do clima no Brasil.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7505652676047839233","category":"Temas técnicos","format":"Imagem","impressions":522,"views":null,"clicks":6,"reactions":9,"comments":0,"shares":1,"engagementRate":0.030651340261101723},{"id":"7503892602581266432","date":"2026-09-10","title":"Rua Kellers, Curitiba: projeção de enterramento da fiação","url":"https://www.linkedin.com/feed/update/urn:li:activity:7503892602581266432","category":"Temas técnicos","format":"Vídeo","impressions":808,"views":287,"clicks":24,"reactions":23,"comments":0,"shares":4,"engagementRate":0.0631188154220581},{"id":"7503166466914136064","date":"2026-09-08","title":"Em agosto, a ELOS Eletrotécnica esteve na Eleng Engenharia para um treinamento técnico voltado à preparação da equipe para a montagem de acessórios em redes subterrâneas.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7503166466914136064","category":"Treinamentos e parcerias","format":"Imagem","impressions":1068,"views":null,"clicks":40,"reactions":33,"comments":2,"shares":1,"engagementRate":0.07116104662418365},{"id":"7501341471963521025","date":"2026-09-03","title":"Campo Largo está dando mais um passo na modernização da sua infraestrutura elétrica ⚡","url":"https://www.linkedin.com/feed/update/urn:li:activity:7501341471963521025","category":"ELOS pelo Brasil","format":"Imagem","impressions":685,"views":null,"clicks":16,"reactions":19,"comments":0,"shares":3,"engagementRate":0.055474452674388885},{"id":"7500636206750343168","date":"2026-09-01","title":"A escolha da terminação tem impacto direto na segurança, desempenho e confiabilidade da rede elétrica.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7500636206750343168","category":"Temas técnicos","format":"Imagem","impressions":520,"views":null,"clicks":95,"reactions":11,"comments":0,"shares":2,"engagementRate":0.20769231021404266},{"id":"7499152256764715009","date":"2026-08-28","title":"Quando falamos em equipamentos de manobra e proteção, a tecnologia de isolamento é um dos fatores que define as características da solução.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7499152256764715009","category":"Temas técnicos","format":"Imagem","impressions":489,"views":null,"clicks":3,"reactions":17,"comments":0,"shares":2,"engagementRate":0.044989775866270065},{"id":"7498447373682057216","date":"2026-08-26","title":"Um equipamento de manobra e proteção é formado por diferentes componentes que atuam de forma integrada para garantir o controle, a proteção e a segurança do sistema elétrico.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7498447373682057216","category":"Temas técnicos","format":"Imagem","impressions":412,"views":null,"clicks":7,"reactions":14,"comments":0,"shares":0,"engagementRate":0.05097087472677231},{"id":"7497719312741281792","date":"2026-08-24","title":"Quando falamos em sistemas elétricos, segurança e confiabilidade não dependem de um único componente.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7497719312741281792","category":"Temas técnicos","format":"Imagem","impressions":602,"views":null,"clicks":6,"reactions":15,"comments":0,"shares":3,"engagementRate":0.039867110550403595},{"id":"7496622360377282560","date":"2026-08-21","title":"Já somos mais de 10.000 seguidores no Linkedin!","url":"https://www.linkedin.com/feed/update/urn:li:activity:7496622360377282560","category":"Institucional e comercial","format":"Imagem","impressions":395,"views":null,"clicks":7,"reactions":11,"comments":0,"shares":1,"engagementRate":0.048101264983415604},{"id":"7496189525942083584","date":"2026-08-20","title":"Uma mudança silenciosa está transformando o visual das cidades brasileiras.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7496189525942083584","category":"Temas técnicos","format":"Imagem","impressions":329,"views":null,"clicks":3,"reactions":10,"comments":0,"shares":2,"engagementRate":0.04559270665049553},{"id":"7495939649069039616","date":"2026-08-19","title":"Vaga - Analista de Importação e Exportação.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7495939649069039616","category":"Vagas","format":"Imagem","impressions":3479,"views":null,"clicks":76,"reactions":33,"comments":2,"shares":8,"engagementRate":0.03420523181557655},{"id":"7495464648721195008","date":"2026-08-18","title":"Parceria técnica com a CPFL: trajetória e aplicações","url":"https://www.linkedin.com/feed/update/urn:li:activity:7495464648721195008","category":"Treinamentos e parcerias","format":"Imagem","impressions":916,"views":null,"clicks":234,"reactions":15,"comments":0,"shares":0,"engagementRate":0.2718340754508972},{"id":"7493699292931506176","date":"2026-08-13","title":"A Horstmann Germany, uma das marcas parceiras da ELOS Eletrotécnica e referência em indicadores de falta e sistemas de detecção de tensão para redes de média e alta tensão, divulgou a atualização da sua matriz de produtos.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7493699292931506176","category":"Institucional e comercial","format":"Repost comentado","impressions":232,"views":null,"clicks":9,"reactions":3,"comments":0,"shares":0,"engagementRate":0.0517241396009922},{"id":"7493376762563928065","date":"2026-08-12","title":"Vaga - Técnico Eletrotécnico ou Eletromecânico Junior.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7493376762563928065","category":"Vagas","format":"Imagem","impressions":45487,"views":null,"clicks":1196,"reactions":352,"comments":6,"shares":18,"engagementRate":0.03455932438373566},{"id":"7492931205370281984","date":"2026-08-11","title":"Investir na base é garantir o futuro do nosso setor.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7492931205370281984","category":"Treinamentos e parcerias","format":"Imagem","impressions":1409,"views":null,"clicks":289,"reactions":21,"comments":0,"shares":1,"engagementRate":0.22072391211986542},{"id":"7491116078018748416","date":"2026-08-06","title":"Terminal bimetálico: como evitar a corrosão galvânica","url":"https://www.linkedin.com/feed/update/urn:li:activity:7491116078018748416","category":"Temas técnicos","format":"Vídeo","impressions":259098,"views":null,"clicks":5015,"reactions":727,"comments":4,"shares":14,"engagementRate":0.0222309697419405},{"id":"7490463955589496832","date":"2026-08-04","title":"Estivemos presentes na Oficina de Cabeamento Aéreo, promovida pela Fiep - Federação das Indústrias do Estado do Paraná, que reuniu especialistas, representantes do setor produtivo e do poder público para debater os desafios da fiação aérea na cidade.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7490463955589496832","category":"Eventos","format":"Imagem","impressions":609,"views":null,"clicks":14,"reactions":10,"comments":0,"shares":1,"engagementRate":0.041050903499126434},{"id":"7487869512361570304","date":"2026-07-28","title":"Serviço de montagem e cabos pré-montados ELOS","url":"https://www.linkedin.com/feed/update/urn:li:activity:7487869512361570304","category":"Temas técnicos","format":"Imagem","impressions":1091,"views":null,"clicks":23,"reactions":40,"comments":0,"shares":0,"engagementRate":0.05774518847465515},{"id":"7486057589558894594","date":"2026-07-23","title":"A Cimento Itambé confiou à ELOS a montagem de uma emenda EMCF em cabo de média tensão. Um serviço que exige técnica e um rigoroso cumprimento das normas de segurança em cada etapa da execução.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7486057589558894594","category":"ELOS pelo Brasil","format":"Imagem","impressions":767,"views":null,"clicks":15,"reactions":19,"comments":0,"shares":2,"engagementRate":0.04693611338734627},{"id":"7485344099093364736","date":"2026-07-21","title":"Complexo Solar Pirapora/MG: emendas e terminações ELOS","url":"https://www.linkedin.com/feed/update/urn:li:activity:7485344099093364736","category":"ELOS pelo Brasil","format":"Imagem","impressions":956,"views":null,"clicks":13,"reactions":62,"comments":0,"shares":1,"engagementRate":0.07949791103601456},{"id":"7483990994355597313","date":"2026-07-17","title":"A Espanha entra em campo com uma infraestrutura de \"primeiro mundo\", onde o enterramento já é o padrão para suportar a revolução dos carros elétricos e das energias limpas.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7483990994355597313","category":"Temas técnicos","format":"Imagem","impressions":1007,"views":null,"clicks":14,"reactions":7,"comments":0,"shares":0,"engagementRate":0.020854022353887558},{"id":"7482852236897800193","date":"2026-07-14","title":"Cabos aéreos versus subterrâneos: critérios de seleção","url":"https://www.linkedin.com/feed/update/urn:li:activity:7482852236897800193","category":"Temas técnicos","format":"Imagem","impressions":6171,"views":null,"clicks":42,"reactions":28,"comments":1,"shares":5,"engagementRate":0.012315670028328896},{"id":"7481389152177950720","date":"2026-07-10","title":"Repost comentado: relato de aplicação de emendas","url":"https://www.linkedin.com/feed/update/urn:li:activity:7481389152177950720","category":"Treinamentos e parcerias","format":"Repost comentado","impressions":228,"views":null,"clicks":110,"reactions":8,"comments":1,"shares":0,"engagementRate":0.5219298005104065},{"id":"7481030370298175489","date":"2026-07-09","title":"No Condomínio Aruna Ilhas, empreendimento da XR Empreendimentos Imobiliários localizado em Porto Rico (PR), a ELOS forneceu QDEP e indicador de falta Sigma, componentes essenciais para a confiabilidade e segurança do sistema elétrico do condomínio.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7481030370298175489","category":"ELOS pelo Brasil","format":"Imagem","impressions":484,"views":null,"clicks":3,"reactions":10,"comments":0,"shares":0,"engagementRate":0.026859503239393234},{"id":"7478514795223371776","date":"2026-07-02","title":"A ELOS oferece capacitações técnicas completas para equipes de todos os perfis: da montagem de terminações ao manuseio correto das nossas soluções, sempre com foco em procedimentos seguros e conformidade com as normas aplicáveis.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7478514795223371776","category":"Treinamentos e parcerias","format":"Imagem","impressions":704,"views":null,"clicks":16,"reactions":12,"comments":0,"shares":3,"engagementRate":0.044034089893102646},{"id":"7477718842706837505","date":"2026-06-30","title":"Grupo Equatorial: parceria e capacitação técnica","url":"https://www.linkedin.com/feed/update/urn:li:activity:7477718842706837505","category":"Treinamentos e parcerias","format":"Documento","impressions":1221,"views":null,"clicks":1010,"reactions":9,"comments":0,"shares":1,"engagementRate":0.8353808522224426},{"id":"7475906898098221056","date":"2026-06-25","title":"O Reserva dos Sabiás Residencial Betel, na cidade de Paulínia/SP, chegou para redefinir o que é viver bem, e a gente faz parte dessa história!","url":"https://www.linkedin.com/feed/update/urn:li:activity:7475906898098221056","category":"ELOS pelo Brasil","format":"Imagem","impressions":408,"views":null,"clicks":4,"reactions":7,"comments":0,"shares":1,"engagementRate":0.029411764815449715},{"id":"7475246315988324352","date":"2026-06-23","title":"A NKT esteve presente no WindEurope em Madrid expondo suas soluções de cabos de alto desempenho que viabilizam projetos de energia eólica confiáveis ​​e eficientes em todo o mundo.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7475246315988324352","category":"Eventos","format":"Vídeo","impressions":450,"views":179,"clicks":8,"reactions":9,"comments":0,"shares":1,"engagementRate":0.03999999910593033},{"id":"7473370194003030017","date":"2026-06-18","title":"O sorteio da Copa de 2026 já definiu nossos primeiros adversários e a gente foi conferir como o Brasil se compara a eles quando o assunto é rede elétrica subterrânea.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7473370194003030017","category":"Temas técnicos","format":"Imagem","impressions":1147,"views":null,"clicks":18,"reactions":13,"comments":0,"shares":0,"engagementRate":0.027027027681469917},{"id":"7472634175150264320","date":"2026-06-16","title":"Enquanto o mundo olha para os gramados, a gente olha para o que está debaixo deles! A Copa do Mundo de 2026 terá como sede três nações com realidades elétricas completamente distintas.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7472634175150264320","category":"Temas técnicos","format":"Imagem","impressions":290,"views":null,"clicks":3,"reactions":2,"comments":0,"shares":0,"engagementRate":0.017241379246115685},{"id":"7470822227316228097","date":"2026-06-11","title":"Quem ganha no jogo da infraestrutura elétrica?","url":"https://www.linkedin.com/feed/update/urn:li:activity:7470822227316228097","category":"Temas técnicos","format":"Imagem","impressions":4934,"views":null,"clicks":78,"reactions":11,"comments":2,"shares":0,"engagementRate":0.018443454056978226},{"id":"7470097499014193154","date":"2026-06-09","title":"O Parque Eólico Ventos da Bahia, da EDF Renewables Brasil, é um complexo de geração eólica com 550 MW de potência instalada em operação no país.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7470097499014193154","category":"ELOS pelo Brasil","format":"Imagem","impressions":445,"views":null,"clicks":17,"reactions":11,"comments":0,"shares":0,"engagementRate":0.06292134523391724},{"id":"7468285525821415425","date":"2026-06-04","title":"Mais um treinamento realizado para a CELESC - Centrais Elétricas de Santa Catarina!","url":"https://www.linkedin.com/feed/update/urn:li:activity:7468285525821415425","category":"Treinamentos e parcerias","format":"Documento","impressions":758,"views":null,"clicks":225,"reactions":12,"comments":0,"shares":0,"engagementRate":0.3126648962497711},{"id":"7467630998512361472","date":"2026-06-02","title":"Se a sua empresa precisa de equipamentos de medição, mas não quer se preocupar com os custos de calibração e manutenção, a gente tem a solução!","url":"https://www.linkedin.com/feed/update/urn:li:activity:7467630998512361472","category":"Institucional e comercial","format":"Documento","impressions":397,"views":null,"clicks":81,"reactions":10,"comments":0,"shares":0,"engagementRate":0.22921913862228394},{"id":"7466107365340164096","date":"2026-05-29","title":"No Dia Mundial da Energia Elétrica, reforçamos nosso compromisso com os dois pilares da modernidade energética: a eficiência no consumo e a transição para energias renováveis!","url":"https://www.linkedin.com/feed/update/urn:li:activity:7466107365340164096","category":"Institucional e comercial","format":"Imagem","impressions":278,"views":null,"clicks":7,"reactions":8,"comments":0,"shares":0,"engagementRate":0.053956832736730576},{"id":"7465016401666166784","date":"2026-05-26","title":"Enel Brasil: parceria e infraestrutura elétrica","url":"https://www.linkedin.com/feed/update/urn:li:activity:7465016401666166784","category":"Treinamentos e parcerias","format":"Documento","impressions":1005,"views":null,"clicks":1028,"reactions":15,"comments":0,"shares":0,"engagementRate":1.0378109216690063},{"id":"7463279217846390784","date":"2026-05-21","title":"A ELOS Eletrotécnica expande sua atuação participando das instalações de um data center estimado em R$ 15,6 bilhões pela multinacional norte-americana CloudHQ em Paulínia (SP).","url":"https://www.linkedin.com/feed/update/urn:li:activity:7463279217846390784","category":"ELOS pelo Brasil","format":"Imagem","impressions":438,"views":null,"clicks":8,"reactions":15,"comments":0,"shares":0,"engagementRate":0.052511416375637054},{"id":"7462562736070205440","date":"2026-05-19","title":"Já parou para olhar para cima hoje? 🧶⚡️","url":"https://www.linkedin.com/feed/update/urn:li:activity:7462562736070205440","category":"Temas técnicos","format":"Imagem","impressions":284,"views":null,"clicks":3,"reactions":8,"comments":0,"shares":1,"engagementRate":0.0422535203397274},{"id":"7460788533570732033","date":"2026-05-14","title":"Por que o Brasil não enterra os fios?","url":"https://www.linkedin.com/feed/update/urn:li:activity:7460788533570732033","category":"Temas técnicos","format":"Vídeo","impressions":736,"views":225,"clicks":29,"reactions":14,"comments":0,"shares":1,"engagementRate":0.05978260934352875},{"id":"7459965611809509376","date":"2026-05-12","title":"Componentes das redes subterrâneas em condomínios","url":"https://www.linkedin.com/feed/update/urn:li:activity:7459965611809509376","category":"Temas técnicos","format":"Documento","impressions":701,"views":null,"clicks":619,"reactions":12,"comments":0,"shares":3,"engagementRate":0.9044222831726074},{"id":"7459653260551872512","date":"2026-05-11","title":"A Elos Eletrotécnica marcou presença na feira IEEE, realizando um verdadeiro mergulho nas inovações do setor elétrico.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7459653260551872512","category":"Eventos","format":"Documento","impressions":791,"views":null,"clicks":580,"reactions":16,"comments":0,"shares":2,"engagementRate":0.756005048751831},{"id":"7457872320897019904","date":"2026-05-06","title":"Direto do epicentro da inovação energética global: IEEE PES T&D em Chicago!","url":"https://www.linkedin.com/feed/update/urn:li:activity:7457872320897019904","category":"Eventos","format":"Documento","impressions":742,"views":null,"clicks":435,"reactions":20,"comments":0,"shares":2,"engagementRate":0.6159029603004456},{"id":"7455962563541934080","date":"2026-05-01","title":"Neste Dia do Trabalhador, a ELOS Eletrotécnica homenageia todos os profissionais que, com dedicação e expertise, constroem o caminho para o futuro do sistema elétrico mais seguro e eficiente.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7455962563541934080","category":"Institucional e comercial","format":"Imagem","impressions":294,"views":null,"clicks":6,"reactions":10,"comments":0,"shares":0,"engagementRate":0.054421767592430115},{"id":"7455609493561933824","date":"2026-04-30","title":"Duas décadas impulsionando a energia de Santa Catarina! ⚡","url":"https://www.linkedin.com/feed/update/urn:li:activity:7455609493561933824","category":"Institucional e comercial","format":"Imagem","impressions":867,"views":null,"clicks":226,"reactions":21,"comments":0,"shares":1,"engagementRate":0.28604382276535034},{"id":"7454869609079427074","date":"2026-04-28","title":"A ELOS Eletrotécnica faz parte de mais um dos maiores datacenters da América Latina!","url":"https://www.linkedin.com/feed/update/urn:li:activity:7454869609079427074","category":"ELOS pelo Brasil","format":"Imagem","impressions":417,"views":null,"clicks":7,"reactions":11,"comments":0,"shares":0,"engagementRate":0.04316546767950058},{"id":"7454518490587258880","date":"2026-04-27","title":"A ELOS Eletrotécnica participou da infraestrutura elétrica do GLP Guarulhos III, um dos maiores parques logísticos do Brasil, com aproximadamente 250 mil m² de área bruta locável distribuídos em três galpões, localizado a apenas 11 km de São Paulo.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7454518490587258880","category":"ELOS pelo Brasil","format":"Imagem","impressions":415,"views":null,"clicks":3,"reactions":9,"comments":0,"shares":0,"engagementRate":0.028915662318468094},{"id":"7453068974323396608","date":"2026-04-23","title":"Falhas na montagem de terminais TDEB: riscos identificados","url":"https://www.linkedin.com/feed/update/urn:li:activity:7453068974323396608","category":"Temas técnicos","format":"Imagem","impressions":2991,"views":null,"clicks":66,"reactions":36,"comments":0,"shares":1,"engagementRate":0.03443664312362671},{"id":"7452789012949311488","date":"2026-04-22","title":"Estamos contratando um jovem aprendiz para fazer parte do nosso time!","url":"https://www.linkedin.com/feed/update/urn:li:activity:7452789012949311488","category":"Vagas","format":"Imagem","impressions":1447,"views":null,"clicks":51,"reactions":15,"comments":0,"shares":4,"engagementRate":0.04837594926357269},{"id":"7452344150915551232","date":"2026-04-21","title":"A ELOS Eletrotécnica realizou um treinamento híbrido para o time da Polimix Energia, atuando no Complexo Eólico e Solar Mundo Novo - um dos segmentos que mais exige precisão na instalação e manutenção de cabos em média tensão.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7452344150915551232","category":"Treinamentos e parcerias","format":"Imagem","impressions":1056,"views":null,"clicks":38,"reactions":20,"comments":1,"shares":1,"engagementRate":0.05681818351149559},{"id":"7450528502342332416","date":"2026-04-16","title":"Parcerias que se constroem sobre um princípio simples: complementaridade.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7450528502342332416","category":"Institucional e comercial","format":"Imagem","impressions":979,"views":null,"clicks":47,"reactions":28,"comments":2,"shares":3,"engagementRate":0.08171603828668594},{"id":"7449811233601409026","date":"2026-04-14","title":"É com grande satisfação que compartilhamos o progresso das obras de infraestrutura no loteamento Alphaville Paraná, em Campo Largo. Um projeto dessa magnitude exige precisão técnica e parceiros de extrema confiança.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7449811233601409026","category":"ELOS pelo Brasil","format":"Imagem","impressions":483,"views":null,"clicks":11,"reactions":20,"comments":0,"shares":0,"engagementRate":0.06418219208717346},{"id":"7448024421203709952","date":"2026-04-09","title":"Quando o assunto é proteção de circuitos, a escolha do fusível certo faz toda a diferença na confiabilidade e na vida útil do sistema.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7448024421203709952","category":"Temas técnicos","format":"Imagem","impressions":429,"views":null,"clicks":4,"reactions":8,"comments":0,"shares":1,"engagementRate":0.03030303120613098},{"id":"7447274522090618880","date":"2026-04-07","title":"O Nilo Eco Home Club, empreendimento da Dias Incorporadora localizado em Cascavel (PR), conta com QDEP’s fornecidos pela ELOS Eletrotécnica.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7447274522090618880","category":"ELOS pelo Brasil","format":"Imagem","impressions":352,"views":null,"clicks":9,"reactions":11,"comments":0,"shares":0,"engagementRate":0.05681818351149559},{"id":"7445483085158055938","date":"2026-04-02","title":"A ELOS Eletrotécnica conquistou o Selo Great Place to Work 🏆","url":"https://www.linkedin.com/feed/update/urn:li:activity:7445483085158055938","category":"Institucional e comercial","format":"Imagem","impressions":1163,"views":null,"clicks":45,"reactions":29,"comments":4,"shares":4,"engagementRate":0.07050731033086777},{"id":"7444730228897271810","date":"2026-03-31","title":"A SIBA é referência mundial em proteção elétrica há mais de 70 anos. Seus produtos estão presentes em redes de alta tensão, painéis de distribuição, usinas solares e eólicas, sistemas de armazenamento e eletrônica industrial.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7444730228897271810","category":"Temas técnicos","format":"Imagem","impressions":690,"views":null,"clicks":8,"reactions":26,"comments":0,"shares":1,"engagementRate":0.050724636763334274},{"id":"7444365767191564289","date":"2026-03-30","title":"Repost comentado: treinamento QDEP na CELESC Itajaí","url":"https://www.linkedin.com/feed/update/urn:li:activity:7444365767191564289","category":"Treinamentos e parcerias","format":"Repost comentado","impressions":1046,"views":null,"clicks":209,"reactions":11,"comments":0,"shares":1,"engagementRate":0.21128107607364655},{"id":"7442193528568463361","date":"2026-03-24","title":"O Quintas de São José do Rio Negro é um empreendimento que redefine o conceito de moradia de alto padrão em Manaus.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7442193528568463361","category":"ELOS pelo Brasil","format":"Imagem","impressions":363,"views":null,"clicks":1,"reactions":7,"comments":0,"shares":0,"engagementRate":0.022038567811250687},{"id":"7440381645079224320","date":"2026-03-19","title":"Que orgulho de crescer com São José dos Pinhais!","url":"https://www.linkedin.com/feed/update/urn:li:activity:7440381645079224320","category":"Institucional e comercial","format":"Imagem","impressions":709,"views":null,"clicks":24,"reactions":20,"comments":2,"shares":1,"engagementRate":0.06629054993391037},{"id":"7439660572964515840","date":"2026-03-17","title":"A cidade do Guarujá (SP) sancionou lei que determina a migração de toda a fiação elétrica, telefonia, internet e TV a cabo dos postes para instalação subterrânea, com prazo de até cinco anos para conclusão.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7439660572964515840","category":"Temas técnicos","format":"Imagem","impressions":604,"views":null,"clicks":11,"reactions":15,"comments":0,"shares":0,"engagementRate":0.04304635897278786},{"id":"7437844913834299392","date":"2026-03-12","title":"Complexo Solar Boa Sorte, Paracatu/MG","url":"https://www.linkedin.com/feed/update/urn:li:activity:7437844913834299392","category":"ELOS pelo Brasil","format":"Vídeo","impressions":800,"views":266,"clicks":22,"reactions":9,"comments":0,"shares":0,"engagementRate":0.038750000298023224},{"id":"7437120206474448896","date":"2026-03-10","title":"O Parque Novo Mato Grosso, em Cuiabá-MT, está sendo construído para ser referência em turismo, cultura e esporte.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7437120206474448896","category":"ELOS pelo Brasil","format":"Imagem","impressions":484,"views":null,"clicks":3,"reactions":8,"comments":0,"shares":0,"engagementRate":0.022727273404598236},{"id":"7436872199363284992","date":"2026-03-09","title":"Sua empresa precisa de equipamentos de medição, mas não quer se preocupar com custos de calibração e manutenção? A ELOS resolve! 🛠️","url":"https://www.linkedin.com/feed/update/urn:li:activity:7436872199363284992","category":"Institucional e comercial","format":"Imagem","impressions":461,"views":null,"clicks":2,"reactions":10,"comments":0,"shares":2,"engagementRate":0.030368763953447342},{"id":"7435758307514048512","date":"2026-03-06","title":"Vaga – Analista Fiscal Jr (Indústria)","url":"https://www.linkedin.com/feed/update/urn:li:activity:7435758307514048512","category":"Vagas","format":"Imagem","impressions":1137,"views":null,"clicks":50,"reactions":18,"comments":0,"shares":4,"engagementRate":0.06332454085350037},{"id":"7434677742245191680","date":"2026-03-03","title":"Treinamento Wilson Sons: emendas e terminações em média tensão","url":"https://www.linkedin.com/feed/update/urn:li:activity:7434677742245191680","category":"Treinamentos e parcerias","format":"Imagem","impressions":1684,"views":null,"clicks":121,"reactions":26,"comments":0,"shares":1,"engagementRate":0.08788598328828812},{"id":"7432764080484052992","date":"2026-02-26","title":"O Polo Petroquímico de Triunfo é um grande complexo industrial no Rio Grande do Sul, focado na produção de insumos petroquímicos como eteno e propeno a partir da nafta, abastecendo diversas indústrias, com foco em inovação, incluindo o desenvolvimento de biopolímeros.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7432764080484052992","category":"ELOS pelo Brasil","format":"Imagem","impressions":603,"views":null,"clicks":25,"reactions":6,"comments":0,"shares":0,"engagementRate":0.05140961706638336},{"id":"7432039595745349632","date":"2026-02-24","title":"Está sendo executada a obra de rede subterrânea que vai revolucionar a paisagem do centro Histórico de Barbalha.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7432039595745349632","category":"ELOS pelo Brasil","format":"Imagem","impressions":780,"views":null,"clicks":10,"reactions":18,"comments":0,"shares":1,"engagementRate":0.03717948868870735},{"id":"7430227230779330563","date":"2026-02-19","title":"UFV Draco: infraestrutura de transmissão e acessórios de cabos","url":"https://www.linkedin.com/feed/update/urn:li:activity:7430227230779330563","category":"ELOS pelo Brasil","format":"Imagem","impressions":3374,"views":null,"clicks":99,"reactions":72,"comments":0,"shares":0,"engagementRate":0.05068168416619301},{"id":"7429502411267788800","date":"2026-02-17","title":"O Carnaval de Olinda é pura energia! E para que essa energia não falte, o trabalho começa antes da festa, longe dos holofotes.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7429502411267788800","category":"ELOS pelo Brasil","format":"Imagem","impressions":580,"views":null,"clicks":5,"reactions":10,"comments":0,"shares":0,"engagementRate":0.0258620698004961},{"id":"7428056351597096960","date":"2026-02-13","title":"Parabéns à Horstmann pelos 80 anos de história e pela renovação da identidade visual! 🎉","url":"https://www.linkedin.com/feed/update/urn:li:activity:7428056351597096960","category":"Institucional e comercial","format":"Repost comentado","impressions":219,"views":null,"clicks":2,"reactions":0,"comments":0,"shares":0,"engagementRate":0.00913241971284151},{"id":"7426966733208514560","date":"2026-02-10","title":"Big Jumper no Rio Grande do Sul: continuidade operacional","url":"https://www.linkedin.com/feed/update/urn:li:activity:7426966733208514560","category":"ELOS pelo Brasil","format":"Imagem","impressions":2976,"views":null,"clicks":64,"reactions":64,"comments":0,"shares":6,"engagementRate":0.045026883482933044},{"id":"7425516241039187969","date":"2026-02-06","title":"Repost comentado: reconhecimento ao treinamento de Aurélio","url":"https://www.linkedin.com/feed/update/urn:li:activity:7425516241039187969","category":"Treinamentos e parcerias","format":"Repost comentado","impressions":995,"views":null,"clicks":41,"reactions":14,"comments":1,"shares":0,"engagementRate":0.05628140643239021},{"id":"7425154333597483008","date":"2026-02-05","title":"Big Jumper no Piauí: aplicação com Equatorial e DPL","url":"https://www.linkedin.com/feed/update/urn:li:activity:7425154333597483008","category":"ELOS pelo Brasil","format":"Imagem","impressions":1994,"views":null,"clicks":55,"reactions":47,"comments":2,"shares":1,"engagementRate":0.052657973021268845},{"id":"7424447615078989824","date":"2026-02-03","title":"A expansão da fábrica da NKT em Alingsas (Suécia) reforça o que vivemos diariamente: a demanda por soluções confiáveis em média e alta tensão está em crescimento acelerado, impulsionada pela transição energética e pela necessidade urgente de modernização da infraestrutura elétrica.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7424447615078989824","category":"Institucional e comercial","format":"Repost comentado","impressions":200,"views":null,"clicks":0,"reactions":3,"comments":0,"shares":0,"engagementRate":0.014999999664723873},{"id":"7424187296607825921","date":"2026-02-02","title":"QDEPs para a Enel Ceará: entrega e homologação","url":"https://www.linkedin.com/feed/update/urn:li:activity:7424187296607825921","category":"ELOS pelo Brasil","format":"Imagem","impressions":1391,"views":null,"clicks":44,"reactions":18,"comments":0,"shares":1,"engagementRate":0.04529115930199623},{"id":"7421930044434034688","date":"2026-01-27","title":"A cidade de Crato, no Ceará, está passando por uma importante transformação em sua infraestrutura elétrica.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7421930044434034688","category":"ELOS pelo Brasil","format":"Imagem","impressions":725,"views":null,"clicks":10,"reactions":14,"comments":0,"shares":0,"engagementRate":0.033103447407484055},{"id":"7420118063917813761","date":"2026-01-22","title":"O Centro Histórico de Sobral, um dos principais cartões-postais do Ceará e patrimônio que preserva a rica história e cultura da região, passou por uma transformação pioneira no estado.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7420118063917813761","category":"ELOS pelo Brasil","format":"Imagem","impressions":763,"views":null,"clicks":13,"reactions":18,"comments":0,"shares":0,"engagementRate":0.04062909632921219},{"id":"7420075600985346048","date":"2026-01-22","title":"Você é organizado(a), proativo(a) e gosta de atuar em ambientes dinâmicos?","url":"https://www.linkedin.com/feed/update/urn:li:activity:7420075600985346048","category":"Vagas","format":"Imagem","impressions":2982,"views":null,"clicks":187,"reactions":34,"comments":2,"shares":4,"engagementRate":0.07612340897321701},{"id":"7419393349238996993","date":"2026-01-20","title":"As férias em São Paulo ficam ainda melhores com uma visita ao Parque Ibirapuera!","url":"https://www.linkedin.com/feed/update/urn:li:activity:7419393349238996993","category":"ELOS pelo Brasil","format":"Imagem","impressions":487,"views":null,"clicks":2,"reactions":8,"comments":0,"shares":0,"engagementRate":0.020533880218863487},{"id":"7419025607180648448","date":"2026-01-19","title":"📣 Estamos com vaga aberta: Analista Fiscal Júnior!","url":"https://www.linkedin.com/feed/update/urn:li:activity:7419025607180648448","category":"Vagas","format":"Imagem","impressions":1396,"views":null,"clicks":57,"reactions":13,"comments":0,"shares":5,"engagementRate":0.05372492969036102},{"id":"7417581521429196801","date":"2026-01-15","title":"Férias de verão são o momento ideal para conhecer uma das maiores obras de engenharia do planeta: a Usina Hidrelétrica de Itaipu!","url":"https://www.linkedin.com/feed/update/urn:li:activity:7417581521429196801","category":"ELOS pelo Brasil","format":"Imagem","impressions":665,"views":null,"clicks":6,"reactions":8,"comments":0,"shares":0,"engagementRate":0.021052632480859756},{"id":"7416856633353527296","date":"2026-01-13","title":"Jericoacoara, um dos destinos mais incríveis do litoral brasileiro, enfrentava frequentes cortes de energia durante a alta temporada, prejudicando hotéis, pousadas, restaurantes e toda a economia local.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7416856633353527296","category":"ELOS pelo Brasil","format":"Imagem","impressions":521,"views":null,"clicks":6,"reactions":12,"comments":0,"shares":0,"engagementRate":0.03454894572496414},{"id":"7415062923494195200","date":"2026-01-08","title":"Garopaba é conhecida por suas praias paradisíacas, ondas perfeitas para o surf e belezas naturais…","url":"https://www.linkedin.com/feed/update/urn:li:activity:7415062923494195200","category":"ELOS pelo Brasil","format":"Imagem","impressions":661,"views":null,"clicks":9,"reactions":10,"comments":0,"shares":0,"engagementRate":0.028744326904416084},{"id":"7414319873343918080","date":"2026-01-06","title":"Temos a satisfação de participar de um projeto de grande relevância ambiental e turística: o Parque Nacional de Foz do Iguaçu, lar das Cataratas do Iguaçu e Patrimônio Natural da Humanidade pela UNESCO.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7414319873343918080","category":"ELOS pelo Brasil","format":"Imagem","impressions":555,"views":null,"clicks":3,"reactions":10,"comments":0,"shares":0,"engagementRate":0.02342342399060726},{"id":"7412629522560315392","date":"2026-01-01","title":"O verão chegou e a ELOS Eletrotécnica está presente nos principais destinos turísticos do Brasil, como o Rio Quente Resort. Um dos refúgios mais desejados para quem busca relaxar e se divertir em águas termais.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7412629522560315392","category":"ELOS pelo Brasil","format":"Imagem","impressions":621,"views":null,"clicks":7,"reactions":11,"comments":0,"shares":0,"engagementRate":0.028985507786273956}]}</script>
 <script id="linkedinContentApp">

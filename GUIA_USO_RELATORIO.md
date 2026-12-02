@@ -3,7 +3,7 @@
 ## Links oficiais
 
 - Relatório ao vivo: https://vyvemarketing.github.io/elos-relatorio/
-- Fechamentos: https://vyvemarketing.github.io/elos-relatorio/ELOS_Relatorio_1S2026.html#fechamentos
+- Resultados mês a mês: https://vyvemarketing.github.io/elos-relatorio/ELOS_Relatorio_1S2026.html#mensal
 - Dados solicitados pelo cliente: https://vyvemarketing.github.io/elos-relatorio/ELOS_Relatorio_1S2026.html#dados-cliente
 - Plano 2027: https://vyvemarketing.github.io/elos-relatorio/ELOS_Relatorio_1S2026.html#plano-2027
 - Último check de mídia: https://vyvemarketing.github.io/elos-relatorio/ELOS_Relatorio_1S2026.html#check-campanhas
@@ -14,16 +14,16 @@
 1. 📅 No topo, escolha um atalho de período ou preencha as datas **De** e **Até**.
 2. ✅ Atalhos aplicam imediatamente. Para datas personalizadas, preencha os dois campos e clique em **Aplicar**. O selo **Exibindo** informa o intervalo em uso.
 3. 🔎 Use o menu lateral para navegar. O atalho **★ Dados-chave** abre diretamente os números pedidos pelo cliente.
-4. 🎯 **Visão geral** traz os números recentes. **Fechamentos** reúne os meses históricos, e os detalhes ficam em **Site e conteúdo** e **Mídia paga**.
+4. 🎯 **Visão geral** resume os principais números. **Mês a mês** mostra visitas, novos visitantes e cliques no WhatsApp em ordem cronológica. Os detalhes ficam em **Site e conteúdo** e **Mídia paga**.
 5. 📱 No celular, toque no botão **☰** para abrir ou fechar o menu.
 
 ### Cobertura atual dos dados
 
-O calendário cobre **01/01/2026 a 30/11/2026**. O período completo e os presets **Setembro completo**, **Outubro completo** e **Novembro completo** usam consultas consolidadas exatas do GA4 (Google Analytics 4). Os recortes históricos de 01/01–30/09 e 01–15/11 também permanecem disponíveis ao selecionar essas datas. A base diária contém **01/01 a 22/08** e o recorte de **27/09**; os demais dias ainda não foram exportados individualmente.
+O calendário permite **01/01/2026 a 01/12/2026**. O acumulado disponível termina em **30/11**; 01/12 segue sem dados na base. Setembro, outubro e novembro completos e as datas 01/01–30/09 e 01–15/11 têm consultas consolidadas do GA4 (Google Analytics 4). A base diária cobre **01/01 a 22/08** e o recorte de **27/09**.
 
-Em um intervalo personalizado, o painel usa exportações mensais integralmente contidas nas datas selecionadas, depois acrescenta apenas as linhas diárias não cobertas por elas. Assim, outubro e novembro podem ser consultados juntos, sem contar dias duas vezes. Usuários recorrentes só aparecem quando existe consulta para o intervalo exato.
+Em um intervalo personalizado, o painel usa os maiores recortes consolidados integralmente contidos na seleção e acrescenta apenas linhas diárias não cobertas por eles. Assim, outubro e novembro podem ser consultados juntos, sem contar dias duas vezes. Usuários recorrentes só aparecem quando uma única consulta cobre todos os dias exibidos.
 
-Quando um intervalo contém lacunas, os cards mostram um asterisco e o aviso informa quantos dias estão cobertos. Sem cobertura, mostram **Sem dados**, não zero. Em **Fechamentos**, novembro é o último fechamento e setembro é histórico. Um total mensal não permite preencher qualquer janela diária exata: é necessário exportar esses dias no GA4.
+Quando um intervalo contém lacunas, os números levam asterisco e o aviso identifica a cobertura. Sem cobertura, o painel mostra **Sem dados**, não zero. Um total mensal não permite preencher qualquer janela diária exata: é necessário exportar esses dias no GA4.
 
 ### O que acompanha o filtro
 
@@ -32,7 +32,7 @@ Quando um intervalo contém lacunas, os cards mostram um asterisco e o aviso inf
 - 📊 **Origem:** distribuição das sessões por canal.
 - 🎯 **Leads:** leads, downloads, WhatsApp, cliques e buscas.
 
-Os gráficos mensais incluem outubro e novembro completo. Páginas e Blog trazem novembro e mantêm os históricos identificados. Esses quadros não acompanham o filtro de acessos. Google Ads, LinkedIn e Meta têm períodos próprios em cada bloco.
+O resumo do site e dos contatos segue o filtro. A tabela **Mês a mês** mantém o ano completo no mesmo padrão, com agosto parcial (01–22/08) e 01/12 sem dados. Páginas, Blog e as plataformas de mídia têm períodos próprios.
 
 ### E-commerce
 
@@ -64,7 +64,7 @@ O check de mídia em **16–22/11**, comparado com **09–15/11**, está separad
 - **Novos visitantes:** novos usuários informados pela consulta do GA4; nos intervalos diários cobertos, soma das linhas disponíveis.
 - **Retorno de visitas:** usuários recorrentes, métrica nativa do GA4. No total até 30/11: 4.622; em outubro: 461; em novembro: 478. Onde não houve consulta, exibimos N/D. O antigo cálculo `sessões - novos usuários` foi retirado por não medir retorno real.
 - **Eventos de lead (GA4):** contagem do evento `generate_lead`. Se o intervalo coberto não tiver ocorrências, o card mostra **Sem registro**, não zero leads comerciais. O último registro de 2026 na base é de 10/06. Os 544 eventos permanecem no histórico técnico; o total comercial mensal deve ser conciliado com os registros da equipe.
-- **Gráfico de contato:** mostra apenas cliques de WhatsApp de julho a novembro; é histórico, não muda com o filtro, e agosto inclui somente os dias 01 a 22.
+- **WhatsApp mês a mês:** a tabela começa em janeiro e vai até 01/12. Agosto inclui 01 a 22 e dezembro aguarda dados. Os 2.551 cliques vêm da consulta consolidada até 30/11, não da soma da tabela parcial.
 - **Cliques no WhatsApp:** intenção de contato; não confirma mensagem enviada, conversa iniciada ou lead comercial.
 - **Tempo de página/artigo:** engajamento médio por usuário ativo, não duração média de sessão. São métricas diferentes.
 - **Propriedade GA4:** reúne site e loja; caminhos iguais podem ser agrupados se não houver a dimensão de hostname (nome do domínio).
