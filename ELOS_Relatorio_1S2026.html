@@ -295,12 +295,12 @@ h1,h2,h3,h4{font-family:var(--fb);letter-spacing:0}
 .wrap{max-width:1320px;padding:0 32px}
 section{padding:34px 0;border-bottom:1px solid var(--border);scroll-margin-top:116px;background:transparent!important}
 .stag{font-size:10px;letter-spacing:.1em;color:var(--sky);margin-bottom:7px}
-.stitle{font-family:var(--fb);font-size:24px;font-weight:700;letter-spacing:0;color:var(--txt);margin-bottom:5px}
+.stitle{font-family:var(--fb);font-size:24px;font-weight:700;line-height:1.25;letter-spacing:0;color:var(--txt);margin-bottom:6px}
 .ssub{color:var(--mt2);font-size:12px;margin-bottom:24px;max-width:760px;line-height:1.55}
 
 /* Menu lateral */
 #nav{
-  position:fixed;inset:0 auto 0 0;width:236px;height:100vh;z-index:110;
+  position:fixed;inset:0 auto 0 0;width:236px;z-index:110;
   display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;
   padding:18px 14px;background:#0c1520;border:0;border-right:1px solid var(--border);
   overflow-y:auto;flex-wrap:nowrap;backdrop-filter:none;
@@ -309,7 +309,7 @@ section{padding:34px 0;border-bottom:1px solid var(--border);scroll-margin-top:1
 .side-brand-logo{width:54px;height:42px;object-fit:contain;background:#fff;border-radius:4px;padding:6px}
 .side-brand-copy strong{display:block;font-size:13px;line-height:1.2;color:var(--txt)}
 .side-brand-copy span{display:block;font-size:9px;color:var(--mt);text-transform:uppercase;letter-spacing:.08em;margin-top:3px}
-.nav-group{font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#536275;padding:14px 12px 7px}
+.nav-group{font-size:10px;font-weight:800;letter-spacing:0;text-transform:uppercase;color:var(--mt);padding:14px 12px 7px}
 .nav-a{
   display:flex;align-items:center;gap:9px;width:100%;min-height:38px;padding:8px 11px;margin:1px 0;
   border-radius:5px;color:var(--mt2);font-size:11px;font-weight:650;letter-spacing:0;text-transform:none;
@@ -317,6 +317,7 @@ section{padding:34px 0;border-bottom:1px solid var(--border);scroll-margin-top:1
 }
 .nav-a:hover,.nav-a.is-active{color:#fff;background:#16283c;border-color:#22466a}
 .nav-a.nav-key{color:#fff;border:0;background:#183252}
+.nav-a.is-active{box-shadow:inset 2px 0 var(--sky)}
 .nav-ico{width:20px;text-align:center;font-size:14px;line-height:1}
 .nav-branch summary{cursor:pointer;list-style:none}
 .nav-branch summary::-webkit-details-marker{display:none}
@@ -344,7 +345,11 @@ section{padding:34px 0;border-bottom:1px solid var(--border);scroll-margin-top:1
 #filterbar .pill{font-size:9px;border-radius:4px;padding:7px 9px;background:rgba(62,213,152,.08);white-space:nowrap}
 #scopeNote{flex-basis:100%;margin-left:auto;max-width:max-content;background:rgba(242,170,34,.08);border-color:rgba(242,170,34,.24);color:var(--amber)}
 #scopeNote.complete{background:rgba(62,213,152,.08);border-color:rgba(62,213,152,.24);color:var(--em)}
+#rangeError{flex-basis:100%;color:var(--rose);font-size:11px;line-height:1.4}
+#rangeError:empty{display:none}
 .menu-toggle{display:none;position:fixed;top:13px;left:13px;z-index:130;width:40px;height:40px;border:1px solid var(--border2);border-radius:5px;background:var(--panel2);color:var(--txt);font-size:19px;cursor:pointer}
+.nav-backdrop{display:none}
+:focus-visible,#filterbar :focus-visible{outline:2px solid var(--sky);outline-offset:2px}
 
 /* Cabeçalho do painel */
 #hero{min-height:0;padding:30px 0;background:transparent;border-bottom:1px solid var(--border)}
@@ -394,21 +399,27 @@ section{padding:34px 0;border-bottom:1px solid var(--border);scroll-margin-top:1
 .mc.a .mc-val{color:var(--amber)!important}.mc.s .mc-val{color:var(--sky)!important}.mc.e .mc-val{color:var(--em)!important}.mc.r .mc-val{color:var(--rose)!important}
 .badge{border-radius:3px;background:rgba(62,213,152,.08);color:var(--em)}
 .chart-box{background:var(--panel);border:1px solid var(--border);border-radius:5px;padding:20px;margin-top:18px}
-.chart-bars{height:210px;border-color:var(--border);gap:8px}
+.chart-bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(42px,1fr);min-width:0;height:276px;border-color:var(--border);gap:8px;overflow-x:auto}
+.bar,.pbfill,.pbfill::after{animation:none}
+.pbfill{width:var(--w)}
 .bval{font-family:var(--fb);font-size:10px;font-weight:700;color:var(--amber)}
 .bar.gray .bval{color:var(--mt2)}
 .chlist{max-width:none;background:var(--panel);border:1px solid var(--border);border-radius:5px;padding:20px}
 .cname{color:var(--txt2)}.cnum{color:var(--txt)}
 .igrid{grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:10px}
-.ic{border-radius:5px;padding:18px}.ic h4{font-family:var(--fb);font-size:14px;font-weight:700;color:var(--txt)}
-.irow{color:var(--txt2);border-color:var(--border)}.irow span:first-child{color:var(--mt)}.irow span:last-child{color:var(--txt2)}
+.ic{min-width:0;border-radius:5px;padding:18px}.ic h4{font-family:var(--fb);font-size:14px;font-weight:700;line-height:1.35;color:var(--txt)}
+.irow{color:var(--txt2);border-color:var(--border)}.irow span{min-width:0;overflow-wrap:anywhere}.irow span:first-child{color:var(--mt)}.irow span:last-child{color:var(--txt2)}
 .cvgrid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
 .cvc{border-radius:5px;padding:17px}.cvv{font-family:var(--fb);font-size:29px;font-weight:700;color:var(--sky)}
 .pglist{max-width:none}.pgrow{border-radius:4px;padding:11px 14px}.pgrank,.pgviews{font-family:var(--fb);font-weight:700}.pgrank{font-size:16px;color:#4b5b6d}.pgviews{font-size:16px;color:var(--sky)}
 .callout{background:#121d2a;border-color:#253449;color:var(--txt2);border-radius:4px;padding:13px 16px;margin-top:14px}
 .callout strong{color:var(--amber)}.callout.em{background:rgba(62,213,152,.055);border-color:rgba(62,213,152,.22)}.callout.em strong{color:var(--em)}
 code{background:var(--bg3)!important;color:#9acfff}
-.nsgrid{gap:10px}.ns{border-radius:4px;padding:18px}.ns-num{font-family:var(--fb);font-size:25px;font-weight:800}.ns-title{color:var(--amber)}
+.nsgrid{gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}.ns{border-radius:4px;padding:18px}.ns-num{font-family:var(--fb);font-size:25px;font-weight:800}.ns-title{color:var(--amber)}
+.ops-metas{margin-top:30px;padding:20px;background:var(--panel);border:1px solid var(--border);border-radius:5px;max-width:680px}
+.ops-metas h3{margin:0 0 16px;font-size:16px;color:var(--txt)}
+.ops-metas-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ops-metas-value{color:var(--txt);font-size:20px;font-weight:700;line-height:1.3;margin:4px 0}
 footer{background:#0c1520;border-top:1px solid var(--border);padding:28px 0}
 
 @media(max-width:1100px){
@@ -416,29 +427,33 @@ footer{background:#0c1520;border-top:1px solid var(--border);padding:28px 0}
   #filterbar{justify-content:flex-start;width:100%}
   .exec-grid{grid-template-columns:1fr}
 }
-@media(max-width:760px){
-  html{scroll-padding-top:178px}
+@media(max-width:1000px){
   .menu-toggle{display:block}
-  #nav{transform:translateX(-102%);transition:transform .22s ease;box-shadow:18px 0 50px rgba(0,0,0,.35)}
+  #nav{transform:translateX(-102%);transition:transform .22s ease,visibility .22s;visibility:hidden;box-shadow:18px 0 50px rgba(0,0,0,.35);padding-top:64px}
+  body.nav-open{overflow:hidden}
+  body.nav-open .nav-backdrop{display:block;position:fixed;inset:0;z-index:105;background:rgba(0,0,0,.58)}
+  body.nav-open #nav{visibility:visible}
   body.nav-open #nav{transform:translateX(0)}
   .report-main{margin-left:0}
-  .topbar{padding:12px 12px 12px 62px;min-height:70px}
-  #filterbar{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .topbar{padding:12px 16px;min-height:70px}
+  .topbar-title{padding-left:49px;min-height:40px}
+}
+@media(max-width:760px){
+  #filterbar{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:6px}
   #filterbar .flbl{display:none}
   #filterbar select{width:100%}
   #filterbar .range-wrap{grid-column:1/-1;width:100%;justify-content:space-between}
-  #filterbar input[type="date"]{width:42%}
-  #applyRange{width:100%}
-  #filterbar .pill{display:flex;align-items:center;justify-content:center;width:100%;white-space:normal;text-align:center}
+  #filterbar input[type="date"]{flex:1;min-width:0;width:0;font-size:12px}
+  #applyRange{grid-column:3;grid-row:1;width:100%}
+  #filterbar .pill{grid-column:1/-1;display:flex;align-items:center;justify-content:center;width:100%;white-space:normal;text-align:center;padding:4px 8px}
   #scopeNote{grid-column:1/-1;max-width:none}
+  #rangeError{grid-column:1/-1}
   .wrap,.hero-inner{padding:0 16px}
-  section{padding:28px 0;scroll-margin-top:188px}
+  section{padding:28px 0}
   #hero{padding:25px 0}
   .htitle{font-size:24px}
   .client-grid{grid-template-columns:1fr}
   .exec-kpis{grid-template-columns:1fr 1fr}
-  .chart-box{overflow-x:auto}
-  .chart-bars{min-width:560px}
   .pgrow{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px}
   .pgrow>div:nth-child(3){grid-column:2}.pgrow>div:nth-child(4){grid-column:3;grid-row:1/3}
 }
@@ -447,6 +462,8 @@ footer{background:#0c1520;border-top:1px solid var(--border);padding:28px 0}
   .mgrid{grid-template-columns:1fr 1fr}.mc{min-width:0;padding:15px}.mc-val{font-size:27px!important}
   .cvgrid{grid-template-columns:1fr 1fr}.client-row{grid-template-columns:28px minmax(0,1fr) auto}.client-value{font-size:21px}
   .origin-line{grid-template-columns:minmax(0,1fr) auto auto}
+  .chart-box{padding:14px}
+  .ops-metas-grid{grid-template-columns:1fr}
 }
 @media print{
   #nav,.topbar,.menu-toggle{display:none!important}.report-main{margin:0}.wrap{max-width:none}section{break-inside:avoid;padding:22px 0}
@@ -491,7 +508,7 @@ section[id]{scroll-margin-top:0}
 .report-subnav a,.ssub a{color:var(--sky);font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .client-desc a{color:var(--sky);text-decoration:underline;text-underline-offset:2px}
 [data-m="leads"].metric-status{font-size:16px;line-height:1.25}
-#contato-mensal .chart-bars{min-width:0;height:194px;gap:7px}
+#contato-mensal .chart-bars{grid-auto-columns:minmax(0,1fr);height:216px;gap:7px}
 #contato-mensal .bar{background:var(--sky)}
 #contato-mensal .bval{color:var(--txt2)}
 .report-subnav a{font-size:12px}
@@ -507,12 +524,14 @@ section[id]{scroll-margin-top:0}
 @media(max-width:600px){.plan-deck{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){#plano-2027>.wrap>.mgrid>.mc:first-child{grid-column:1/-1}}
 @media print{.editorial-controls,.editorial-tabs,.editorial-pagination{display:none}.editorial-table-wrap{overflow:visible}.editorial-table{min-width:0;font-size:9px}.editorial-table a{min-width:0}}
+@media(prefers-reduced-motion:reduce){#nav,.nav-a,.origin-fill,.cbar{transition:none}}
 </style>
 </head>
 <body>
 
 <!-- NAV -->
 <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-controls="nav" aria-expanded="false">☰</button>
+<div class="nav-backdrop" aria-hidden="true"></div>
 <nav id="nav" aria-label="Navegação do relatório">
   <div class="side-brand">
     <img class="side-brand-logo" src="elos-logo-full.png" alt="ELOS Eletrotécnica" data-client-logo>
@@ -549,7 +568,7 @@ section[id]{scroll-margin-top:0}
 <main class="report-main">
 <header class="topbar">
   <div class="topbar-title"><strong>Relatório de Performance</strong><span data-client-name>ELOS Eletrotécnica</span></div>
-  <span id="filterbar">
+  <form id="filterbar" aria-label="Filtrar dados do Google Analytics" novalidate>
     <span class="flbl">📅 Período</span>
     <select id="anoSel" aria-label="Ano do relatório">
       <option value="2026">2026</option>
@@ -581,10 +600,11 @@ section[id]{scroll-margin-top:0}
       <label class="range-label" for="dataFim">Até</label>
       <input type="date" id="dataFim" min="2026-01-01" max="2026-11-30" value="2026-11-30" aria-label="Data final" required>
     </span>
-    <button id="applyRange" type="button" title="Aplicar período" aria-label="Aplicar período">Aplicar</button>
+    <button id="applyRange" type="submit" title="Aplicar período" aria-label="Aplicar período">Aplicar</button>
     <span class="pill" id="periodPill">01 jan – 30 nov · 334 dias</span>
-    <span id="scopeNote">Cobertura do GA4 sendo calculada · Google Ads, LinkedIn e Meta usam os períodos indicados em cada bloco</span>
-  </span>
+    <span id="scopeNote" role="status">Cobertura do GA4 sendo calculada · Google Ads, LinkedIn e Meta usam os períodos indicados em cada bloco</span>
+    <span id="rangeError" role="alert"></span>
+  </form>
 </header>
 
 <!-- ==============================
@@ -789,7 +809,7 @@ section[id]{scroll-margin-top:0}
         <div class="client-head">📊 Acessos ao Site</div>
         <div class="client-row">
           <div class="client-icon">🎯</div>
-          <div><div class="client-label">Leads captados · GA4</div><div class="client-desc">Contagem do evento generate_lead, não total de contatos confirmados. <a href="#mudanca-leads">Ver auditoria</a>.</div></div>
+          <div><div class="client-label">Eventos de lead · GA4</div><div class="client-desc">Envios registrados, não o total de leads comerciais. <a href="#mudanca-leads">Ver auditoria</a>.</div></div>
           <div class="client-value" data-m="leads">544</div>
         </div>
         <div class="client-row">
@@ -812,19 +832,19 @@ section[id]{scroll-margin-top:0}
       <div class="client-column origin">
         <div class="client-head">🧭 Origem do Tráfego</div>
         <div class="origin-row">
-          <div class="origin-line"><span class="origin-label">🌿 Orgânico</span><span class="origin-value" data-m="organico">8.789</span><span class="origin-pct" data-pct="organico">24%</span></div>
+          <div class="origin-line"><span class="origin-label">🌿 Orgânico</span><span class="origin-value" data-m="organico">13.789</span><span class="origin-pct" data-pct="organico">25%</span></div>
           <div class="origin-track"><div class="origin-fill" data-bar-m="organico" style="--w:25%;width:25%"></div></div>
         </div>
         <div class="origin-row">
-          <div class="origin-line"><span class="origin-label">🔗 Direto</span><span class="origin-value" data-m="direto">12.066</span><span class="origin-pct" data-pct="direto">33%</span></div>
-          <div class="origin-track"><div class="origin-fill" data-bar-m="direto" style="--w:32%;width:32%"></div></div>
+          <div class="origin-line"><span class="origin-label">🔗 Direto</span><span class="origin-value" data-m="direto">18.447</span><span class="origin-pct" data-pct="direto">34%</span></div>
+          <div class="origin-track"><div class="origin-fill" data-bar-m="direto" style="--w:34%;width:34%"></div></div>
         </div>
         <div class="origin-row">
-          <div class="origin-line"><span class="origin-label">📱 Social</span><span class="origin-value" data-m="social">3.913</span><span class="origin-pct" data-pct="social">11%</span></div>
-          <div class="origin-track"><div class="origin-fill" data-bar-m="social" style="--w:12%;width:12%"></div></div>
+          <div class="origin-line"><span class="origin-label">📱 Social</span><span class="origin-value" data-m="social">4.159</span><span class="origin-pct" data-pct="social">8%</span></div>
+          <div class="origin-track"><div class="origin-fill" data-bar-m="social" style="--w:8%;width:8%"></div></div>
         </div>
         <div class="origin-row">
-          <div class="origin-line"><span class="origin-label">🔀 Referência</span><span class="origin-value" data-m="referencia">1.302</span><span class="origin-pct" data-pct="referencia">4%</span></div>
+          <div class="origin-line"><span class="origin-label">🔀 Referência</span><span class="origin-value" data-m="referencia">2.374</span><span class="origin-pct" data-pct="referencia">4%</span></div>
           <div class="origin-track"><div class="origin-fill" data-bar-m="referencia" style="--w:4%;width:4%"></div></div>
         </div>
       </div>
@@ -868,7 +888,7 @@ section[id]{scroll-margin-top:0}
       </div>
     </div>
     <div class="callout" id="ovObservation">
-      📌 <strong>Observação:</strong> O site recebeu <strong>36.066 sessões</strong> e <strong>27.496 novos visitantes</strong> no período. Sessões é a métrica usada em todos os quadros de tráfego para impedir divergências entre as seções.
+      📌 <strong>Observação:</strong> Sessões é a métrica usada nos quadros de origem do tráfego. O gráfico mensal de novos usuários tem período próprio.
     </div>
   </div>
 </section>
@@ -880,9 +900,9 @@ section[id]{scroll-margin-top:0}
   <div class="wrap">
     <div class="stag">01 — Site / Evolução</div>
     <div class="stitle">Acessos por Mês</div>
-    <div class="ssub">Novos usuários de janeiro a novembro de 2026 · agosto permanece parcial (1–22).</div>
+    <div class="ssub">Novos usuários de janeiro a novembro de 2026 · série histórica, independente do filtro.</div>
     <div class="chart-box">
-      <div class="chart-bars" id="barChart">
+      <div class="chart-bars" id="barChart" role="region" aria-label="Novos usuários por mês (2026)" tabindex="0">
         <div class="bcol">
           <div class="bar" style="height:114px"><span class="bval">2.970</span></div>
           <span class="blbl">Jan</span>
@@ -941,28 +961,28 @@ section[id]{scroll-margin-top:0}
     <div class="chlist">
       <div class="crow">
         <div class="cname">🔗 Acesso Direto</div>
-        <div class="cbwrap"><div class="cbar sky" data-channel-bar="direto" style="--w:32%;width:0"></div></div>
-        <div class="cnum" data-m="direto">12.066</div><div class="cpct" data-channel-pct="direto">33%</div>
+        <div class="cbwrap"><div class="cbar sky" data-channel-bar="direto" style="--w:34%"></div></div>
+        <div class="cnum" data-m="direto">18.447</div><div class="cpct" data-channel-pct="direto">34%</div>
       </div>
       <div class="crow">
         <div class="cname">🌿 Orgânico</div>
-        <div class="cbwrap"><div class="cbar grn" data-channel-bar="organico" style="--w:25%;width:0"></div></div>
-        <div class="cnum" data-m="organico">8.789</div><div class="cpct" data-channel-pct="organico">24%</div>
+        <div class="cbwrap"><div class="cbar grn" data-channel-bar="organico" style="--w:25%"></div></div>
+        <div class="cnum" data-m="organico">13.789</div><div class="cpct" data-channel-pct="organico">25%</div>
       </div>
       <div class="crow">
         <div class="cname">📱 Social</div>
-        <div class="cbwrap"><div class="cbar amb" data-channel-bar="social" style="--w:12%;width:0"></div></div>
-        <div class="cnum" data-m="social">3.913</div><div class="cpct" data-channel-pct="social">11%</div>
+        <div class="cbwrap"><div class="cbar amb" data-channel-bar="social" style="--w:8%"></div></div>
+        <div class="cnum" data-m="social">4.159</div><div class="cpct" data-channel-pct="social">8%</div>
       </div>
       <div class="crow">
         <div class="cname">🔀 Referência</div>
-        <div class="cbwrap"><div class="cbar gray" data-channel-bar="referencia" style="--w:4%;width:0"></div></div>
-        <div class="cnum" data-m="referencia">1.302</div><div class="cpct" data-channel-pct="referencia">4%</div>
+        <div class="cbwrap"><div class="cbar gray" data-channel-bar="referencia" style="--w:4%"></div></div>
+        <div class="cnum" data-m="referencia">2.374</div><div class="cpct" data-channel-pct="referencia">4%</div>
       </div>
       <div class="crow">
         <div class="cname">📊 Outros canais</div>
-        <div class="cbwrap"><div class="cbar gray" data-channel-bar="outros" style="--w:27%;width:0"></div></div>
-        <div class="cnum" data-m="outros">9.996</div><div class="cpct" data-channel-pct="outros">28%</div>
+        <div class="cbwrap"><div class="cbar gray" data-channel-bar="outros" style="--w:28%"></div></div>
+        <div class="cnum" data-m="outros">15.335</div><div class="cpct" data-channel-pct="outros">28%</div>
       </div>
     </div>
     <div class="callout" id="channelsNote">
@@ -1327,7 +1347,7 @@ section[id]{scroll-margin-top:0}
       <div class="pgrow"><div class="pgrank">6</div><div class="pgname">🎉 ELOS celebra 26 anos no setor elétrico</div><div style="text-align:right;margin-right:16px"><div style="font-family:var(--fd);font-size:18px;color:var(--sky)">3s</div><div class="pglbl">tempo médio</div></div><div><div class="pgviews">53</div><div class="pglbl">visualizações</div></div></div>
     </div>
     <div class="callout em">
-      💡 <strong>Insight:</strong> o artigo <strong>"Mapa da energia elétrica no Brasil" (550 visualizações)</strong> foi uma das <strong>páginas mais vistas de todo o site</strong> — à frente de várias páginas de produto. Prova de que conteúdo de blog bem feito atrai tráfego qualificado via SEO. Como o orgânico já responde por 24% das sessões atribuídas, <strong>investir em blog é uma das maiores alavancas para o 2º semestre</strong>.
+      💡 <strong>Insight:</strong> "Mapa da energia elétrica no Brasil" liderou o ranking histórico do blog, com <strong>550 visualizações no recorte de janeiro a junho</strong>. Vale testar mais conteúdo técnico e medir a origem das visitas e os contatos gerados. As visualizações, sozinhas, não comprovam tráfego qualificado nem resultado de SEO.
     </div>
     <div class="callout">
       📌 <strong>Observação:</strong> os artigos ficam em URLs próprias e este total (~1.300) é parcial — há mais posts com tráfego menor. Para medir o blog 100% automático (todos os posts somados), recomendamos configurar um <strong>Grupo de conteúdo "Blog"</strong> no GA4 — ação rápida que a Vyve pode fazer.
@@ -1403,7 +1423,7 @@ section[id]{scroll-margin-top:0}
     </div>
     <div class="chart-box" style="margin-top:24px">
       <div style="font-family:var(--fd);font-size:18px;color:var(--txt);margin-bottom:14px">📈 Seguidores pagos por mês</div>
-      <div class="chart-bars">
+      <div class="chart-bars" role="region" aria-label="Seguidores pagos por mês (janeiro a setembro de 2026)" tabindex="0">
         <div class="bcol"><div class="bar" style="height:220px"><span class="bval" style="color:var(--em)">721</span></div><span class="blbl pk">Jan</span></div>
         <div class="bcol"><div class="bar" style="height:66px"><span class="bval">216</span></div><span class="blbl">Fev</span></div>
         <div class="bcol"><div class="bar" style="height:70px"><span class="bval">231</span></div><span class="blbl">Mar</span></div>
@@ -1554,7 +1574,7 @@ section[id]{scroll-margin-top:0}
       <div class="mgrid" id="contentKpis"></div>
       <p class="editorial-status" id="contentInsight"></p>
       <div id="contentGroups"></div>
-      <div class="editorial-table-wrap">
+      <div class="editorial-table-wrap" role="region" aria-label="Ranking de publicações orgânicas" tabindex="0">
         <table class="editorial-table" id="contentTable">
           <caption>Ranking de publicações orgânicas</caption>
           <thead><tr><th>Publicação / data</th><th>Impressões</th><th>Cliques</th><th>Reações</th><th>Comentários</th><th>Compart.</th><th>Engajamento</th><th>Views*</th></tr></thead>
@@ -1647,27 +1667,27 @@ section[id]{scroll-margin-top:0}
     <div class="callout" id="auditoria-conversoes">⚠️ <strong>Google Ads · medição comercial:</strong> em 17/11 havia diagnóstico de configuração incorreta na ação legada “Contato”. Em 18–24/11, a Busca institucional registrou 1 ação de contato e 6,98 ações telefônicas atribuídas. Isso não valida o formulário, o WhatsApp ou a qualidade dos contatos. A loja não registrou conversões comerciais no recorte. Inscrições e ações de YouTube não são leads.</div>
 
     <!-- META BOX -->
-    <div style="margin-top:36px;padding:28px 32px;background:var(--bg3);border:1px solid var(--amber);border-radius:6px;max-width:680px">
-      <div style="font-family:var(--fd);font-size:26px;color:var(--amber);margin-bottom:20px;letter-spacing:.05em">METAS OPERACIONAIS</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+    <div class="ops-metas">
+      <h3>Metas Operacionais</h3>
+      <div class="ops-metas-grid">
         <div>
           <div style="font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--mt);margin-bottom:4px">LinkedIn</div>
-          <div style="font-family:var(--fd);font-size:32px;color:var(--txt)">11.000</div>
+          <div class="ops-metas-value">11.000</div>
           <div style="font-size:11px;color:var(--mt)">Concluída: 11.214 na consulta de 23/11</div>
         </div>
         <div>
           <div style="font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--mt);margin-bottom:4px">LinkedIn Ads</div>
-          <div style="font-family:var(--fd);font-size:32px;color:var(--txt)">R$ 7,22</div>
+          <div class="ops-metas-value">R$ 7,22</div>
           <div style="font-size:11px;color:var(--mt)">Referência de novembro por seguidor pago; melhorar sem perder volume</div>
         </div>
         <div>
           <div style="font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--mt);margin-bottom:4px">Google Ads</div>
-          <div style="font-family:var(--fd);font-size:32px;color:var(--sky)">Tracking comercial</div>
+          <div class="ops-metas-value">Medição comercial</div>
           <div style="font-size:11px;color:var(--mt)">248 cliques WhatsApp em novembro; não são leads confirmados</div>
         </div>
         <div>
           <div style="font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--mt);margin-bottom:4px">Blog e SEO</div>
-          <div style="font-family:var(--fd);font-size:32px;color:var(--em)">Conteúdo técnico</div>
+          <div class="ops-metas-value">Conteúdo técnico</div>
           <div style="font-size:11px;color:var(--mt)">Orgânico: 27,8% das sessões em novembro</div>
         </div>
       </div>
@@ -1702,57 +1722,64 @@ document.querySelectorAll('[data-updated]').forEach(el => { el.textContent = REP
 document.querySelectorAll('[data-client-logo]').forEach(el => { el.src = REPORT_CONFIG.logo; el.alt = REPORT_CONFIG.clientName; });
 
 const menuToggle = document.getElementById('menuToggle');
-menuToggle.addEventListener('click', () => {
-  const open = document.body.classList.toggle('nav-open');
+const nav = document.getElementById('nav');
+const reportMain = document.querySelector('.report-main');
+const compactNav = matchMedia('(max-width: 1000px)');
+const navLinks = [...nav.querySelectorAll('a.nav-a')];
+function setMenu(open, restoreFocus = false){
+  document.body.classList.toggle('nav-open', open);
+  nav.inert = compactNav.matches && !open;
+  reportMain.inert = open;
   menuToggle.setAttribute('aria-expanded', String(open));
   menuToggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
   menuToggle.textContent = open ? '×' : '☰';
+  if(open) (nav.querySelector('[aria-current="location"]')?.closest('.nav-branch:not([open])')?.querySelector('summary') || nav.querySelector('[aria-current="location"]') || navLinks[0]).focus();
+  else if(restoreFocus) menuToggle.focus();
+}
+setMenu(false);
+compactNav.addEventListener('change', () => setMenu(false));
+menuToggle.addEventListener('click', () => setMenu(menuToggle.getAttribute('aria-expanded') === 'false'));
+document.querySelector('.nav-backdrop').addEventListener('click', () => setMenu(false, true));
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape' && document.body.classList.contains('nav-open')){
+    e.preventDefault();
+    setMenu(false, true);
+  }
 });
-document.querySelectorAll('#nav a.nav-a').forEach(link => link.addEventListener('click', () => {
-  document.body.classList.remove('nav-open');
-  menuToggle.setAttribute('aria-expanded', 'false');
-  menuToggle.setAttribute('aria-label', 'Abrir menu');
-  menuToggle.textContent = '☰';
+navLinks.forEach(link => link.addEventListener('click', () => {
+  if(!compactNav.matches) return;
+  setMenu(false);
+  const destination = document.getElementById(link.hash.slice(1));
+  destination.setAttribute('tabindex', '-1');
+  destination.focus({preventScroll:true});
 }));
 
-// Intersection observer - trigger animations on scroll
-const io = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if(e.isIntersecting){
-      e.target.style.animationPlayState = 'running';
-      io.unobserve(e.target);
-    }
-  });
-}, {threshold: 0.25});
-
-document.querySelectorAll('.bar, .pbfill').forEach(el => {
-  el.style.animationPlayState = 'paused';
-  io.observe(el);
-});
-
-// Active nav highlight
-const sections = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('#nav a.nav-a');
+const sections = [...document.querySelectorAll('section[id]')];
+function revealLinkedSection(){
+  const section = document.getElementById(location.hash.slice(1))?.closest('section[id]');
+  navLinks.find(link => link.hash === '#' + section?.id)?.closest('.nav-branch')?.setAttribute('open', '');
+}
+window.addEventListener('hashchange', revealLinkedSection);
+revealLinkedSection();
 function updateActiveNav(){
   let cur = '';
   const navOffset = document.querySelector('.topbar').offsetHeight + 24;
   sections.forEach(s => { if(scrollY >= s.offsetTop - navOffset) cur = s.id; });
   navLinks.forEach(a => {
-    a.classList.toggle('is-active', a.getAttribute('href') === '#' + cur);
+    const active = a.hash === '#' + cur;
+    a.classList.toggle('is-active', active);
+    if(active) a.setAttribute('aria-current', 'location');
+    else a.removeAttribute('aria-current');
   });
 }
 window.addEventListener('scroll', updateActiveNav, {passive: true});
 updateActiveNav();
 
 /* ============================================================
-   FILTRO DE PERÍODO — calendário até 30 set 2026.
-   A base diária identifica a cobertura exata e nunca converte dias
-   ainda não exportados em zero.
+   FILTRO DE PERÍODO — cobertura das exportações GA4.
 ============================================================ */
-const METRICS = ['novos','paginas','interacoes','leads','downloads','whatsapp','cliques','buscas','sessoes','retornos','organico','direto','social','referencia','outros'];
 const GA4_PRECISE = {"start":"2026-01-01","end":"2026-09-27","totals":{"sessoes":36066,"novos":27496,"paginas":56975,"interacoes":167186,"leads":544,"downloads":614,"whatsapp":656,"cliques":1303,"buscas":530,"organico":8789,"direto":12066,"social":3913,"referencia":1302},"daily":{"2026-01-01":{"active_users":94,"new_users":89,"screen_page_views":141,"event_count":418,"generate_lead":0,"file_download":0,"click_whatsapp":0,"click":1,"view_search_results":0,"sessions":115,"traffic_organic":2,"traffic_direct":71,"traffic_social":12,"traffic_referral":2},"2026-01-02":{"active_users":102,"new_users":97,"screen_page_views":168,"event_count":487,"generate_lead":3,"file_download":0,"click_whatsapp":0,"click":1,"view_search_results":0,"sessions":119,"traffic_organic":15,"traffic_direct":35,"traffic_social":34,"traffic_referral":1},"2026-01-03":{"active_users":82,"new_users":78,"screen_page_views":112,"event_count":342,"generate_lead":0,"file_download":0,"click_whatsapp":0,"click":2,"view_search_results":1,"sessions":98,"traffic_organic":6,"traffic_direct":41,"traffic_social":9,"traffic_referral":0},"2026-01-04":{"active_users":97,"new_users":94,"screen_page_views":177,"event_count":504,"generate_lead":0,"file_download":2,"click_whatsapp":0,"click":2,"view_search_results":0,"sessions":123,"traffic_organic":14,"traffic_direct":53,"traffic_social":12,"traffic_referral":1},"2026-01-05":{"active_users":106,"new_users":99,"screen_page_views":236,"event_count":660,"generate_lead":7,"file_download":0,"click_whatsapp":0,"click":2,"view_search_results":1,"sessions":131,"traffic_organic":34,"traffic_direct":44,"traffic_social":21,"traffic_referral":1},"2026-01-06":{"active_users":134,"new_users":124,"screen_page_views":269,"event_count":810,"generate_lead":2,"file_download":1,"click_whatsapp":0,"click":3,"view_search_results":0,"sessions":166,"traffic_organic":59,"traffic_direct":27,"traffic_social":22,"traffic_referral":3},"2026-01-07":{"active_users":102,"new_users":89,"screen_page_views":296,"event_count":805,"generate_lead":8,"file_download":7,"click_whatsapp":0,"click":4,"view_search_results":6,"sessions":129,"traffic_organic":46,"traffic_direct":26,"traffic_social":8,"traffic_referral":1},"2026-01-08":{"active_users":138,"new_users":124,"screen_page_views":326,"event_count":938,"generate_lead":9,"file_download":2,"click_whatsapp":1,"click":7,"view_search_results":0,"sessions":181,"traffic_organic":67,"traffic_direct":48,"traffic_social":19,"traffic_referral":2},"2026-01-09":{"active_users":104,"new_users":96,"screen_page_views":206,"event_count":600,"generate_lead":3,"file_download":6,"click_whatsapp":0,"click":5,"view_search_results":4,"sessions":126,"traffic_organic":28,"traffic_direct":41,"traffic_social":9,"traffic_referral":9},"2026-01-10":{"active_users":58,"new_users":56,"screen_page_views":96,"event_count":290,"generate_lead":0,"file_download":0,"click_whatsapp":0,"click":1,"view_search_results":0,"sessions":70,"traffic_organic":13,"traffic_direct":28,"traffic_social":1,"traffic_referral":5},"2026-01-11":{"active_users":51,"new_users":50,"screen_page_views":85,"event_count":238,"generate_lead":0,"file_download":0,"click_whatsapp":0,"click":0,"view_search_results":0,"sessions":57,"traffic_organic":6,"traffic_direct":25,"traffic_social":5,"traffic_referral":6},"2026-01-12":{"active_users":105,"new_users":93,"screen_page_views":209,"event_count":630,"generate_lead":4,"file_download":4,"click_whatsapp":1,"click":1,"view_search_results":1,"sessions":123,"traffic_organic":42,"traffic_direct":36,"traffic_social":11,"traffic_referral":5},"2026-01-13":{"active_users":114,"new_users":105,"screen_page_views":274,"event_count":787,"generate_lead":1,"file_download":5,"click_whatsapp":0,"click":11,"view_search_results":1,"sessions":145,"traffic_organic":60,"traffic_direct":40,"traffic_social":11,"traffic_referral":3},"2026-01-14":{"active_users":108,"new_users":96,"screen_page_views":221,"event_count":656,"generate_lead":1,"file_download":6,"click_whatsapp":0,"click":2,"view_search_results":0,"sessions":137,"traffic_organic":55,"traffic_direct":40,"traffic_social":4,"traffic_referral":1},"2026-01-15":{"active_users":113,"new_users":94,"screen_page_views":213,"event_count":614,"generate_lead":1,"file_download":1,"click_whatsapp":1,"click":3,"view_search_results":1,"sessions":140,"traffic_organic":34,"traffic_direct":42,"traffic_social":11,"traffic_referral":9},"2026-01-16":{"active_users":112,"new_users":96,"screen_page_views":274,"event_count":797,"generate_lead":5,"file_download":3,"click_whatsapp":0,"click":4,"view_search_results":5,"sessions":144,"traffic_organic":57,"traffic_direct":39,"traffic_social":6,"traffic_referral":6},"2026-01-17":{"active_users":96,"new_users":92,"screen_page_views":162,"event_count":471,"generate_lead":0,"file_download":2,"click_whatsapp":0,"click":3,"view_search_results":0,"sessions":102,"traffic_organic":14,"traffic_direct":44,"traffic_social":2,"traffic_referral":13},"2026-01-18":{"active_users":92,"new_users":89,"screen_page_views":138,"event_count":398,"generate_lead":0,"file_download":2,"click_whatsapp":0,"click":0,"view_search_results":2,"sessions":112,"traffic_organic":11,"traffic_direct":58,"traffic_social":2,"traffic_referral":5},"2026-01-19":{"active_users":153,"new_users":136,"screen_page_views":344,"event_count":957,"generate_lead":4,"file_download":4,"click_whatsapp":0,"click":10,"view_search_results":4,"sessions":183,"traffic_organic":59,"traffic_direct":63,"traffic_social":11,"traffic_referral":3},"2026-01-20":{"active_users":159,"new_users":142,"screen_page_views":378,"event_count":1060,"generate_lead":3,"file_download":11,"click_whatsapp":1,"click":5,"view_search_results":0,"sessions":197,"traffic_organic":65,"traffic_direct":63,"traffic_social":10,"traffic_referral":9},"2026-01-21":{"active_users":122,"new_users":105,"screen_page_views":354,"event_count":971,"generate_lead":0,"file_download":9,"click_whatsapp":0,"click":6,"view_search_results":5,"sessions":156,"traffic_organic":62,"traffic_direct":38,"traffic_social":10,"traffic_referral":7},"2026-01-22":{"active_users":122,"new_users":103,"screen_page_views":263,"event_count":773,"generate_lead":0,"file_download":4,"click_whatsapp":0,"click":1,"view_search_results":3,"sessions":154,"traffic_organic":72,"traffic_direct":32,"traffic_social":10,"traffic_referral":5},"2026-01-23":{"active_users":129,"new_users":115,"screen_page_views":299,"event_count":845,"generate_lead":3,"file_download":5,"click_whatsapp":2,"click":9,"view_search_results":0,"sessions":152,"traffic_organic":40,"traffic_direct":60,"traffic_social":6,"traffic_referral":6},"2026-01-24":{"active_users":88,"new_users":81,"screen_page_views":167,"event_count":468,"generate_lead":0,"file_download":0,"click_whatsapp":0,"click":3,"view_search_results":11,"sessions":102,"traffic_organic":14,"traffic_direct":33,"traffic_social":6,"traffic_referral":7},"2026-01-25":{"active_users":56,"new_users":55,"screen_page_views":77,"event_count":240,"generate_lead":0,"file_download":0,"click_whatsapp":0,"click":0,"view_search_results":0,"sessions":69,"traffic_organic":8,"traffic_direct":24,"traffic_social":9,"traffic_referral":5},"2026-01-26":{"active_users":124,"new_users":108,"screen_page_views":318,"event_count":897,"generate_lead":4,"file_download":7,"click_whatsapp":1,"click":9,"view_search_results":5,"sessions":152,"traffic_organic":51,"traffic_direct":27,"traffic_social":8,"traffic_referral":13},"2026-01-27":{"active_users":116,"new_users":105,"screen_page_views":395,"event_count":1046,"generate_lead":8,"file_download":12,"click_whatsapp":2,"click":11,"view_search_results":14,"sessions":133,"traffic_organic":61,"traffic_direct":33,"traffic_social":5,"traffic_referral":3},"2026-01-28":{"active_users":115,"new_users":98,"screen_page_views":316,"event_count":880,"generate_lead":4,"file_download":5,"click_whatsapp":3,"click":14,"view_search_results":7,"sessions":144,"traffic_organic":44,"traffic_direct":38,"traffic_social":10,"traffic_referral":8},"2026-01-29":{"active_users":123,"new_users":109,"screen_page_views":309,"event_count":862,"generate_lead":2,"file_download":3,"click_whatsapp":2,"click":6,"view_search_results":0,"sessions":151,"traffic_organic":56,"traffic_direct":44,"traffic_social":6,"traffic_referral":4},"2026-01-30":{"active_users":114,"new_users":95,"screen_page_views":313,"event_count":842,"generate_lead":3,"file_download":5,"click_whatsapp":0,"click":4,"view_search_results":7,"sessions":145,"traffic_organic":41,"traffic_direct":49,"traffic_social":6,"traffic_referral":2},"2026-01-31":{"active_users":63,"new_users":57,"screen_page_views":109,"event_count":306,"generate_lead":0,"file_download":2,"click_whatsapp":0,"click":1,"view_search_results":0,"sessions":76,"traffic_organic":13,"traffic_direct":20,"traffic_social":5,"traffic_referral":0},"2026-02-01":{"active_users":53,"new_users":51,"screen_page_views":92,"event_count":286,"generate_lead":1,"file_download":0,"click_whatsapp":2,"click":5,"view_search_results":0,"sessions":61,"traffic_organic":12,"traffic_direct":14,"traffic_social":0,"traffic_referral":1},"2026-02-02":{"active_users":148,"new_users":139,"screen_page_views":318,"event_count":902,"generate_lead":1,"file_download":2,"click_whatsapp":0,"click":10,"view_search_results":5,"sessions":175,"traffic_organic":34,"traffic_direct":55,"traffic_social":12,"traffic_referral":12},"2026-02-03":{"active_users":172,"new_users":154,"screen_page_views":442,"event_count":1216,"generate_lead":4,"file_download":5,"click_whatsapp":2,"click":8,"view_search_results":11,"sessions":216,"traffic_organic":56,"traffic_direct":64,"traffic_social":7,"traffic_referral":8},"2026-02-04":{"active_users":156,"new_users":143,"screen_page_views":290,"event_count":882,"generate_lead":4,"file_download":1,"click_whatsapp":2,"click":11,"view_search_results":2,"sessions":183,"traffic_organic":52,"traffic_direct":47,"traffic_social":5,"traffic_referral":6},"2026-02-05":{"active_users":173,"new_users":156,"screen_page_views":397,"event_count":1080,"generate_lead":5,"file_download":1,"click_whatsapp":0,"click":7,"view_search_results":0,"sessions":197,"traffic_organic":48,"traffic_direct":73,"traffic_social":5,"traffic_referral":15},"2026-02-06":{"active_users":135,"new_users":121,"screen_page_views":306,"event_count":883,"generate_lead":3,"file_download":2,"click_whatsapp":1,"click":9,"view_search_results":5,"sessions":164,"traffic_organic":36,"traffic_direct":37,"traffic_social":4,"traffic_referral":3},"2026-02-07":{"active_users":84,"new_users":78,"screen_page_views":143,"event_count":404,"generate_lead":0,"file_download":1,"click_whatsapp":1,"click":3,"view_search_results":0,"sessions":103,"traffic_organic":12,"traffic_direct":13,"traffic_social":8,"traffic_referral":3},"2026-02-08":{"active_users":45,"new_users":42,"screen_page_views":85,"event_count":234,"generate_lead":0,"file_download":0,"click_whatsapp":0,"click":1,"view_search_results":0,"sessions":54,"traffic_organic":6,"traffic_direct":20,"traffic_social":2,"traffic_referral":4},"2026-02-09":{"active_users":129,"new_users":107,"screen_page_views":263,"event_count":772,"generate_lead":0,"file_download":4,"click_whatsapp":1,"click":6,"view_search_results":1,"sessions":157,"traffic_organic":57,"traffic_direct":28,"traffic_social":7,"traffic_referral":0},"2026-02-10":{"active_users":117,"new_users":98,"screen_page_views":233,"event_count":695,"generate_lead":3,"file_download":6,"click_whatsapp":0,"click":1,"view_search_results":7,"sessions":141,"traffic_organic":57,"traffic_direct":24,"traffic_social":6,"traffic_referral":8},"2026-02-11":{"active_users":102,"new_users":90,"screen_page_views":291,"event_count":823,"generate_lead":2,"file_download":3,"click_whatsapp":0,"click":3,"view_search_results":0,"sessions":139,"traffic_organic":59,"traffic_direct":21,"traffic_social":3,"traffic_referral":11},"2026-02-12":{"active_users":131,"new_users":117,"screen_page_views":323,"event_count":933,"generate_lead":2,"file_download":4,"click_whatsapp":0,"click":4,"view_search_results":3,"sessions":169,"traffic_organic":47,"traffic_direct":35,"traffic_social":5,"traffic_referral":7},"2026-02-13":{"active_users":101,"new_users":87,"screen_page_views":213,"event_count":621,"generate_lead":1,"file_download":4,"click_whatsapp":1,"click":7,"view_search_results":0,"sessions":122,"traffic_organic":50,"traffic_direct":12,"traffic_social":5,"traffic_referral":4},"2026-02-14":{"active_users":73,"new_users":70,"screen_page_views":113,"event_count":335,"generate_lead":3,"file_download":1,"click_whatsapp":0,"click":2,"view_search_results":0,"sessions":80,"traffic_organic":14,"traffic_direct":19,"traffic_social":1,"traffic_referral":1},"2026-02-15":{"active_users":129,"new_users":127,"screen_page_views":200,"event_count":620,"generate_lead":1,"file_download":0,"click_whatsapp":0,"click":2,"view_search_results":0,"sessions":137,"traffic_organic":9,"traffic_direct":17,"traffic_social":1,"traffic_referral":3},"2026-02-16":{"active_users":78,"new_users":75,"screen_page_views":150,"event_count":442,"generate_lead":1,"file_download":0,"click_whatsapp":0,"click":2,"view_search_results":0,"sessions":91,"traffic_organic":24,"traffic_direct":14,"traffic_social":1,"traffic_referral":3},"2026-02-17":{"active_users":87,"new_users":79,"screen_page_views":137,"event_count":421,"generate_lead":1,"file_download":0,"click_whatsapp":0,"click":2,"view_search_results":0,"sessions":99,"traffic_organic":17,"traffic_direct":23,"traffic_social":3,"traffic_referral":3},"2026-02-18":{"active_users":137,"new_users":122,"screen_page_views":277,"event_count":857,"generate_lead":4,"file_download":6,"click_whatsapp":1,"click":6,"view_search_results":4,"sessions":164,"traffic_organic":50,"traffic_direct":20,"traffic_social":5,"traffic_referral":3},"2026-02-19":{"active_users":184,"new_users":162,"screen_page_views":444,"event_count":1281,"generate_lead":7,"file_download":12,"click_whatsapp":0,"click":12,"view_search_results":3,"sessions":232,"traffic_organic":75,"traffic_direct":35,"traffic_social":5,"traffic_referral":6},"2026-02-20":{"active_users":139,"new_users":127,"screen_page_views":352,"event_count":986,"generate_lead":3,"file_download":0,"click_whatsapp":0,"click":4,"view_search_results":0,"sessions":170,"traffic_organic":46,"traffic_direct":22,"traffic_social":0,"traffic_referral":5},"2026-02-21":{"active_users":130,"new_users":127,"screen_page_views":182,"event_count":561,"generate_lead":0,"file_download":0,"click_whatsapp":0,"click":2,"view_search_results":0,"sessions":143,"traffic_organic":7,"traffic_direct":39,"traffic_social":2,"traffic_referral":7},"2026-02-22":{"active_users":127,"new_users":117,"screen_page_views":181,"event_count":556,"generate_lead":3,"file_download":0,"click_whatsapp":0,"click":2,"view_search_results":0,"sessions":143,"traffic_organic":4,"traffic_direct":28,"traffic_social":1,"traffic_referral":1},"2026-02-23":{"active_users":142,"new_users":128,"screen_page_views":338,"event_count":977,"generate_lead":4,"file_download":7,"click_whatsapp":2,"click":8,"view_search_results":3,"sessions":167,"traffic_organic":47,"traffic_direct":24,"traffic_social":6,"traffic_referral":6},"2026-02-24":{"active_users":143,"new_users":124,"screen_page_views":333,"event_count":961,"generate_lead":5,"file_download":6,"click_whatsapp":1,"click":8,"view_search_results":9,"sessions":174,"traffic_organic":54,"traffic_direct":30,"traffic_social":3,"traffic_referral":15},"2026-02-25":{"active_users":151,"new_users":131,"screen_page_views":344,"event_count":960,"generate_lead":7,"file_download":2,"click_whatsapp":2,"click":9,"view_search_results":1,"sessions":181,"traffic_organic":46,"traffic_direct":47,"traffic_social":3,"traffic_referral":11},"2026-02-26":{"active_users":121,"new_users":106,"screen_page_views":267,"event_count":785,"generate_lead":1,"file_download":1,"click_whatsapp":1,"click":8,"view_search_results":11,"sessions":162,"traffic_organic":74,"traffic_direct":35,"traffic_social":2,"traffic_referral":5},"2026-02-27":{"active_users":137,"new_users":123,"screen_page_views":338,"event_count":939,"generate_lead":3,"file_download":1,"click_whatsapp":0,"click":7,"view_search_results":2,"sessions":159,"traffic_organic":33,"traffic_direct":38,"traffic_social":2,"traffic_referral":2},"2026-02-28":{"active_users":93,"new_users":89,"screen_page_views":141,"event_count":419,"generate_lead":0,"file_download":2,"click_whatsapp":0,"click":2,"view_search_results":0,"sessions":112,"traffic_organic":12,"traffic_direct":36,"traffic_social":3,"traffic_referral":2},"2026-03-01":{"active_users":138,"new_users":133,"screen_page_views":215,"event_count":623,"generate_lead":0,"file_download":0,"click_whatsapp":0,"click":4,"view_search_results":0,"sessions":169,"traffic_organic":7,"traffic_direct":69,"traffic_social":2,"traffic_referral":3},"2026-03-02":{"active_users":189,"new_users":176,"screen_page_views":321,"event_count":972,"generate_lead":3,"file_download":1,"click_whatsapp":0,"click":7,"view_search_results":0,"sessions":217,"traffic_organic":49,"traffic_direct":81,"traffic_social":15,"traffic_referral":12},"2026-03-03":{"active_users":181,"new_users":170,"screen_page_views":349,"event_count":1031,"generate_lead":3,"file_download":2,"click_whatsapp":0,"click":7,"view_search_results":3,"sessions":213,"traffic_organic":55,"traffic_direct":80,"traffic_social":8,"traffic_referral":20},"2026-03-04":{"active_users":169,"new_users":151,"screen_page_views":328,"event_count":960,"generate_lead":5,"file_download":1,"click_whatsapp":0,"click":5,"view_search_results":0,"sessions":199,"traffic_organic":52,"traffic_direct":67,"traffic_social":13,"traffic_referral":16},"2026-03-05":{"active_users":177,"new_users":155,"screen_page_views":387,"event_count":1117,"generate_lead":7,"file_download":3,"click_whatsapp":0,"click":6,"view_search_results":8,"sessions":236,"traffic_organic":66,"traffic_direct":92,"traffic_social":17,"traffic_referral":5},"2026-03-06":{"active_users":171,"new_users":157,"screen_page_views":293,"event_count":849,"generate_lead":1,"file_download":4,"click_whatsapp":0,"click":1,"view_search_results":0,"sessions":209,"traffic_organic":44,"traffic_direct":76,"traffic_social":12,"traffic_referral":11},"2026-03-07":{"active_users":135,"new_users":125,"screen_page_views":214,"event_count":594,"generate_lead":1,"file_download":1,"click_whatsapp":0,"click":1,"view_search_results":0,"sessions":165,"traffic_organic":6,"traffic_direct":88,"traffic_social":11,"traffic_referral":5},"2026-03-08":{"active_users":135,"new_users":131,"screen_page_views":256,"event_count":653,"generate_lead":0,"file_download":0,"click_whatsapp":0,"click":0,"view_search_results":0,"sessions":164,"traffic_organic":12,"traffic_direct":77,"traffic_social":15,"traffic_referral":2},"2026-03-09":{"active_users":96,"new_users":81,"screen_page_views":225,"event_count":631,"generate_lead":2,"file_download":6,"click_whatsapp":2,"click":8,"view_search_results":0,"sessions":127,"traffic_organic":45,"traffic_direct":30,"traffic_social":4,"traffic_referral":5},"2026-03-10":{"active_users":119,"new_users":103,"screen_page_views":220,"event_count":676,"generate_lead":3,"file_download":7,"click_whatsapp":2,"click":4,"view_search_results":0,"sessions":147,"traffic_organic":52,"traffic_direct":33,"traffic_social":11,"traffic_referral":5},"2026-03-11":{"active_users":108,"new_users":96,"screen_page_views":298,"event_count":848,"generate_lead":3,"file_download":7,"click_whatsapp":1,"click":12,"view_search_results":1,"sessions":140,"traffic_organic":54,"traffic_direct":30,"traffic_social":16,"traffic_referral":2},"2026-03-12":{"active_users":121,"new_users":110,"screen_page_views":261,"event_count":775,"generate_lead":5,"file_download":4,"click_whatsapp":2,"click":7,"view_search_results":1,"sessions":152,"traffic_organic":64,"traffic_direct":21,"traffic_social":15,"traffic_referral":6},"2026-03-13":{"active_users":129,"new_users":117,"screen_page_views":222,"event_count":655,"generate_lead":0,"file_download":3,"click_whatsapp":0,"click":3,"view_search_results":0,"sessions":159,"traffic_organic":38,"traffic_direct":37,"traffic_social":12,"traffic_referral":11},"2026-03-14":{"active_users":101,"new_users":98,"screen_page_views":144,"event_count":436,"generate_lead":2,"file_download":0,"click_whatsapp":0,"click":5,"view_search_results":0,"sessions":113,"traffic_organic":9,"traffic_direct":24,"traffic_social":5,"traffic_referral":1},"2026-03-15":{"active_users":100,"new_users":97,"screen_page_views":152,"event_count":457,"generate_lead":1,"file_download":1,"click_whatsapp":0,"click":2,"view_search_results":0,"sessions":113,"traffic_organic":11,"traffic_direct":26,"traffic_social":0,"traffic_referral":2},"2026-03-16":{"active_users":105,"new_users":90,"screen_page_views":255,"event_count":721,"generate_lead":2,"file_download":0,"click_whatsapp":0,"click":6,"view_search_results":0,"sessions":138,"traffic_organic":66,"traffic_direct":30,"traffic_social":3,"traffic_referral":6},"2026-03-17":{"active_users":157,"new_users":140,"screen_page_views":343,"event_count":992,"generate_lead":3,"file_download":3,"click_whatsapp":0,"click":9,"view_search_results":4,"sessions":187,"traffic_organic":58,"traffic_direct":44,"traffic_social":7,"traffic_referral":1},"2026-03-18":{"active_users":133,"new_users":122,"screen_page_views":331,"event_count":949,"generate_lead":4,"file_download":3,"click_whatsapp":1,"click":7,"view_search_results":5,"sessions":154,"traffic_organic":59,"traffic_direct":30,"traffic_social":6,"traffic_referral":2},"2026-03-19":{"active_users":99,"new_users":86,"screen_page_views":226,"event_count":626,"generate_lead":1,"file_download":1,"click_whatsapp":0,"click":2,"view_search_results":1,"sessions":126,"traffic_organic":54,"traffic_direct":29,"traffic_social":6,"traffic_referral":1},"2026-03-20":{"active_users":123,"new_users":111,"screen_page_views":268,"event_count":778,"generate_lead":5,"file_download":10,"click_whatsapp":0,"click":4,"view_search_results":1,"sessions":152,"traffic_organic":68,"traffic_direct":21,"traffic_social":7,"traffic_referral":4},"2026-03-21":{"active_users":88,"new_users":79,"screen_page_views":133,"event_count":415,"generate_lead":0,"file_download":0,"click_whatsapp":0,"click":1,"view_search_results":1,"sessions":107,"traffic_organic":17,"traffic_direct":12,"traffic_social":2,"traffic_referral":3},"2026-03-22":{"active_users":105,"new_users":102,"screen_page_views":139,"event_count":454,"generate_lead":5,"file_download":1,"click_whatsapp":1,"click":5,"view_search_results":1,"sessions":119,"traffic_organic":12,"traffic_direct":27,"traffic_social":2,"traffic_referral":0},"2026-03-23":{"active_users":134,"new_users":114,"screen_page_views":352,"event_count":1027,"generate_lead":7,"file_download":1,"click_whatsapp":0,"click":4,"view_search_results":10,"sessions":175,"traffic_organic":81,"traffic_direct":33,"traffic_social":1,"traffic_referral":6},"2026-03-24":{"active_users":250,"new_users":236,"screen_page_views":407,"event_count":1231,"generate_lead":1,"file_download":5,"click_whatsapp":0,"click":5,"view_search_results":1,"sessions":277,"traffic_organic":63,"traffic_direct":36,"traffic_social":5,"traffic_referral":4},"2026-03-25":{"active_users":113,"new_users":97,"screen_page_views":284,"event_count":828,"generate_lead":4,"file_download":2,"click_whatsapp":0,"click":9,"view_search_results":3,"sessions":146,"traffic_organic":57,"traffic_direct":27,"traffic_social":2,"traffic_referral":4},"2026-03-26":{"active_users":104,"new_users":89,"screen_page_views":181,"event_count":566,"generate_lead":7,"file_download":1,"click_whatsapp":1,"click":4,"view_search_results":3,"sessions":125,"traffic_organic":46,"traffic_direct":23,"traffic_social":6,"traffic_referral":0},"2026-03-27":{"active_users":119,"new_users":107,"screen_page_views":225,"event_count":685,"generate_lead":2,"file_download":0,"click_whatsapp":0,"click":1,"view_search_results":1,"sessions":140,"traffic_organic":46,"traffic_direct":22,"traffic_social":8,"traffic_referral":4},"2026-03-28":{"active_users":72,"new_users":67,"screen_page_views":96,"event_count":292,"generate_lead":3,"file_download":0,"click_whatsapp":0,"click":2,"view_search_results":0,"sessions":83,"traffic_organic":7,"traffic_direct":9,"traffic_social":2,"traffic_referral":1},"2026-03-29":{"active_users":71,"new_users":71,"screen_page_views":106,"event_count":323,"generate_lead":1,"file_download":0,"click_whatsapp":0,"click":1,"view_search_results":1,"sessions":86,"traffic_organic":11,"traffic_direct":11,"traffic_social":0,"traffic_referral":2},"2026-03-30":{"active_users":101,"new_users":84,"screen_page_views":298,"event_count":794,"generate_lead":5,"file_download":10,"click_whatsapp":1,"click":4,"view_search_results":5,"sessions":120,"traffic_organic":63,"traffic_direct":11,"traffic_social":6,"traffic_referral":3},"2026-03-31":{"active_users":108,"new_users":97,"screen_page_views":259,"event_count":720,"generate_lead":5,"file_download":2,"click_whatsapp":0,"click":6,"view_search_results":0,"sessions":139,"traffic_organic":52,"traffic_direct":27,"traffic_social":5,"traffic_referral":7},"2026-04-01":{"active_users":207,"new_users":192,"screen_page_views":334,"event_count":985,"generate_lead":4,"file_download":3,"click_whatsapp":1,"click":15,"view_search_results":4,"sessions":229,"traffic_organic":44,"traffic_direct":52,"traffic_social":18,"traffic_referral":30},"2026-04-02":{"active_users":173,"new_users":167,"screen_page_views":280,"event_count":866,"generate_lead":3,"file_download":6,"click_whatsapp":0,"click":1,"view_search_results":2,"sessions":198,"traffic_organic":33,"traffic_direct":51,"traffic_social":37,"traffic_referral":25},"2026-04-03":{"active_users":221,"new_users":218,"screen_page_views":276,"event_count":820,"generate_lead":1,"file_download":0,"click_whatsapp":0,"click":4,"view_search_results":0,"sessions":240,"traffic_organic":7,"traffic_direct":47,"traffic_social":93,"traffic_referral":18},"2026-04-04":{"active_users":209,"new_users":208,"screen_page_views":282,"event_count":830,"generate_lead":3,"file_download":0,"click_whatsapp":0,"click":2,"view_search_results":0,"sessions":221,"traffic_organic":6,"traffic_direct":48,"traffic_social":97,"traffic_referral":6},"2026-04-05":{"active_users":178,"new_users":178,"screen_page_views":228,"event_count":698,"generate_lead":8,"file_download":0,"click_whatsapp":0,"click":4,"view_search_results":0,"sessions":196,"traffic_organic":6,"traffic_direct":48,"traffic_social":68,"traffic_referral":6},"2026-04-06":{"active_users":242,"new_users":236,"screen_page_views":414,"event_count":1194,"generate_lead":6,"file_download":3,"click_whatsapp":1,"click":9,"view_search_results":3,"sessions":285,"traffic_organic":42,"traffic_direct":67,"traffic_social":86,"traffic_referral":10},"2026-04-07":{"active_users":242,"new_users":223,"screen_page_views":428,"event_count":1271,"generate_lead":6,"file_download":0,"click_whatsapp":5,"click":8,"view_search_results":5,"sessions":288,"traffic_organic":86,"traffic_direct":61,"traffic_social":81,"traffic_referral":6},"2026-04-08":{"active_users":230,"new_users":212,"screen_page_views":449,"event_count":1289,"generate_lead":6,"file_download":0,"click_whatsapp":1,"click":9,"view_search_results":0,"sessions":276,"traffic_organic":74,"traffic_direct":45,"traffic_social":78,"traffic_referral":6},"2026-04-09":{"active_users":219,"new_users":203,"screen_page_views":356,"event_count":1060,"generate_lead":2,"file_download":0,"click_whatsapp":0,"click":7,"view_search_results":4,"sessions":249,"traffic_organic":39,"traffic_direct":57,"traffic_social":57,"traffic_referral":13},"2026-04-10":{"active_users":208,"new_users":197,"screen_page_views":302,"event_count":920,"generate_lead":9,"file_download":10,"click_whatsapp":0,"click":2,"view_search_results":3,"sessions":236,"traffic_organic":27,"traffic_direct":67,"traffic_social":68,"traffic_referral":8},"2026-04-11":{"active_users":201,"new_users":200,"screen_page_views":246,"event_count":755,"generate_lead":10,"file_download":1,"click_whatsapp":0,"click":1,"view_search_results":0,"sessions":218,"traffic_organic":17,"traffic_direct":36,"traffic_social":94,"traffic_referral":13},"2026-04-12":{"active_users":237,"new_users":234,"screen_page_views":325,"event_count":970,"generate_lead":7,"file_download":0,"click_whatsapp":2,"click":7,"view_search_results":0,"sessions":255,"traffic_organic":11,"traffic_direct":38,"traffic_social":85,"traffic_referral":6},"2026-04-13":{"active_users":275,"new_users":262,"screen_page_views":453,"event_count":1330,"generate_lead":10,"file_download":4,"click_whatsapp":0,"click":10,"view_search_results":4,"sessions":312,"traffic_organic":53,"traffic_direct":70,"traffic_social":77,"traffic_referral":6},"2026-04-14":{"active_users":251,"new_users":241,"screen_page_views":478,"event_count":1332,"generate_lead":11,"file_download":0,"click_whatsapp":3,"click":8,"view_search_results":2,"sessions":300,"traffic_organic":47,"traffic_direct":75,"traffic_social":84,"traffic_referral":6},"2026-04-15":{"active_users":218,"new_users":201,"screen_page_views":360,"event_count":1056,"generate_lead":6,"file_download":1,"click_whatsapp":2,"click":9,"view_search_results":2,"sessions":248,"traffic_organic":54,"traffic_direct":48,"traffic_social":71,"traffic_referral":7},"2026-04-16":{"active_users":209,"new_users":197,"screen_page_views":348,"event_count":1057,"generate_lead":8,"file_download":4,"click_whatsapp":0,"click":5,"view_search_results":0,"sessions":246,"traffic_organic":62,"traffic_direct":38,"traffic_social":67,"traffic_referral":5},"2026-04-17":{"active_users":118,"new_users":107,"screen_page_views":267,"event_count":777,"generate_lead":8,"file_download":6,"click_whatsapp":0,"click":9,"view_search_results":6,"sessions":143,"traffic_organic":45,"traffic_direct":15,"traffic_social":33,"traffic_referral":0},"2026-04-18":{"active_users":38,"new_users":38,"screen_page_views":87,"event_count":247,"generate_lead":4,"file_download":0,"click_whatsapp":0,"click":1,"view_search_results":0,"sessions":48,"traffic_organic":9,"traffic_direct":19,"traffic_social":0,"traffic_referral":0},"2026-04-19":{"active_users":74,"new_users":73,"screen_page_views":99,"event_count":313,"generate_lead":1,"file_download":1,"click_whatsapp":0,"click":2,"view_search_results":0,"sessions":83,"traffic_organic":9,"traffic_direct":5,"traffic_social":0,"traffic_referral":0},"2026-04-20":{"active_users":142,"new_users":133,"screen_page_views":262,"event_count":773,"generate_lead":6,"file_download":0,"click_whatsapp":0,"click":11,"view_search_results":2,"sessions":155,"traffic_organic":30,"traffic_direct":19,"traffic_social":45,"traffic_referral":2},"2026-04-21":{"active_users":178,"new_users":171,"screen_page_views":265,"event_count":764,"generate_lead":7,"file_download":1,"click_whatsapp":1,"click":3,"view_search_results":3,"sessions":202,"traffic_organic":20,"traffic_direct":21,"traffic_social":126,"traffic_referral":0},"2026-04-22":{"active_users":233,"new_users":218,"screen_page_views":403,"event_count":1201,"generate_lead":7,"file_download":2,"click_whatsapp":5,"click":14,"view_search_results":0,"sessions":281,"traffic_organic":57,"traffic_direct":41,"traffic_social":125,"traffic_referral":14},"2026-04-23":{"active_users":253,"new_users":233,"screen_page_views":396,"event_count":1195,"generate_lead":5,"file_download":5,"click_whatsapp":0,"click":6,"view_search_results":4,"sessions":304,"traffic_organic":48,"traffic_direct":65,"traffic_social":100,"traffic_referral":16},"2026-04-24":{"active_users":248,"new_users":236,"screen_page_views":416,"event_count":1207,"generate_lead":2,"file_download":6,"click_whatsapp":0,"click":7,"view_search_results":0,"sessions":283,"traffic_organic":48,"traffic_direct":66,"traffic_social":112,"traffic_referral":10},"2026-04-25":{"active_users":189,"new_users":187,"screen_page_views":265,"event_count":750,"generate_lead":2,"file_download":2,"click_whatsapp":0,"click":2,"view_search_results":0,"sessions":206,"traffic_organic":14,"traffic_direct":63,"traffic_social":105,"traffic_referral":6},"2026-04-26":{"active_users":244,"new_users":240,"screen_page_views":334,"event_count":946,"generate_lead":0,"file_download":0,"click_whatsapp":0,"click":2,"view_search_results":0,"sessions":276,"traffic_organic":13,"traffic_direct":104,"traffic_social":107,"traffic_referral":10},"2026-04-27":{"active_users":241,"new_users":224,"screen_page_views":401,"event_count":1204,"generate_lead":4,"file_download":8,"click_whatsapp":0,"click":5,"view_search_results":3,"sessions":282,"traffic_organic":72,"traffic_direct":84,"traffic_social":83,"traffic_referral":12},"2026-04-28":{"active_users":200,"new_users":190,"screen_page_views":330,"event_count":981,"generate_lead":2,"file_download":8,"click_whatsapp":1,"click":5,"view_search_results":5,"sessions":240,"traffic_organic":46,"traffic_direct":44,"traffic_social":89,"traffic_referral":4},"2026-04-29":{"active_users":163,"new_users":152,"screen_page_views":303,"event_count":885,"generate_lead":4,"file_download":0,"click_whatsapp":1,"click":5,"view_search_results":5,"sessions":201,"traffic_organic":62,"traffic_direct":23,"traffic_social":87,"traffic_referral":10},"2026-04-30":{"active_users":147,"new_users":142,"screen_page_views":264,"event_count":773,"generate_lead":3,"file_download":0,"click_whatsapp":0,"click":8,"view_search_results":3,"sessions":176,"traffic_organic":50,"traffic_direct":14,"traffic_social":82,"traffic_referral":1},"2026-05-01":{"active_users":177,"new_users":178,"screen_page_views":215,"event_count":660,"generate_lead":2,"file_download":0,"click_whatsapp":0,"click":1,"view_search_results":2,"sessions":204,"traffic_organic":17,"traffic_direct":22,"traffic_social":98,"traffic_referral":12},"2026-05-02":{"active_users":166,"new_users":166,"screen_page_views":207,"event_count":618,"generate_lead":0,"file_download":0,"click_whatsapp":0,"click":9,"view_search_results":0,"sessions":184,"traffic_organic":13,"traffic_direct":39,"traffic_social":83,"traffic_referral":7},"2026-05-03":{"active_users":168,"new_users":168,"screen_page_views":226,"event_count":667,"generate_lead":0,"file_download":1,"click_whatsapp":0,"click":4,"view_search_results":0,"sessions":201,"traffic_organic":10,"traffic_direct":41,"traffic_social":127,"traffic_referral":7},"2026-05-04":{"active_users":146,"new_users":143,"screen_page_views":283,"event_count":860,"generate_lead":5,"file_download":5,"click_whatsapp":0,"click":3,"view_search_results":4,"sessions":190,"traffic_organic":51,"traffic_direct":80,"traffic_social":18,"traffic_referral":10},"2026-05-05":{"active_users":193,"new_users":179,"screen_page_views":434,"event_count":1266,"generate_lead":9,"file_download":2,"click_whatsapp":0,"click":11,"view_search_results":11,"sessions":228,"traffic_organic":75,"traffic_direct":94,"traffic_social":8,"traffic_referral":10},"2026-05-06":{"active_users":177,"new_users":167,"screen_page_views":324,"event_count":1013,"generate_lead":4,"file_download":3,"click_whatsapp":1,"click":4,"view_search_results":2,"sessions":208,"traffic_organic":48,"traffic_direct":102,"traffic_social":6,"traffic_referral":13},"2026-05-07":{"active_users":127,"new_users":115,"screen_page_views":262,"event_count":788,"generate_lead":3,"file_download":24,"click_whatsapp":0,"click":3,"view_search_results":0,"sessions":155,"traffic_organic":46,"traffic_direct":62,"traffic_social":4,"traffic_referral":6},"2026-05-08":{"active_users":109,"new_users":101,"screen_page_views":255,"event_count":738,"generate_lead":3,"file_download":15,"click_whatsapp":0,"click":3,"view_search_results":2,"sessions":137,"traffic_organic":54,"traffic_direct":36,"traffic_social":5,"traffic_referral":3},"2026-05-09":{"active_users":68,"new_users":68,"screen_page_views":103,"event_count":330,"generate_lead":4,"file_download":6,"click_whatsapp":0,"click":0,"view_search_results":0,"sessions":82,"traffic_organic":11,"traffic_direct":40,"traffic_social":2,"traffic_referral":5},"2026-05-10":{"active_users":56,"new_users":55,"screen_page_views":76,"event_count":242,"generate_lead":0,"file_download":1,"click_whatsapp":0,"click":3,"view_search_results":0,"sessions":63,"traffic_organic":9,"traffic_direct":23,"traffic_social":2,"traffic_referral":1},"2026-05-11":{"active_users":122,"new_users":111,"screen_page_views":337,"event_count":971,"generate_lead":1,"file_download":1,"click_whatsapp":3,"click":14,"view_search_results":3,"sessions":163,"traffic_organic":60,"traffic_direct":64,"traffic_social":7,"traffic_referral":11},"2026-05-12":{"active_users":138,"new_users":129,"screen_page_views":292,"event_count":856,"generate_lead":2,"file_download":4,"click_whatsapp":0,"click":4,"view_search_results":5,"sessions":164,"traffic_organic":50,"traffic_direct":55,"traffic_social":6,"traffic_referral":18},"2026-05-13":{"active_users":180,"new_users":170,"screen_page_views":403,"event_count":1185,"generate_lead":2,"file_download":4,"click_whatsapp":3,"click":20,"view_search_results":1,"sessions":219,"traffic_organic":64,"traffic_direct":92,"traffic_social":9,"traffic_referral":8},"2026-05-14":{"active_users":187,"new_users":174,"screen_page_views":325,"event_count":1000,"generate_lead":7,"file_download":3,"click_whatsapp":0,"click":5,"view_search_results":10,"sessions":224,"traffic_organic":56,"traffic_direct":106,"traffic_social":8,"traffic_referral":6},"2026-05-15":{"active_users":288,"new_users":282,"screen_page_views":492,"event_count":1462,"generate_lead":6,"file_download":3,"click_whatsapp":1,"click":6,"view_search_results":0,"sessions":347,"traffic_organic":56,"traffic_direct":107,"traffic_social":130,"traffic_referral":12},"2026-05-16":{"active_users":223,"new_users":221,"screen_page_views":297,"event_count":859,"generate_lead":0,"file_download":0,"click_whatsapp":0,"click":1,"view_search_results":1,"sessions":271,"traffic_organic":8,"traffic_direct":80,"traffic_social":151,"traffic_referral":9},"2026-05-17":{"active_users":125,"new_users":121,"screen_page_views":187,"event_count":527,"generate_lead":2,"file_download":1,"click_whatsapp":0,"click":2,"view_search_results":0,"sessions":148,"traffic_organic":14,"traffic_direct":61,"traffic_social":53,"traffic_referral":5},"2026-05-18":{"active_users":162,"new_users":152,"screen_page_views":393,"event_count":1167,"generate_lead":2,"file_download":8,"click_whatsapp":0,"click":8,"view_search_results":2,"sessions":215,"traffic_organic":69,"traffic_direct":80,"traffic_social":5,"traffic_referral":7},"2026-05-19":{"active_users":179,"new_users":166,"screen_page_views":385,"event_count":1119,"generate_lead":7,"file_download":7,"click_whatsapp":1,"click":7,"view_search_results":6,"sessions":225,"traffic_organic":64,"traffic_direct":73,"traffic_social":9,"traffic_referral":2},"2026-05-20":{"active_users":172,"new_users":152,"screen_page_views":359,"event_count":1055,"generate_lead":8,"file_download":3,"click_whatsapp":1,"click":3,"view_search_results":0,"sessions":224,"traffic_organic":79,"traffic_direct":89,"traffic_social":11,"traffic_referral":3},"2026-05-21":{"active_users":168,"new_users":163,"screen_page_views":316,"event_count":983,"generate_lead":8,"file_download":6,"click_whatsapp":2,"click":8,"view_search_results":1,"sessions":213,"traffic_organic":61,"traffic_direct":64,"traffic_social":5,"traffic_referral":7},"2026-05-22":{"active_users":141,"new_users":129,"screen_page_views":359,"event_count":1067,"generate_lead":7,"file_download":8,"click_whatsapp":2,"click":5,"view_search_results":9,"sessions":179,"traffic_organic":53,"traffic_direct":65,"traffic_social":5,"traffic_referral":16},"2026-05-23":{"active_users":81,"new_users":79,"screen_page_views":126,"event_count":370,"generate_lead":5,"file_download":0,"click_whatsapp":0,"click":1,"view_search_results":0,"sessions":92,"traffic_organic":11,"traffic_direct":46,"traffic_social":2,"traffic_referral":3},"2026-05-24":{"active_users":117,"new_users":117,"screen_page_views":154,"event_count":492,"generate_lead":0,"file_download":0,"click_whatsapp":0,"click":0,"view_search_results":0,"sessions":136,"traffic_organic":8,"traffic_direct":79,"traffic_social":3,"traffic_referral":3},"2026-05-25":{"active_users":169,"new_users":157,"screen_page_views":379,"event_count":1087,"generate_lead":6,"file_download":2,"click_whatsapp":0,"click":6,"view_search_results":5,"sessions":217,"traffic_organic":56,"traffic_direct":92,"traffic_social":3,"traffic_referral":9},"2026-05-26":{"active_users":181,"new_users":163,"screen_page_views":320,"event_count":984,"generate_lead":5,"file_download":1,"click_whatsapp":0,"click":3,"view_search_results":9,"sessions":222,"traffic_organic":72,"traffic_direct":76,"traffic_social":10,"traffic_referral":6},"2026-05-27":{"active_users":152,"new_users":143,"screen_page_views":321,"event_count":949,"generate_lead":9,"file_download":13,"click_whatsapp":0,"click":3,"view_search_results":6,"sessions":196,"traffic_organic":53,"traffic_direct":76,"traffic_social":10,"traffic_referral":8},"2026-05-28":{"active_users":165,"new_users":154,"screen_page_views":344,"event_count":1046,"generate_lead":11,"file_download":1,"click_whatsapp":1,"click":4,"view_search_results":3,"sessions":209,"traffic_organic":64,"traffic_direct":96,"traffic_social":7,"traffic_referral":9},"2026-05-29":{"active_users":170,"new_users":155,"screen_page_views":322,"event_count":986,"generate_lead":5,"file_download":1,"click_whatsapp":5,"click":9,"view_search_results":0,"sessions":216,"traffic_organic":41,"traffic_direct":116,"traffic_social":7,"traffic_referral":11},"2026-05-30":{"active_users":111,"new_users":109,"screen_page_views":154,"event_count":470,"generate_lead":0,"file_download":0,"click_whatsapp":0,"click":0,"view_search_results":0,"sessions":139,"traffic_organic":4,"traffic_direct":111,"traffic_social":0,"traffic_referral":3},"2026-05-31":{"active_users":53,"new_users":50,"screen_page_views":85,"event_count":254,"generate_lead":0,"file_download":0,"click_whatsapp":0,"click":0,"view_search_results":0,"sessions":69,"traffic_organic":15,"traffic_direct":42,"traffic_social":0,"traffic_referral":2},"2026-06-01":{"active_users":100,"new_users":87,"screen_page_views":250,"event_count":716,"generate_lead":6,"file_download":4,"click_whatsapp":0,"click":4,"view_search_results":3,"sessions":130,"traffic_organic":55,"traffic_direct":31,"traffic_social":1,"traffic_referral":5},"2026-06-02":{"active_users":129,"new_users":123,"screen_page_views":277,"event_count":796,"generate_lead":4,"file_download":0,"click_whatsapp":0,"click":3,"view_search_results":3,"sessions":161,"traffic_organic":57,"traffic_direct":46,"traffic_social":11,"traffic_referral":21},"2026-06-03":{"active_users":149,"new_users":134,"screen_page_views":306,"event_count":916,"generate_lead":2,"file_download":0,"click_whatsapp":0,"click":1,"view_search_results":0,"sessions":206,"traffic_organic":62,"traffic_direct":109,"traffic_social":5,"traffic_referral":7},"2026-06-04":{"active_users":107,"new_users":99,"screen_page_views":213,"event_count":586,"generate_lead":2,"file_download":0,"click_whatsapp":0,"click":2,"view_search_results":0,"sessions":135,"traffic_organic":22,"traffic_direct":80,"traffic_social":10,"traffic_referral":4},"2026-06-05":{"active_users":103,"new_users":91,"screen_page_views":224,"event_count":654,"generate_lead":0,"file_download":0,"click_whatsapp":1,"click":4,"view_search_results":7,"sessions":140,"traffic_organic":39,"traffic_direct":65,"traffic_social":15,"traffic_referral":1},"2026-06-06":{"active_users":61,"new_users":59,"screen_page_views":89,"event_count":269,"generate_lead":1,"file_download":0,"click_whatsapp":0,"click":0,"view_search_results":0,"sessions":79,"traffic_organic":4,"traffic_direct":53,"traffic_social":3,"traffic_referral":2},"2026-06-07":{"active_users":78,"new_users":76,"screen_page_views":123,"event_count":371,"generate_lead":2,"file_download":2,"click_whatsapp":0,"click":2,"view_search_results":0,"sessions":103,"traffic_organic":11,"traffic_direct":63,"traffic_social":4,"traffic_referral":4},"2026-06-08":{"active_users":126,"new_users":117,"screen_page_views":241,"event_count":718,"generate_lead":6,"file_download":3,"click_whatsapp":0,"click":4,"view_search_results":3,"sessions":154,"traffic_organic":47,"traffic_direct":77,"traffic_social":7,"traffic_referral":2},"2026-06-09":{"active_users":203,"new_users":182,"screen_page_views":383,"event_count":1118,"generate_lead":5,"file_download":3,"click_whatsapp":2,"click":4,"view_search_results":11,"sessions":242,"traffic_organic":63,"traffic_direct":147,"traffic_social":5,"traffic_referral":8},"2026-06-10":{"active_users":159,"new_users":149,"screen_page_views":315,"event_count":934,"generate_lead":3,"file_download":6,"click_whatsapp":2,"click":5,"view_search_results":7,"sessions":216,"traffic_organic":64,"traffic_direct":128,"traffic_social":7,"traffic_referral":7},"2026-06-11":{"active_users":161,"new_users":148,"screen_page_views":332,"event_count":1035,"generate_lead":0,"file_download":8,"click_whatsapp":21,"click":19,"view_search_results":3,"sessions":211,"traffic_organic":59,"traffic_direct":111,"traffic_social":6,"traffic_referral":8},"2026-06-12":{"active_users":174,"new_users":161,"screen_page_views":344,"event_count":1039,"generate_lead":0,"file_download":8,"click_whatsapp":11,"click":14,"view_search_results":1,"sessions":221,"traffic_organic":72,"traffic_direct":127,"traffic_social":1,"traffic_referral":7},"2026-06-13":{"active_users":102,"new_users":100,"screen_page_views":176,"event_count":511,"generate_lead":0,"file_download":0,"click_whatsapp":0,"click":1,"view_search_results":0,"sessions":132,"traffic_organic":7,"traffic_direct":103,"traffic_social":2,"traffic_referral":4},"2026-06-14":{"active_users":87,"new_users":82,"screen_page_views":148,"event_count":424,"generate_lead":0,"file_download":0,"click_whatsapp":4,"click":2,"view_search_results":2,"sessions":109,"traffic_organic":10,"traffic_direct":81,"traffic_social":1,"traffic_referral":3},"2026-06-15":{"active_users":183,"new_users":157,"screen_page_views":371,"event_count":1091,"generate_lead":0,"file_download":3,"click_whatsapp":16,"click":11,"view_search_results":8,"sessions":224,"traffic_organic":75,"traffic_direct":105,"traffic_social":4,"traffic_referral":6},"2026-06-16":{"active_users":151,"new_users":136,"screen_page_views":263,"event_count":837,"generate_lead":0,"file_download":5,"click_whatsapp":12,"click":7,"view_search_results":0,"sessions":189,"traffic_organic":69,"traffic_direct":94,"traffic_social":2,"traffic_referral":4},"2026-06-17":{"active_users":138,"new_users":130,"screen_page_views":288,"event_count":864,"generate_lead":0,"file_download":6,"click_whatsapp":15,"click":16,"view_search_results":5,"sessions":166,"traffic_organic":59,"traffic_direct":63,"traffic_social":6,"traffic_referral":5},"2026-06-18":{"active_users":138,"new_users":132,"screen_page_views":269,"event_count":837,"generate_lead":0,"file_download":0,"click_whatsapp":13,"click":13,"view_search_results":4,"sessions":169,"traffic_organic":64,"traffic_direct":59,"traffic_social":8,"traffic_referral":4},"2026-06-19":{"active_users":144,"new_users":136,"screen_page_views":212,"event_count":688,"generate_lead":0,"file_download":2,"click_whatsapp":14,"click":12,"view_search_results":1,"sessions":179,"traffic_organic":50,"traffic_direct":89,"traffic_social":2,"traffic_referral":5},"2026-06-20":{"active_users":134,"new_users":135,"screen_page_views":169,"event_count":590,"generate_lead":0,"file_download":1,"click_whatsapp":22,"click":19,"view_search_results":0,"sessions":156,"traffic_organic":6,"traffic_direct":100,"traffic_social":0,"traffic_referral":4},"2026-06-21":{"active_users":104,"new_users":100,"screen_page_views":179,"event_count":526,"generate_lead":0,"file_download":0,"click_whatsapp":6,"click":5,"view_search_results":0,"sessions":126,"traffic_organic":10,"traffic_direct":80,"traffic_social":1,"traffic_referral":5},"2026-06-22":{"active_users":140,"new_users":116,"screen_page_views":329,"event_count":960,"generate_lead":0,"file_download":4,"click_whatsapp":14,"click":11,"view_search_results":4,"sessions":190,"traffic_organic":61,"traffic_direct":82,"traffic_social":5,"traffic_referral":2},"2026-06-23":{"active_users":103,"new_users":90,"screen_page_views":262,"event_count":750,"generate_lead":0,"file_download":9,"click_whatsapp":5,"click":9,"view_search_results":3,"sessions":145,"traffic_organic":46,"traffic_direct":69,"traffic_social":1,"traffic_referral":7},"2026-06-24":{"active_users":85,"new_users":75,"screen_page_views":233,"event_count":688,"generate_lead":0,"file_download":0,"click_whatsapp":16,"click":14,"view_search_results":1,"sessions":121,"traffic_organic":43,"traffic_direct":51,"traffic_social":3,"traffic_referral":5},"2026-06-25":{"active_users":181,"new_users":175,"screen_page_views":416,"event_count":1174,"generate_lead":0,"file_download":6,"click_whatsapp":10,"click":18,"view_search_results":5,"sessions":214,"traffic_organic":43,"traffic_direct":67,"traffic_social":2,"traffic_referral":5},"2026-06-26":{"active_users":118,"new_users":105,"screen_page_views":269,"event_count":788,"generate_lead":0,"file_download":1,"click_whatsapp":10,"click":13,"view_search_results":1,"sessions":149,"traffic_organic":40,"traffic_direct":85,"traffic_social":3,"traffic_referral":4},"2026-06-27":{"active_users":70,"new_users":67,"screen_page_views":127,"event_count":359,"generate_lead":0,"file_download":0,"click_whatsapp":4,"click":5,"view_search_results":1,"sessions":80,"traffic_organic":9,"traffic_direct":65,"traffic_social":0,"traffic_referral":0},"2026-06-28":{"active_users":49,"new_users":49,"screen_page_views":70,"event_count":212,"generate_lead":0,"file_download":0,"click_whatsapp":4,"click":2,"view_search_results":0,"sessions":57,"traffic_organic":5,"traffic_direct":33,"traffic_social":0,"traffic_referral":1},"2026-06-29":{"active_users":106,"new_users":99,"screen_page_views":214,"event_count":624,"generate_lead":0,"file_download":4,"click_whatsapp":7,"click":5,"view_search_results":5,"sessions":130,"traffic_organic":21,"traffic_direct":83,"traffic_social":2,"traffic_referral":7},"2026-06-30":{"active_users":114,"new_users":101,"screen_page_views":271,"event_count":848,"generate_lead":0,"file_download":6,"click_whatsapp":13,"click":13,"view_search_results":16,"sessions":145,"traffic_organic":61,"traffic_direct":50,"traffic_social":4,"traffic_referral":4},"2026-07-01":{"active_users":109,"new_users":104,"screen_page_views":207,"event_count":637,"generate_lead":0,"file_download":0,"click_whatsapp":16,"click":13,"view_search_results":3,"sessions":133,"traffic_organic":45,"traffic_direct":53,"traffic_social":5,"traffic_referral":3},"2026-07-02":{"active_users":107,"new_users":94,"screen_page_views":215,"event_count":620,"generate_lead":0,"file_download":0,"click_whatsapp":3,"click":7,"view_search_results":0,"sessions":129,"traffic_organic":29,"traffic_direct":61,"traffic_social":7,"traffic_referral":15},"2026-07-03":{"active_users":110,"new_users":98,"screen_page_views":226,"event_count":676,"generate_lead":0,"file_download":0,"click_whatsapp":8,"click":10,"view_search_results":0,"sessions":143,"traffic_organic":58,"traffic_direct":52,"traffic_social":3,"traffic_referral":3},"2026-07-04":{"active_users":82,"new_users":83,"screen_page_views":121,"event_count":365,"generate_lead":0,"file_download":1,"click_whatsapp":2,"click":1,"view_search_results":0,"sessions":93,"traffic_organic":10,"traffic_direct":46,"traffic_social":3,"traffic_referral":5},"2026-07-05":{"active_users":114,"new_users":109,"screen_page_views":159,"event_count":465,"generate_lead":0,"file_download":0,"click_whatsapp":2,"click":1,"view_search_results":0,"sessions":137,"traffic_organic":9,"traffic_direct":91,"traffic_social":1,"traffic_referral":7},"2026-07-06":{"active_users":144,"new_users":133,"screen_page_views":331,"event_count":953,"generate_lead":0,"file_download":3,"click_whatsapp":18,"click":13,"view_search_results":5,"sessions":178,"traffic_organic":51,"traffic_direct":91,"traffic_social":3,"traffic_referral":2},"2026-07-07":{"active_users":160,"new_users":145,"screen_page_views":296,"event_count":963,"generate_lead":0,"file_download":9,"click_whatsapp":8,"click":11,"view_search_results":6,"sessions":214,"traffic_organic":83,"traffic_direct":93,"traffic_social":1,"traffic_referral":11},"2026-07-08":{"active_users":150,"new_users":141,"screen_page_views":321,"event_count":967,"generate_lead":0,"file_download":0,"click_whatsapp":6,"click":9,"view_search_results":11,"sessions":195,"traffic_organic":61,"traffic_direct":86,"traffic_social":3,"traffic_referral":2},"2026-07-09":{"active_users":107,"new_users":103,"screen_page_views":193,"event_count":593,"generate_lead":0,"file_download":1,"click_whatsapp":6,"click":5,"view_search_results":0,"sessions":140,"traffic_organic":37,"traffic_direct":62,"traffic_social":3,"traffic_referral":5},"2026-07-10":{"active_users":133,"new_users":127,"screen_page_views":230,"event_count":707,"generate_lead":0,"file_download":3,"click_whatsapp":10,"click":10,"view_search_results":1,"sessions":169,"traffic_organic":29,"traffic_direct":73,"traffic_social":11,"traffic_referral":2},"2026-07-11":{"active_users":85,"new_users":86,"screen_page_views":113,"event_count":351,"generate_lead":0,"file_download":0,"click_whatsapp":3,"click":2,"view_search_results":0,"sessions":102,"traffic_organic":11,"traffic_direct":70,"traffic_social":1,"traffic_referral":0},"2026-07-12":{"active_users":75,"new_users":73,"screen_page_views":135,"event_count":392,"generate_lead":0,"file_download":0,"click_whatsapp":0,"click":1,"view_search_results":0,"sessions":92,"traffic_organic":13,"traffic_direct":53,"traffic_social":3,"traffic_referral":2},"2026-07-13":{"active_users":115,"new_users":103,"screen_page_views":207,"event_count":632,"generate_lead":0,"file_download":1,"click_whatsapp":12,"click":8,"view_search_results":3,"sessions":147,"traffic_organic":47,"traffic_direct":62,"traffic_social":3,"traffic_referral":7},"2026-07-14":{"active_users":122,"new_users":109,"screen_page_views":320,"event_count":908,"generate_lead":0,"file_download":2,"click_whatsapp":14,"click":11,"view_search_results":5,"sessions":165,"traffic_organic":70,"traffic_direct":60,"traffic_social":5,"traffic_referral":3},"2026-07-15":{"active_users":107,"new_users":93,"screen_page_views":262,"event_count":753,"generate_lead":0,"file_download":7,"click_whatsapp":4,"click":5,"view_search_results":15,"sessions":146,"traffic_organic":54,"traffic_direct":45,"traffic_social":6,"traffic_referral":5},"2026-07-16":{"active_users":112,"new_users":101,"screen_page_views":204,"event_count":618,"generate_lead":0,"file_download":1,"click_whatsapp":10,"click":8,"view_search_results":4,"sessions":135,"traffic_organic":51,"traffic_direct":56,"traffic_social":5,"traffic_referral":6},"2026-07-17":{"active_users":107,"new_users":96,"screen_page_views":213,"event_count":630,"generate_lead":0,"file_download":0,"click_whatsapp":10,"click":6,"view_search_results":0,"sessions":134,"traffic_organic":51,"traffic_direct":52,"traffic_social":3,"traffic_referral":4},"2026-07-18":{"active_users":71,"new_users":69,"screen_page_views":148,"event_count":389,"generate_lead":0,"file_download":2,"click_whatsapp":2,"click":1,"view_search_results":0,"sessions":80,"traffic_organic":16,"traffic_direct":45,"traffic_social":1,"traffic_referral":7},"2026-07-19":{"active_users":67,"new_users":66,"screen_page_views":93,"event_count":279,"generate_lead":0,"file_download":0,"click_whatsapp":0,"click":0,"view_search_results":0,"sessions":79,"traffic_organic":7,"traffic_direct":63,"traffic_social":1,"traffic_referral":0},"2026-07-20":{"active_users":201,"new_users":197,"screen_page_views":327,"event_count":995,"generate_lead":0,"file_download":3,"click_whatsapp":5,"click":3,"view_search_results":5,"sessions":229,"traffic_organic":35,"traffic_direct":90,"traffic_social":3,"traffic_referral":3},"2026-07-21":{"active_users":130,"new_users":123,"screen_page_views":289,"event_count":851,"generate_lead":0,"file_download":0,"click_whatsapp":6,"click":9,"view_search_results":6,"sessions":162,"traffic_organic":55,"traffic_direct":65,"traffic_social":6,"traffic_referral":5},"2026-07-22":{"active_users":99,"new_users":86,"screen_page_views":197,"event_count":639,"generate_lead":0,"file_download":2,"click_whatsapp":11,"click":11,"view_search_results":5,"sessions":124,"traffic_organic":46,"traffic_direct":43,"traffic_social":3,"traffic_referral":9},"2026-07-23":{"active_users":89,"new_users":81,"screen_page_views":201,"event_count":569,"generate_lead":0,"file_download":1,"click_whatsapp":5,"click":6,"view_search_results":1,"sessions":117,"traffic_organic":44,"traffic_direct":55,"traffic_social":0,"traffic_referral":1},"2026-07-24":{"active_users":125,"new_users":117,"screen_page_views":280,"event_count":803,"generate_lead":0,"file_download":9,"click_whatsapp":10,"click":11,"view_search_results":1,"sessions":159,"traffic_organic":41,"traffic_direct":91,"traffic_social":1,"traffic_referral":7},"2026-07-25":{"active_users":81,"new_users":80,"screen_page_views":121,"event_count":351,"generate_lead":0,"file_download":0,"click_whatsapp":2,"click":4,"view_search_results":0,"sessions":99,"traffic_organic":9,"traffic_direct":66,"traffic_social":0,"traffic_referral":4},"2026-07-26":{"active_users":76,"new_users":76,"screen_page_views":100,"event_count":306,"generate_lead":0,"file_download":0,"click_whatsapp":0,"click":2,"view_search_results":0,"sessions":91,"traffic_organic":12,"traffic_direct":64,"traffic_social":0,"traffic_referral":1},"2026-07-27":{"active_users":99,"new_users":96,"screen_page_views":210,"event_count":592,"generate_lead":0,"file_download":0,"click_whatsapp":4,"click":4,"view_search_results":1,"sessions":123,"traffic_organic":32,"traffic_direct":63,"traffic_social":3,"traffic_referral":7},"2026-07-28":{"active_users":146,"new_users":136,"screen_page_views":304,"event_count":909,"generate_lead":0,"file_download":5,"click_whatsapp":31,"click":22,"view_search_results":1,"sessions":191,"traffic_organic":59,"traffic_direct":59,"traffic_social":3,"traffic_referral":3},"2026-07-29":{"active_users":128,"new_users":118,"screen_page_views":279,"event_count":816,"generate_lead":0,"file_download":1,"click_whatsapp":11,"click":12,"view_search_results":1,"sessions":157,"traffic_organic":42,"traffic_direct":84,"traffic_social":5,"traffic_referral":3},"2026-07-30":{"active_users":112,"new_users":100,"screen_page_views":262,"event_count":718,"generate_lead":0,"file_download":0,"click_whatsapp":6,"click":8,"view_search_results":0,"sessions":157,"traffic_organic":47,"traffic_direct":84,"traffic_social":3,"traffic_referral":7},"2026-07-31":{"active_users":113,"new_users":100,"screen_page_views":254,"event_count":752,"generate_lead":0,"file_download":3,"click_whatsapp":10,"click":7,"view_search_results":4,"sessions":160,"traffic_organic":46,"traffic_direct":82,"traffic_social":2,"traffic_referral":7},"2026-08-01":{"active_users":128,"new_users":128,"screen_page_views":186,"event_count":560,"generate_lead":0,"file_download":0,"click_whatsapp":5,"click":3,"view_search_results":0,"sessions":157,"traffic_organic":12,"traffic_direct":83,"traffic_social":1,"traffic_referral":16},"2026-08-02":{"active_users":182,"new_users":179,"screen_page_views":268,"event_count":817,"generate_lead":0,"file_download":0,"click_whatsapp":2,"click":1,"view_search_results":0,"sessions":215,"traffic_organic":10,"traffic_direct":171,"traffic_social":2,"traffic_referral":9},"2026-08-03":{"active_users":131,"new_users":121,"screen_page_views":330,"event_count":972,"generate_lead":0,"file_download":8,"click_whatsapp":6,"click":6,"view_search_results":12,"sessions":183,"traffic_organic":66,"traffic_direct":84,"traffic_social":3,"traffic_referral":4},"2026-08-04":{"active_users":123,"new_users":109,"screen_page_views":312,"event_count":877,"generate_lead":0,"file_download":17,"click_whatsapp":12,"click":11,"view_search_results":0,"sessions":163,"traffic_organic":59,"traffic_direct":70,"traffic_social":5,"traffic_referral":7},"2026-08-05":{"active_users":126,"new_users":114,"screen_page_views":308,"event_count":851,"generate_lead":0,"file_download":0,"click_whatsapp":15,"click":13,"view_search_results":4,"sessions":154,"traffic_organic":47,"traffic_direct":66,"traffic_social":2,"traffic_referral":9},"2026-08-06":{"active_users":133,"new_users":128,"screen_page_views":227,"event_count":716,"generate_lead":0,"file_download":0,"click_whatsapp":19,"click":12,"view_search_results":1,"sessions":165,"traffic_organic":59,"traffic_direct":76,"traffic_social":3,"traffic_referral":4},"2026-08-07":{"active_users":178,"new_users":169,"screen_page_views":413,"event_count":1184,"generate_lead":0,"file_download":1,"click_whatsapp":29,"click":28,"view_search_results":4,"sessions":213,"traffic_organic":53,"traffic_direct":105,"traffic_social":0,"traffic_referral":5},"2026-08-08":{"active_users":99,"new_users":95,"screen_page_views":138,"event_count":466,"generate_lead":0,"file_download":1,"click_whatsapp":26,"click":15,"view_search_results":0,"sessions":116,"traffic_organic":8,"traffic_direct":64,"traffic_social":0,"traffic_referral":8},"2026-08-09":{"active_users":109,"new_users":107,"screen_page_views":140,"event_count":437,"generate_lead":0,"file_download":1,"click_whatsapp":12,"click":6,"view_search_results":0,"sessions":120,"traffic_organic":7,"traffic_direct":76,"traffic_social":1,"traffic_referral":4},"2026-08-10":{"active_users":212,"new_users":204,"screen_page_views":429,"event_count":1300,"generate_lead":0,"file_download":1,"click_whatsapp":36,"click":26,"view_search_results":6,"sessions":262,"traffic_organic":62,"traffic_direct":126,"traffic_social":3,"traffic_referral":8},"2026-08-11":{"active_users":195,"new_users":185,"screen_page_views":354,"event_count":1060,"generate_lead":0,"file_download":1,"click_whatsapp":19,"click":11,"view_search_results":0,"sessions":237,"traffic_organic":55,"traffic_direct":106,"traffic_social":2,"traffic_referral":11},"2026-08-12":{"active_users":161,"new_users":152,"screen_page_views":384,"event_count":1064,"generate_lead":0,"file_download":6,"click_whatsapp":11,"click":16,"view_search_results":6,"sessions":207,"traffic_organic":54,"traffic_direct":83,"traffic_social":1,"traffic_referral":8},"2026-08-13":{"active_users":209,"new_users":193,"screen_page_views":360,"event_count":1056,"generate_lead":0,"file_download":1,"click_whatsapp":11,"click":8,"view_search_results":0,"sessions":245,"traffic_organic":42,"traffic_direct":111,"traffic_social":1,"traffic_referral":9},"2026-08-14":{"active_users":154,"new_users":137,"screen_page_views":344,"event_count":952,"generate_lead":0,"file_download":2,"click_whatsapp":8,"click":8,"view_search_results":2,"sessions":194,"traffic_organic":56,"traffic_direct":87,"traffic_social":3,"traffic_referral":5},"2026-08-15":{"active_users":126,"new_users":124,"screen_page_views":171,"event_count":545,"generate_lead":0,"file_download":0,"click_whatsapp":10,"click":6,"view_search_results":0,"sessions":144,"traffic_organic":10,"traffic_direct":93,"traffic_social":0,"traffic_referral":2},"2026-08-16":{"active_users":91,"new_users":88,"screen_page_views":129,"event_count":392,"generate_lead":0,"file_download":4,"click_whatsapp":6,"click":5,"view_search_results":1,"sessions":102,"traffic_organic":8,"traffic_direct":54,"traffic_social":0,"traffic_referral":0},"2026-08-17":{"active_users":282,"new_users":272,"screen_page_views":461,"event_count":1410,"generate_lead":0,"file_download":1,"click_whatsapp":29,"click":17,"view_search_results":3,"sessions":321,"traffic_organic":51,"traffic_direct":128,"traffic_social":2,"traffic_referral":44},"2026-08-18":{"active_users":186,"new_users":169,"screen_page_views":425,"event_count":1249,"generate_lead":0,"file_download":1,"click_whatsapp":16,"click":19,"view_search_results":0,"sessions":226,"traffic_organic":72,"traffic_direct":59,"traffic_social":0,"traffic_referral":14},"2026-08-19":{"active_users":205,"new_users":196,"screen_page_views":363,"event_count":1128,"generate_lead":0,"file_download":0,"click_whatsapp":38,"click":23,"view_search_results":0,"sessions":247,"traffic_organic":64,"traffic_direct":91,"traffic_social":3,"traffic_referral":17},"2026-08-20":{"active_users":142,"new_users":130,"screen_page_views":356,"event_count":983,"generate_lead":0,"file_download":4,"click_whatsapp":4,"click":5,"view_search_results":3,"sessions":184,"traffic_organic":42,"traffic_direct":88,"traffic_social":1,"traffic_referral":15},"2026-08-21":{"active_users":198,"new_users":182,"screen_page_views":368,"event_count":1114,"generate_lead":0,"file_download":0,"click_whatsapp":10,"click":11,"view_search_results":1,"sessions":227,"traffic_organic":38,"traffic_direct":99,"traffic_social":1,"traffic_referral":33},"2026-08-22":{"active_users":145,"new_users":141,"screen_page_views":211,"event_count":740,"generate_lead":0,"file_download":0,"click_whatsapp":52,"click":27,"view_search_results":0,"sessions":170,"traffic_organic":5,"traffic_direct":69,"traffic_social":0,"traffic_referral":12},"2026-09-27":{"active_users":40,"new_users":37,"screen_page_views":70,"event_count":191,"generate_lead":0,"file_download":1,"click_whatsapp":4,"click":2,"view_search_results":0,"sessions":49,"traffic_organic":7,"traffic_direct":21,"traffic_social":0,"traffic_referral":4}},"consolidatedEnd":"2026-08-08","coverageRanges":[{"start":"2026-01-01","end":"2026-08-22"},{"start":"2026-09-27","end":"2026-09-27"}]};
 GA4_PRECISE.end = '2026-11-30';
-GA4_PRECISE.consolidatedEnd = '2026-11-30';
 GA4_PRECISE.totals = {
   sessoes:54104, novos:41486, retornos:4622, paginas:86316, interacoes:255968,
   leads:544, downloads:952, whatsapp:2551, cliques:2785, buscas:747,
@@ -1816,25 +1843,18 @@ const MONTH_BY_KEY = MONTHS.reduce((acc, month) => {
 const presetSel = document.getElementById('presetSel');
 const startInput = document.getElementById('dataInicio');
 const endInput = document.getElementById('dataFim');
-const applyRange = document.getElementById('applyRange');
+const filterForm = document.getElementById('filterbar');
+const rangeError = document.getElementById('rangeError');
 const pill = document.getElementById('periodPill');
 const scopeNote = document.getElementById('scopeNote');
 const ovSub = document.getElementById('ovSub');
-const ovSubTotal = ovSub ? ovSub.textContent : '';
 const ovObservation = document.getElementById('ovObservation');
-const ovObservationTotal = ovObservation ? ovObservation.innerHTML : '';
 const leadsSub = document.getElementById('leadsSub');
-const leadsSubTotal = leadsSub ? leadsSub.textContent : '';
 const leadObservation = document.getElementById('leadObservation');
-const leadObservationTotal = leadObservation ? leadObservation.innerHTML : '';
 const clientDataSub = document.getElementById('clientDataSub');
-const clientDataSubTotal = clientDataSub ? clientDataSub.textContent : '';
 const clientDataNote = document.getElementById('clientDataNote');
-const clientDataNoteTotal = clientDataNote ? clientDataNote.innerHTML : '';
 const channelsSub = document.getElementById('channelsSub');
-const channelsSubTotal = channelsSub ? channelsSub.textContent : '';
 const channelsNote = document.getElementById('channelsNote');
-const channelsNoteTotal = channelsNote ? channelsNote.innerHTML : '';
 function makeDate(iso){
   const [year, month, day] = iso.split('-').map(Number);
   return new Date(year, month - 1, day);
@@ -1879,24 +1899,6 @@ function formatDayCount(days){
   return `${days} ${days === 1 ? 'dia' : 'dias'}`;
 }
 
-function clampRange(start, end){
-  let nextStart = start instanceof Date && Number.isFinite(start.getTime()) ? start : DATA_START;
-  let nextEnd = end instanceof Date && Number.isFinite(end.getTime()) ? end : DATA_END;
-
-  if(nextStart < DATA_START) nextStart = DATA_START;
-  if(nextStart > DATA_END) nextStart = DATA_END;
-  if(nextEnd < DATA_START) nextEnd = DATA_START;
-  if(nextEnd > DATA_END) nextEnd = DATA_END;
-
-  if(nextStart > nextEnd) nextEnd = nextStart;
-
-  return {
-    start: nextStart,
-    end: nextEnd,
-    days: diffDays(nextStart, nextEnd)
-  };
-}
-
 function exactMonthForRange(start, end){
   return MONTHS.find(month => isSameDay(start, month.startDate) && isSameDay(end, month.endDate));
 }
@@ -1907,33 +1909,40 @@ function eachDate(start, end, callback){
   }
 }
 
-function sumDaily(start, end, field){
-  let total = 0;
-  eachDate(start, end, iso => {
-    total += (GA4_PRECISE.daily[iso] && GA4_PRECISE.daily[iso][field]) || 0;
-  });
-  return total;
-}
+const monthlyExports = Object.entries(GA4_PRECISE.rangeTotals)
+  .map(([key, totals]) => {
+    const [from,to] = key.split(':');
+    return {from, to, totals, days:diffDays(makeDate(from),makeDate(to))};
+  })
+  .filter(({from,to}) => from.slice(0,7) === to.slice(0,7))
+  .sort((a,b) => b.days - a.days);
 
 function coverageForRange(start, end){
-  const exactRangeKey = `${toIso(start)}:${toIso(end)}`;
-  if(GA4_PRECISE.rangeTotals[exactRangeKey]){
-    const days = diffDays(start, end);
+  const days = diffDays(start, end);
+  const from = toIso(start), to = toIso(end);
+  if(GA4_PRECISE.rangeTotals[`${from}:${to}`]){
     return {days, coveredDays:days, missingDays:0, missingDates:[], complete:true, exactRange:true};
   }
-  let coveredDays = 0;
+  // Use whole exports before daily rows to avoid counting the same day twice.
+  const covered = new Set();
+  const exports = monthlyExports.filter(block => {
+    if(block.from < from || block.to > to) return false;
+    const dates = [];
+    eachDate(makeDate(block.from), makeDate(block.to), iso => dates.push(iso));
+    if(dates.some(iso => covered.has(iso))) return false;
+    dates.forEach(iso => covered.add(iso));
+    return true;
+  });
+  const dailyDates = [];
   const missingDates = [];
   eachDate(start, end, iso => {
-    if(GA4_PRECISE.daily[iso]) coveredDays += 1;
+    if(covered.has(iso)) return;
+    if(GA4_PRECISE.daily[iso]) dailyDates.push(iso);
     else missingDates.push(iso);
   });
-  const days = diffDays(start, end);
   return {
-    days,
-    coveredDays,
-    missingDays: days - coveredDays,
-    missingDates,
-    complete: coveredDays === days
+    days, coveredDays:days - missingDates.length, missingDays:missingDates.length,
+    missingDates, complete:!missingDates.length, exports, dailyDates
   };
 }
 
@@ -1960,23 +1969,15 @@ function aggregateRange(start, end){
     social:'traffic_social',
     referencia:'traffic_referral'
   };
-  const data = {
-    ...Object.fromEntries(Object.entries(metricMap).map(([metric, field]) => [metric, sumDaily(start, end, field)]))
-  };
-
   const exactRangeKey = `${toIso(start)}:${toIso(end)}`;
   const exactRangeData = GA4_PRECISE.rangeTotals[exactRangeKey];
-  const consolidatedEnd = makeDate(GA4_PRECISE.consolidatedEnd);
-  const usesConsolidatedBase = isSameDay(start, DATA_START) && end >= consolidatedEnd;
-  if(exactRangeData){
-    Object.assign(data, exactRangeData);
-  } else if(usesConsolidatedBase){
-    Object.assign(data, GA4_PRECISE.totals);
-    const extraStart = addDays(consolidatedEnd, 1);
-    Object.entries(metricMap).forEach(([metric, field]) => {
-      data[metric] += sumDaily(extraStart, end, field);
-    });
-  }
+  const data = exactRangeData ? {...exactRangeData} : Object.fromEntries(
+    Object.entries(metricMap).map(([metric, field]) => [
+      metric,
+      coverage.exports.reduce((sum, block) => sum + block.totals[metric], 0) +
+      coverage.dailyDates.reduce((sum, iso) => sum + GA4_PRECISE.daily[iso][field], 0)
+    ])
+  );
 
   // Returning users are not additive and cannot be inferred from sessions.
   data.retornos = exactRangeData && Number.isFinite(exactRangeData.retornos) ? exactRangeData.retornos : null;
@@ -1985,28 +1986,25 @@ function aggregateRange(start, end){
   return {
     label,
     data,
-    coverage,
-    fullRange: isSameDay(start, DATA_START) && isSameDay(end, DATA_END),
-    officialConsolidated: isSameDay(start, DATA_START) && isSameDay(end, consolidatedEnd)
+    coverage
   };
 }
 
 function renderRange(start, end){
-  const range = clampRange(start, end);
-  const result = aggregateRange(range.start, range.end);
+  const result = aggregateRange(start, end);
   const coverage = result.coverage;
   const coverageLabel = coverage.exactRange
-    ? `consulta consolidada exata para ${formatDayCount(coverage.days)}`
+    ? 'consulta consolidada'
+    : coverage.coveredDays === 0
+    ? 'sem dados exportados para este intervalo'
     : coverage.complete
-    ? `${coverage.coveredDays} de ${coverage.days} dias com dados exatos`
-    : `${coverage.coveredDays} de ${coverage.days} dias com exportação exata`;
+    ? `${coverage.days}/${coverage.days} dias cobertos`
+    : `${coverage.coveredDays}/${coverage.days} dias cobertos`;
   const partialMark = coverage.complete ? '' : '*';
 
-  startInput.value = toIso(range.start);
-  endInput.value = toIso(range.end);
-  pill.textContent = coverage.complete
-    ? result.label
-    : `${result.label} · GA4 ${coverage.coveredDays}/${coverage.days}`;
+  startInput.value = toIso(start);
+  endInput.value = toIso(end);
+  pill.textContent = `Exibindo: ${result.label}`;
 
   document.querySelectorAll('[data-m]').forEach(el => {
     const value = result.data[el.dataset.m];
@@ -2025,7 +2023,7 @@ function renderRange(start, end){
     const percentage = result.data.sessoes ? Math.round((value / result.data.sessoes) * 100) : 0;
     el.style.width = `${percentage}%`;
     const percentageEl = document.querySelector(`[data-pct="${el.dataset.barM}"]`);
-    if(percentageEl) percentageEl.textContent = coverage.coveredDays === 0 ? 'N/D' : `${percentage}%`;
+    if(percentageEl) percentageEl.textContent = result.data.sessoes ? `${percentage}%` : 'N/D';
   });
 
   document.querySelectorAll('[data-channel-bar]').forEach(el => {
@@ -2034,17 +2032,19 @@ function renderRange(start, end){
     el.style.width = `${percentage}%`;
     el.style.setProperty('--w', `${percentage}%`);
     const percentageEl = document.querySelector(`[data-channel-pct="${el.dataset.channelBar}"]`);
-    if(percentageEl) percentageEl.textContent = coverage.coveredDays === 0 ? 'N/D' : `${percentage}%`;
+    if(percentageEl) percentageEl.textContent = result.data.sessoes ? `${percentage}%` : 'N/D';
   });
 
   scopeNote.style.display = 'inline-block';
   scopeNote.classList.toggle('complete', coverage.complete);
   scopeNote.textContent = coverage.complete
-    ? `GA4 exato: ${coverageLabel} · Google Ads, LinkedIn e Meta usam os períodos informados em seus blocos`
-    : `GA4 parcial: ${coverageLabel}; ${coverage.missingDays} ${coverage.missingDays === 1 ? 'dia ausente não entra' : 'dias ausentes não entram'} como zero · os atalhos Outubro e Novembro têm totais exatos`;
+    ? `GA4 exato: ${coverageLabel} · mídia e históricos têm datas próprias`
+    : coverage.coveredDays === 0
+    ? 'GA4: sem dados para o intervalo · experimente um mês completo'
+    : `GA4 parcial: ${coverageLabel} · * somente dados disponíveis`;
 
   if(clientDataSub){
-    clientDataSub.textContent = `Resumo selecionado: ${formatLongDate(range.start)} a ${formatLongDate(range.end)} · ${coverageLabel}`;
+    clientDataSub.textContent = `Resumo selecionado: ${formatLongDate(start)} a ${formatLongDate(end)} · ${coverageLabel}`;
   }
 
   if(clientDataNote){
@@ -2054,7 +2054,7 @@ function renderRange(start, end){
   }
 
   if(channelsSub){
-    channelsSub.textContent = `Distribuição de sessões atribuídas por origem — ${formatLongDate(range.start)} a ${formatLongDate(range.end)} · ${coverageLabel}`;
+    channelsSub.textContent = `Distribuição de sessões atribuídas por origem — ${formatLongDate(start)} a ${formatLongDate(end)} · ${coverageLabel}`;
   }
 
   if(channelsNote){
@@ -2062,7 +2062,7 @@ function renderRange(start, end){
   }
 
   if(ovSub){
-    ovSub.textContent = `Período selecionado: ${formatLongDate(range.start)} a ${formatLongDate(range.end)} (${formatDayCount(range.days)}) · ${coverageLabel}`;
+    ovSub.textContent = `Período selecionado: ${formatLongDate(start)} a ${formatLongDate(end)} (${formatDayCount(coverage.days)}) · ${coverageLabel}`;
   }
 
   if(ovObservation){
@@ -2083,6 +2083,7 @@ function renderRange(start, end){
 }
 
 function applyPreset(value){
+  if(value === 'custom') return;
   if(value === 'total'){
     renderRange(DATA_START, DATA_END);
     return;
@@ -2100,24 +2101,39 @@ function applyPreset(value){
     return;
   }
 
-  renderRange(makeDate(startInput.value), makeDate(endInput.value));
 }
 
-presetSel.addEventListener('change', e => applyPreset(e.target.value));
-startInput.addEventListener('change', () => {
-  presetSel.value = 'custom';
-  const start = makeDate(startInput.value);
-  const end = makeDate(endInput.value);
-  renderRange(start, start > end ? start : end);
+function clearRangeError(){
+  rangeError.textContent = '';
+  [startInput, endInput].forEach(input => input.removeAttribute('aria-invalid'));
+}
+presetSel.addEventListener('change', e => {
+  clearRangeError();
+  applyPreset(e.target.value);
 });
-endInput.addEventListener('change', () => {
-  presetSel.value = 'custom';
-  const start = makeDate(startInput.value);
-  const end = makeDate(endInput.value);
-  renderRange(end < start ? end : start, end);
+[startInput, endInput].forEach(input => {
+  input.min = toIso(DATA_START);
+  input.max = toIso(DATA_END);
+  input.addEventListener('input', () => {
+    clearRangeError();
+    presetSel.value = 'custom';
+  });
 });
-applyRange.addEventListener('click', () => {
-  presetSel.value = 'custom';
+filterForm.addEventListener('submit', e => {
+  e.preventDefault();
+  clearRangeError();
+  let invalid = [startInput, endInput].find(input => !input.validity.valid);
+  if(invalid){
+    rangeError.textContent = `Informe datas válidas entre ${formatLongDate(DATA_START)} e ${formatLongDate(DATA_END)}.`;
+  } else if(startInput.value > endInput.value){
+    invalid = endInput;
+    rangeError.textContent = 'A data final não pode ser anterior à inicial.';
+  }
+  if(invalid){
+    invalid.setAttribute('aria-invalid', 'true');
+    invalid.focus();
+    return;
+  }
   renderRange(makeDate(startInput.value), makeDate(endInput.value));
 });
 
@@ -2141,19 +2157,20 @@ renderRange(DATA_START, DATA_END);
   const date = iso => iso.split('-').reverse().join('/');
   const social = p => p.reactions + p.comments + p.shares;
   const views = {all:'Visão geral', brasil:'ELOS pelo Brasil', video:'Vídeos', tecnico:'Temas técnicos', reposts:'Reposts comentados'};
+  const viewFormats = {video:'Vídeo', reposts:'Repost comentado'};
+  const formatSelect = byId('contentFormat');
+  let chosenFormat = formatSelect.value;
   const state = {view:'all', from:'2026-01-01', to:'2026-11-22', page:0};
   const pageSize = 20;
   let filtered = [];
 
   function render() {
-    const format = byId('contentFormat').value;
+    const format = formatSelect.value;
     const sort = byId('contentSort').value;
     filtered = posts.filter(p => p.date >= state.from && p.date <= state.to &&
       (format === 'all' || p.format === format) &&
       (state.view !== 'brasil' || p.category === 'ELOS pelo Brasil') &&
-      (state.view !== 'video' || p.format === 'Vídeo') &&
-      (state.view !== 'tecnico' || p.category === 'Temas técnicos') &&
-      (state.view !== 'reposts' || p.format === 'Repost comentado'));
+      (state.view !== 'tecnico' || p.category === 'Temas técnicos'));
     const metric = p => sort === 'date' ? p.date : sort === 'social' ? social(p) : p[sort];
     filtered.sort((a,b) => {
       const av = metric(a), bv = metric(b);
@@ -2201,6 +2218,8 @@ renderRange(DATA_START, DATA_END);
   function selectView(tab) {
     state.view = tab.dataset.contentView;
     state.page = 0;
+    formatSelect.disabled = Boolean(viewFormats[state.view]);
+    formatSelect.value = viewFormats[state.view] || chosenFormat;
     for (const item of tabs) {
       item.setAttribute('aria-selected',String(item===tab));
       item.tabIndex = item===tab ? 0 : -1;
@@ -2225,12 +2244,13 @@ renderRange(DATA_START, DATA_END);
     Object.assign(state,{from,to,page:0});
     render();
   });
-  ['contentFormat','contentSort'].forEach(id=>byId(id).addEventListener('change',()=>{state.page=0;render();}));
+  formatSelect.addEventListener('change',()=>{chosenFormat=formatSelect.value; state.page=0; render();});
+  byId('contentSort').addEventListener('change',()=>{state.page=0;render();});
   byId('contentPrev').addEventListener('click',()=>{state.page--;render();});
   byId('contentNext').addEventListener('click',()=>{state.page++;render();});
   byId('contentReset').addEventListener('click',()=>{
     byId('contentStart').value='2026-01-01'; byId('contentEnd').value='2026-11-22';
-    byId('contentFormat').value='all'; byId('contentSort').value='impressions';
+    chosenFormat='all'; byId('contentSort').value='impressions';
     byId('contentError').hidden=true;
     Object.assign(state,{from:'2026-01-01',to:'2026-11-22',page:0});
     selectView(tabs[0]);

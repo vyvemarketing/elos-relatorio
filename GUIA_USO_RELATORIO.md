@@ -12,7 +12,7 @@
 ## Como usar o relatório
 
 1. 📅 No topo, escolha um atalho de período ou preencha as datas **De** e **Até**.
-2. ✅ Ao alterar uma data, o relatório aplica o intervalo automaticamente. O botão **Aplicar** confirma a seleção.
+2. ✅ Atalhos aplicam imediatamente. Para datas personalizadas, preencha os dois campos e clique em **Aplicar**. O selo **Exibindo** informa o intervalo em uso.
 3. 🔎 Use o menu lateral para navegar. O atalho **★ Dados-chave** abre diretamente os números pedidos pelo cliente.
 4. 🎯 **Visão geral** traz os números recentes. **Fechamentos** reúne os meses históricos, e os detalhes ficam em **Site e conteúdo** e **Mídia paga**.
 5. 📱 No celular, toque no botão **☰** para abrir ou fechar o menu.
@@ -21,7 +21,9 @@
 
 O calendário cobre **01/01/2026 a 30/11/2026**. O período completo e os presets **Setembro completo**, **Outubro completo** e **Novembro completo** usam consultas consolidadas exatas do GA4 (Google Analytics 4). Os recortes históricos de 01/01–30/09 e 01–15/11 também permanecem disponíveis ao selecionar essas datas. A base diária contém **01/01 a 22/08** e o recorte de **27/09**; os demais dias ainda não foram exportados individualmente.
 
-Quando um intervalo contém lacunas, os cards mostram um asterisco e o aviso informa quantos dias estão cobertos. Se nenhum dia foi exportado, mostram **Sem dados**, não zero. Em **Fechamentos**, novembro é o último fechamento e setembro é histórico. Não se pode obter qualquer janela diária exata a partir de um total mensal: é necessário exportar esses dias no GA4.
+Em um intervalo personalizado, o painel usa exportações mensais integralmente contidas nas datas selecionadas, depois acrescenta apenas as linhas diárias não cobertas por elas. Assim, outubro e novembro podem ser consultados juntos, sem contar dias duas vezes. Usuários recorrentes só aparecem quando existe consulta para o intervalo exato.
+
+Quando um intervalo contém lacunas, os cards mostram um asterisco e o aviso informa quantos dias estão cobertos. Sem cobertura, mostram **Sem dados**, não zero. Em **Fechamentos**, novembro é o último fechamento e setembro é histórico. Um total mensal não permite preencher qualquer janela diária exata: é necessário exportar esses dias no GA4.
 
 ### O que acompanha o filtro
 
@@ -47,7 +49,7 @@ Abra **Balanço de mídia** para os resultados de 2026. Só publique variação 
 1. Abra **Plano 2027 → Conteúdo LinkedIn**.
 2. Escolha **ELOS pelo Brasil**, **Vídeos**, **Temas técnicos**, **Reposts** ou a visão geral.
 3. Selecione as datas de criação e confirme em **Aplicar datas**. A cobertura é de 01/01 a 22/11/2026. Não confundir com a data das interações: as métricas por post são acumuladas na consulta de 23/11.
-4. Filtre por formato ou ordene por impressões, taxa de engajamento, interações sociais, cliques, views disponíveis ou data. O título abre a publicação original.
+4. Filtre por formato ou ordene por impressões, taxa de engajamento, interações sociais, cliques, views disponíveis ou data. As abas **Vídeos** e **Reposts** já selecionam o formato correspondente. O título abre a publicação original.
 5. Use as setas para navegar pelas páginas. **CSV** baixa todas as publicações filtradas, não apenas a página visível. **Limpar filtros** restaura a visão geral.
 
 A seção tem filtros próprios e não altera o GA4. As medianas mostram o desempenho central por post, reduzindo o peso de resultados excepcionais. Os comparativos de editoria e formato são eixos diferentes: não some seus totais.
