@@ -489,6 +489,7 @@ section[id]{scroll-margin-top:0}
 .decision-table th[scope="row"]{width:24%;font-size:12px;background:transparent;color:var(--txt)}
 .report-subnav{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 22px;padding-bottom:12px;border-bottom:1px solid var(--border)}
 .report-subnav a,.ssub a{color:var(--sky);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.client-desc a{color:var(--sky);text-decoration:underline;text-underline-offset:2px}
 .report-subnav a{font-size:12px}
 .period-detail+.period-detail,.plan-editorial{margin-top:34px;padding-top:28px;border-top:1px solid var(--border)}
 .plan-table{min-width:760px}
@@ -784,7 +785,7 @@ section[id]{scroll-margin-top:0}
         <div class="client-head">📊 Acessos ao Site</div>
         <div class="client-row">
           <div class="client-icon">🎯</div>
-          <div><div class="client-label">Leads Captados</div><div class="client-desc">Eventos generate_lead; não são leads únicos confirmados</div></div>
+          <div><div class="client-label">Leads captados · GA4</div><div class="client-desc">Contagem do evento generate_lead, não total de contatos confirmados. <a href="#mudanca-leads">Ver auditoria</a>.</div></div>
           <div class="client-value" data-m="leads">544</div>
         </div>
         <div class="client-row">
@@ -1177,18 +1178,21 @@ section[id]{scroll-margin-top:0}
 <section id="leads">
   <div class="wrap">
     <div class="stag">05 — Leads e Mensuração</div>
-    <div class="stitle">O Que as Pessoas Fizeram no Site</div>
-    <div class="ssub" id="leadsSub">Contatos, downloads e interações geradas no período (números reais do GA4)</div>
+    <div class="stitle">Leads e Ações de Contato</div>
+    <div class="ssub" id="leadsSub">Eventos medidos pelo GA4 no período selecionado, incluindo site e loja</div>
     <div class="cvgrid">
-      <div class="cvc"><div class="cvi">📋</div><div class="cvv" data-m="leads">544</div><div class="cvl">Leads Gerados</div></div>
-      <div class="cvc"><div class="cvi">📥</div><div class="cvv" data-m="downloads">614</div><div class="cvl">Downloads</div></div>
-      <div class="cvc"><div class="cvi">💬</div><div class="cvv" data-m="whatsapp">656</div><div class="cvl">Cliques WhatsApp</div><div class="cvn">Intenção de contato; não confirma conversa</div></div>
-      <div class="cvc"><div class="cvi">🖱️</div><div class="cvv" data-m="cliques">1.303</div><div class="cvl">Cliques de Saída</div></div>
-      <div class="cvc"><div class="cvi">🔍</div><div class="cvv" data-m="buscas">530</div><div class="cvl">Buscas Internas</div></div>
+      <div class="cvc"><div class="cvi">📋</div><div class="cvv" data-m="leads">544</div><div class="cvl">Eventos de lead · GA4</div><div class="cvn">Não são leads comerciais confirmados</div></div>
+      <div class="cvc"><div class="cvi">📥</div><div class="cvv" data-m="downloads">952</div><div class="cvl">Downloads</div></div>
+      <div class="cvc"><div class="cvi">💬</div><div class="cvv" data-m="whatsapp">2.551</div><div class="cvl">Cliques WhatsApp</div><div class="cvn">Intenção de contato; não confirma conversa</div></div>
+      <div class="cvc"><div class="cvi">🖱️</div><div class="cvv" data-m="cliques">2.785</div><div class="cvl">Cliques de Saída</div></div>
+      <div class="cvc"><div class="cvi">🔍</div><div class="cvv" data-m="buscas">747</div><div class="cvl">Buscas Internas</div></div>
     </div>
 
-    <div class="chart-box" style="margin-top:28px">
-      <div style="font-family:var(--fd);font-size:18px;color:var(--txt);margin-bottom:14px">📈 Leads gerados por mês</div>
+    <div class="callout" id="mudanca-leads">
+      <strong>O registro de leads parou em junho; os contatos reais não foram apurados.</strong> Os 544 eventos <code>generate_lead</code> do consolidado até 30/11 já aparecem integralmente na base diária de 01/01 a 10/06. Em 10/06 houve 3 eventos de lead e 2 cliques no WhatsApp. Em 11/06 foram 0 eventos de lead e 21 cliques no WhatsApp. Esse corte não é causado pelo filtro do painel. Pode refletir uma mudança na medição ou no fluxo de contato; a causa ainda não foi confirmada.
+    </div>
+    <div class="chart-box" style="margin-top:28px" id="historico-leads">
+      <div style="font-family:var(--fd);font-size:18px;color:var(--txt);margin-bottom:14px">📈 Eventos de lead registrados por mês</div>
       <div class="chart-bars">
         <div class="bcol"><div class="bar" style="height:106px"><span class="bval">75</span></div><span class="blbl">Jan</span></div>
         <div class="bcol"><div class="bar" style="height:98px"><span class="bval">69</span></div><span class="blbl">Fev</span></div>
@@ -1197,16 +1201,16 @@ section[id]{scroll-margin-top:0}
         <div class="bcol"><div class="bar" style="height:175px"><span class="bval">123</span></div><span class="blbl">Mai</span></div>
         <div class="bcol"><div class="bar" style="height:44px"><span class="bval">31</span></div><span class="blbl">Jun</span></div>
         <div class="bcol"><div class="bar gray" style="height:6px"><span class="bval">0</span></div><span class="blbl" style="color:var(--mt)">Jul</span></div>
-        <div class="bcol"><div class="bar gray" style="height:6px"><span class="bval">0</span></div><span class="blbl" style="color:var(--mt)">Ago*</span></div>
+        <div class="bcol"><div class="bar gray" style="height:6px"><span class="bval">0*</span></div><span class="blbl" style="color:var(--mt)">Ago</span></div>
         <div class="bcol"><div class="bar gray" style="height:6px"><span class="bval">0</span></div><span class="blbl" style="color:var(--mt)">Set</span></div>
         <div class="bcol"><div class="bar gray" style="height:6px"><span class="bval">0</span></div><span class="blbl">Out</span></div>
         <div class="bcol"><div class="bar gray" style="height:6px"><span class="bval">0</span></div><span class="blbl">Nov</span></div>
       </div>
-      <p style="font-size:11px;color:var(--mt);margin-top:10px">* Agosto parcial (1–22). O evento legado <code>generate_lead</code> não registrou ocorrências em novembro; isso não prova ausência de contatos. Cliques de WhatsApp ficam separados.</p>
+      <p style="font-size:12px;color:var(--mt2);margin-top:10px">Histórico fixo de 2026, independente do filtro acima. A série mostra o evento <code>generate_lead</code>. Zero indica ausência de registro, não ausência de contatos. * Agosto tem cobertura diária parcial (1–22); setembro, outubro e novembro usam os consolidados do GA4.</p>
     </div>
 
-    <div class="callout em">
-      🌿 <strong>Insight de ouro:</strong> O SEO orgânico segue como canal de alta intenção: ele representa <strong>24% das sessões atribuídas</strong> e historicamente aparece entre as principais origens de leads, sem custo por clique. Reforça investir em conteúdo, páginas de produto e otimização técnica para reduzir o custo total de aquisição no 2º semestre.
+    <div class="callout">
+      <strong>Como confirmar a causa:</strong> revisar o histórico do Google Tag Manager e do GA4 em torno de 10–11/06. A página de <a href="https://elos.com.br/contato-geral/" target="_blank" rel="noopener noreferrer">Contato Geral</a> ainda contém um formulário. Validar, em teste identificado, se o envio chega à ELOS e gera um único <code>generate_lead</code>. Conferir o fluxo da loja separadamente e cruzar os contatos comerciais com o sistema da ELOS. Não reclassificar cliques de WhatsApp como leads.
     </div>
 
     <div class="igrid" style="margin-top:22px">
@@ -1228,7 +1232,7 @@ section[id]{scroll-margin-top:0}
       </div>
     </div>
     <div class="callout" id="leadObservation">
-      📌 <strong>Observação:</strong> 544 leads registrados no período, além de 614 downloads e 656 cliques no WhatsApp. O relatório separa essas ações para não apresentar engajamento como se fosse lead comercial.
+      📌 <strong>Observação:</strong> 544 eventos de lead registrados de 01/01 a 30/11. Cliques e downloads ficam separados. Nenhum desses totais confirma o número de leads comerciais.
     </div>
   </div>
 </section>
@@ -2053,12 +2057,12 @@ function renderRange(start, end){
   }
 
   if(leadsSub){
-    leadsSub.textContent = `Contatos, downloads e interações no período selecionado · ${coverageLabel}`;
+    leadsSub.textContent = `Eventos do site e da loja no período selecionado · ${coverageLabel}`;
   }
 
   if(leadObservation){
     leadObservation.innerHTML = coverage.complete
-      ? `📌 <strong>Observação:</strong> os cards de leads acompanham <strong>${result.label}</strong> com dados exatos do GA4.`
+      ? `📌 <strong>Observação:</strong> os cards mostram eventos medidos pelo GA4 em <strong>${result.label}</strong>. Um evento não é um contato comercial confirmado. A série mensal é histórica.`
       : `⚠️ <strong>Observação:</strong> os cards com asterisco incluem somente os dias exportados. Sem dias cobertos, exibimos "Sem dados", nunca zero. Use <strong>Outubro completo</strong> ou <strong>Novembro completo</strong> para consultar os totais exatos. Cliques no WhatsApp são intenção de contato, não conversas ou leads confirmados; ações do YouTube ficam separadas.`;
   }
 }

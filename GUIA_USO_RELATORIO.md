@@ -61,7 +61,7 @@ O check de mídia em **16–22/11**, comparado com **09–15/11**, está separad
 - **Visitas ao site:** sessões atribuídas pelo GA4. Uma pessoa pode gerar mais de uma sessão.
 - **Novos visitantes:** novos usuários informados pela consulta do GA4; nos intervalos diários cobertos, soma das linhas disponíveis.
 - **Retorno de visitas:** usuários recorrentes, métrica nativa do GA4. No total até 30/11: 4.622; em outubro: 461; em novembro: 478. Onde não houve consulta, exibimos N/D. O antigo cálculo `sessões - novos usuários` foi retirado por não medir retorno real.
-- **Leads captados:** contagem do evento `generate_lead`. Não significa quantidade de leads únicos ou qualificados. Ausência do evento não prova ausência de contatos.
+- **Eventos de lead (GA4):** contagem do evento `generate_lead`. Não significa quantidade de leads únicos ou qualificados. O histórico diário contém 544 ocorrências de 01/01 a 10/06, igual ao consolidado de 01/01 a 30/11. O último dia com ocorrência foi 10/06. O gráfico é histórico e não muda com o filtro. Agosto (1–22) é parcial. Investigar as etiquetas e os formulários antes de concluir que não houve contatos.
 - **Cliques no WhatsApp:** intenção de contato; não confirma mensagem enviada, conversa iniciada ou lead comercial.
 - **Tempo de página/artigo:** engajamento médio por usuário ativo, não duração média de sessão. São métricas diferentes.
 - **Propriedade GA4:** reúne site e loja; caminhos iguais podem ser agrupados se não houver a dimensão de hostname (nome do domínio).
